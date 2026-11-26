@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Journal — Essays by Md. Iktadarul Hoque</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .reading-progress {
+      position: fixed;
+      top: 74px;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--terracotta);
+      z-index: 120;
+      transition: width 0.1s linear;
+    }
+    .journal-shell {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 2.25rem;
+      padding: 2.75rem 0 4.5rem;
+      align-items: start;
+    }
+    .index-rail {
+      position: sticky;
+      top: 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.5rem;
+    }
+    .cat-pill {
+      padding: 0.38rem 0.78rem;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--paper-elevated);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+    .cat-pill.active, .cat-pill:hover {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: #ffffff;
+    }
+    .rail-item {
+      background: var(--paper-elevated);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.25rem;
+      cursor: pointer;
+      transition: all 0.22s var(--ease);
+    }
+    .rail-item:hover, .rail-item.active {
+      border-color: var(--terracotta);
+      box-shadow: var(--shadow-card);
+      transform: translateX(3px);
+    }
+    .rail-item.active {
+      border-left: 4px solid var(--terracotta);
+    }
+    .rail-item h4 {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      line-height: 1.25;
+      margin: 0.35rem 0;
+    }
+    .reader-sheet {
+      background: var(--paper-elevated);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.75rem, 4vw, 3.4rem);
+      box-shadow: var(--shadow-paper);
+    }
+    .reader-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 0.65rem 0 1.15rem;
+    }
+    .reader-byline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      padding-bottom: 1.35rem;
+      margin-bottom: 1.85rem;
+      border-bottom: 1px solid var(--hairline);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+    .reader-prose p {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.82;
+      color: var(--ink-primary);
+      margin-bottom: 1.45rem;
+    }
+    .reader-prose p:first-of-type::first-letter {
+      float: left;
+      font-family: var(--font-serif);
+      font-size: 3.9rem;
+      line-height: 0.84;
+      padding-right: 0.65rem;
+      padding-top: 0.2rem;
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+    .pull-quote {
+      margin: 2rem 0;
+      padding: 1.35rem 1.65rem;
+      background: var(--paper-bg);
+      border-left: 3.5px solid var(--terracotta);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.32rem;
+      line-height: 1.52;
+      color: var(--ink-primary);
+    }
+    .reader-actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-top: 1.5rem;
+      margin-top: 2rem;
+      border-top: 1px solid var(--hairline);
+    }
+    .applause-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid var(--terracotta-border);
+      background: var(--terracotta-soft);
+      color: var(--terracotta);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .applause-btn:hover {
+      background: var(--terracotta);
+      color: #ffffff;
+    }
+    .up-next-box {
+      margin-top: 2rem;
+      background: var(--ink-primary);
+      color: var(--paper-bg);
+      border-radius: var(--radius-md);
+      padding: 1.5rem 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      cursor: pointer;
+    }
+    @media (max-width: 960px) {
+      .journal-shell {
+        grid-template-columns: 1fr;
+      }
+      .index-rail {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="reading-progress" id="readingProgress"></div>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-lockup">
+        <div class="brand-seal">IH</div>
+        <div class="brand-meta">
+          <span class="brand-title">Md. Iktadarul Hoque</span>
+          <span class="brand-sub">The Editorial Journal</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html">Front Page</a>
+        <a href="journal.html" class="active">The Journal</a>
+        <a href="journey.html">Journey &amp; Trade Craft</a>
+        <a href="index.html#connect">Connect</a>
+      </nav>
+
+      <div class="nav-cta-wrap">
+        <a href="admin.html" class="btn btn-paper" style="padding: 0.5rem 0.95rem; font-size: 0.8rem;">✎ Write Essay</a>
+        <button class="hamburger-btn" id="menuToggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container journal-shell">
+    <!-- Left Curated Essay Index -->
+    <aside class="index-rail">
+      <div>
+        <span class="eyebrow">Reading Room</span>
+        <h1 style="font-family: var(--font-serif); font-size: 1.9rem; line-height: 1.15; margin-bottom: 0.85rem;">Curated Essays</h1>
+        <div class="cat-pills" id="catPills">
+          <button class="cat-pill active" data-cat="ALL">All</button>
+          <button class="cat-pill" data-cat="Supply Chain & Trade">Supply Chain</button>
+          <button class="cat-pill" data-cat="Career & Leadership">Career</button>
+          <button class="cat-pill" data-cat="Creative & Personal">Creative</button>
+        </div>
+      </div>
+
+      <div id="railList" style="display: flex; flex-direction: column; gap: 0.75rem;"></div>
+    </aside>
+
+    <!-- Right Distraction-Free Article Sheet -->
+    <article class="reader-sheet" id="readerSheet">
+      <span class="topic-tag" id="artCat">Supply Chain &amp; Trade</span>
+      <h2 class="reader-title" id="artTitle">Loading Essay...</h2>
+      <div class="reader-byline">
+        <span>By <strong>Md. Iktadarul Hoque</strong></span>
+        <span>•</span>
+        <span id="artDate">Date</span>
+        <span>•</span>
+        <span id="artReadTime">4 min read</span>
+      </div>
+
+      <div class="reader-prose" id="artBody"></div>
+
+      <div class="reader-actions-bar">
+        <button type="button" class="applause-btn" id="applauseBtn">
+          ♥ Applaud Essay (<span id="likeCount">0</span>)
+        </button>
+        <button type="button" class="btn btn-paper" id="shareEssayBtn" style="padding: 0.55rem 1rem; font-size: 0.82rem;">
+          Copy Essay Link ↗
+        </button>
+      </div>
+
+      <div class="up-next-box" id="upNextBox">
+        <div>
+          <span style="font-family: var(--font-mono); font-size: 0.68rem; color: #f3a68f; text-transform: uppercase;">Up Next to Read</span>
+          <h4 id="upNextTitle" style="font-family: var(--font-serif); font-size: 1.25rem; margin-top: 0.2rem;">Next Article</h4>
+        </div>
+        <span class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.82rem;">Read Next →</span>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div><strong>Md. Iktadarul Hoque</strong> • The Editorial Journal.</div>
+      <div class="footer-links">
+        <a href="index.html">Front Page</a>
+        <a href="journey.html">Journey &amp; Trade Craft</a>
+        <a href="admin.html" style="font-family: var(--font-mono); font-size: 0.74rem;">⚙ Studio Admin</a>
+        <span class="edgelead-credit">©edgelead.online</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-banner" id="toast"></div>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      let state = null;
+      let activeCat = "ALL";
+      let currentPost = null;
+
+      function esc(s) {
+        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+      function toast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        setTimeout(() => el.classList.remove("show"), 3000);
+      }
+
+      document.getElementById("menuToggle").addEventListener("click", () => {
+        document.getElementById("navMenu").classList.toggle("open");
+      });
+
+      window.addEventListener("scroll", () => {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        document.getElementById("readingProgress").style.width = pct + "%";
+      });
+
+      function renderRail() {
+        const posts = (state.blogs || []).filter((b) => b.status !== "draft");
+        const filtered = posts.filter((b) => activeCat === "ALL" || b.category === activeCat);
+        const rail = document.getElementById("railList");
+        rail.innerHTML = filtered
+          .map(
+            (p) => `
+            <div class="rail-item ${currentPost && currentPost.id === p.id ? "active" : ""}" data-id="${esc(p.id)}">
+              <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.66rem; color:var(--terracotta);">
+                <span>${esc(p.category)}</span>
+                <span>${esc(p.readTime || "4 min")}</span>
+              </div>
+              <h4>${esc(p.title)}</h4>
+              <span style="font-size:0.76rem; color:var(--ink-muted);">${esc(p.date)}</span>
+            </div>
+          `
+          )
+          .join("");
+
+        rail.querySelectorAll(".rail-item").forEach((item) => {
+          item.addEventListener("click", () => {
+            const found = posts.find((x) => x.id === item.getAttribute("data-id"));
+            if (found) selectArticle(found, true);
+          });
+        });
+      }
+
+      function selectArticle(post, scrollTop) {
+        currentPost = post;
+        document.getElementById("artCat").textContent = post.category;
+        document.getElementById("artTitle").textContent = post.title;
+        document.getElementById("artDate").textContent = post.date;
+        document.getElementById("artReadTime").textContent = post.readTime || "4 min read";
+        document.getElementById("likeCount").textContent = post.likes || 24;
+
+        const paras = Array.isArray(post.content) ? post.content : String(post.content || "").split(/\n\n+/);
+        let html = "";
+        paras.forEach((p, idx) => {
+          html += `<p>${esc(p)}</p>`;
+          if (idx === 1 && post.pullQuote) {
+            html += `<blockquote class="pull-quote">“${esc(post.pullQuote)}”</blockquote>`;
+          }
+        });
+        document.getElementById("artBody").innerHTML = html;
+
+        // Up next recommendation
+        const published = (state.blogs || []).filter((b) => b.status !== "draft");
+        const curIdx = published.findIndex((b) => b.id === post.id);
+        const nextPost = published[(curIdx + 1) % published.length];
+        if (nextPost) {
+          document.getElementById("upNextTitle").textContent = nextPost.title;
+          document.getElementById("upNextBox").onclick = () => selectArticle(nextPost, true);
+        }
+
+        renderRail();
+        if (scrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      document.querySelectorAll("#catPills .cat-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#catPills .cat-pill").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeCat = btn.getAttribute("data-cat");
+          renderRail();
+        });
+      });
+
+      document.getElementById("applauseBtn").addEventListener("click", async () => {
+        if (!currentPost) return;
+        currentPost.likes = (currentPost.likes || 24) + 1;
+        document.getElementById("likeCount").textContent = currentPost.likes;
+        await window.PortfolioStore.save(state);
+        toast("Appreciation recorded!");
+      });
+
+      document.getElementById("shareEssayBtn").addEventListener("click", () => {
+        const shareUrl = window.location.origin + window.location.pathname + "?post=" + encodeURIComponent(currentPost.id);
+        navigator.clipboard.writeText(shareUrl);
+        toast("Direct article link copied!");
+      });
+
+      window.PortfolioStore.load().then(({ data }) => {
+        state = data;
+        const published = (state.blogs || []).filter((b) => b.status !== "draft");
+        const params = new URLSearchParams(window.location.search);
+        const targetId = params.get("post");
+        const initial = published.find((p) => p.id === targetId) || published[0];
+        if (initial) selectArticle(initial, false);
+      });
+    })();
+  </script>
+</body>
+</html>
