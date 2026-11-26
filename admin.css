@@ -455,4 +455,359 @@ create policy "Update" on public.portfolio_content for update using (true);</div
         const el = document.getElementById("toast");
         el.textContent = msg;
         el.classList.add("show");
-        setTimeout(() => el.classList.remove("show"), 
+        setTimeout(() => el.classList.remove("show"), 3200);
+      }
+
+      // Reusable image compressor for crisp, fast-syncing Data URLs
+      function compressImageFile(file, maxDim, callback) {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const c = document.createElement("canvas");
+            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+            c.width = Math.round(img.width * scale);
+            c.height = Math.round(img.height * scale);
+            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+            callback(c.toDataURL("image/jpeg", 0.86));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      document.getElementById("pinForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const cfg = window.PortfolioStore.getSupabaseConfig();
+        if (document.getElementById("pinField").value.trim() === cfg.adminPin) {
+          document.getElementById("pinGate").style.display = "none";
+          document.getElementById("studioApp").style.display = "block";
+          await bootStudio();
+        } else {
+          toast("Incorrect PIN (Default: 2026)");
+        }
+      });
+
+      document.querySelectorAll(".studio-nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".studio-nav-btn").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".studio-panel").forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById(btn.getAttribute("data-panel")).classList.add("active");
+        });
+      });
+
+      async function saveAll(msg) {
+        const res = await window.PortfolioStore.save(state);
+        const badge = document.getElementById("syncBadge");
+        if (res.mode === "cloud") {
+          badge.textContent = "● Live Cloud Synced";
+          badge.style.color = "var(--slate-green)";
+        }
+        toast(msg || (res.mode === "cloud" ? "Published LIVE worldwide!" : "Saved in browser!"));
+      }
+
+      async function bootStudio() {
+        const loaded = await window.PortfolioStore.load();
+        state = loaded.data;
+        const cfg = window.PortfolioStore.getSupabaseConfig();
+        document.getElementById("cfgUrl").value = cfg.url;
+        document.getElementById("cfgKey").value = cfg.anonKey;
+        if (window.PortfolioStore.isCloudConfigured()) {
+          document.getElementById("syncBadge").textContent = "● Supabase Live Connected";
+        }
+        document.getElementById("bDate").value = new Date().toLocaleDateString("en-US", {
+          month: "long",
+          day: "2-digit",
+          year: "numeric"
+        });
+        syncPreview();
+        renderPostsList();
+        fillProfile();
+        renderExpList();
+        renderInbox();
+      }
+
+      // Live Card Preview binding (including Cover Photo)
+      function syncPreview() {
+        document.getElementById("prevTitle").textContent =
+          document.getElementById("bTitle").value.trim() || "Your Essay Headline Appears Here";
+        document.getElementById("prevCat").textContent = document.getElementById("bCat").value;
+        document.getElementById("prevRead").textContent = document.getElementById("bRead").value || "4 min read";
+        document.getElementById("prevDate").textContent = document.getElementById("bDate").value || "Today";
+        document.getElementById("prevExcerpt").textContent =
+          document.getElementById("bExcerpt").value.trim() ||
+          "As you type on the left, this live preview shows how readers will see your essay card on the Front Page.";
+
+        const coverUrl = document.getElementById("bCoverUrl").value.trim();
+        const prevImg = document.getElementById("prevCoverImg");
+        if (coverUrl) {
+          prevImg.src = coverUrl;
+          prevImg.style.display = "block";
+        } else {
+          prevImg.style.display = "none";
+        }
+      }
+      ["bTitle", "bCat", "bRead", "bDate", "bExcerpt", "bCoverUrl"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", syncPreview);
+      });
+
+      document.getElementById("bCoverFile").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        compressImageFile(file, 800, (dataUrl) => {
+          document.getElementById("bCoverUrl").value = dataUrl;
+          syncPreview();
+          toast("Essay cover photo loaded!");
+        });
+      });
+
+      function renderPostsList() {
+        document.getElementById("postsManageList").innerHTML = (state.blogs || [])
+          .map(
+            (p) => `
+            <div class="saved-row">
+              <div>
+                <span style="font-family:var(--font-mono); font-size:0.66rem; color:var(--terracotta);">${esc(p.category)} • ${esc(p.status)}</span>
+                <h4 style="font-family:var(--font-serif); font-size:1.05rem;">${esc(p.title)}</h4>
+              </div>
+              <div style="display:flex; gap:0.4rem;">
+                <button type="button" class="btn btn-paper" style="padding:0.35rem 0.65rem; font-size:0.75rem;" onclick="loadEditPost('${p.id}')">Edit</button>
+                <button type="button" class="btn btn-paper" style="padding:0.35rem 0.65rem; font-size:0.75rem; color:var(--terracotta);" onclick="delPost('${p.id}')">✕</button>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      window.loadEditPost = function (id) {
+        const p = state.blogs.find((x) => x.id === id);
+        if (!p) return;
+        document.getElementById("bId").value = p.id;
+        document.getElementById("editorTitle").textContent = "Edit Essay";
+        document.getElementById("bTitle").value = p.title;
+        document.getElementById("bCat").value = p.category;
+        document.getElementById("bStatus").value = p.status || "published";
+        document.getElementById("bDate").value = p.date;
+        document.getElementById("bRead").value = p.readTime || "4 min read";
+        document.getElementById("bCoverUrl").value = p.coverImage || "";
+        document.getElementById("bQuote").value = p.pullQuote || "";
+        document.getElementById("bExcerpt").value = p.excerpt;
+        document.getElementById("bBody").value = Array.isArray(p.content) ? p.content.join("\n\n") : p.content;
+        document.getElementById("cancelEditBtn").style.display = "inline-flex";
+        syncPreview();
+      };
+
+      window.delPost = async function (id) {
+        if (!confirm("Delete this essay?")) return;
+        state.blogs = state.blogs.filter((x) => x.id !== id);
+        renderPostsList();
+        await saveAll("Essay deleted.");
+      };
+
+      document.getElementById("cancelEditBtn").addEventListener("click", () => {
+        document.getElementById("blogEditorForm").reset();
+        document.getElementById("bId").value = "";
+        document.getElementById("editorTitle").textContent = "Write New Essay";
+        document.getElementById("cancelEditBtn").style.display = "none";
+        syncPreview();
+      });
+
+      document.getElementById("blogEditorForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const id = document.getElementById("bId").value;
+        const paras = document
+          .getElementById("bBody")
+          .value.split(/\n\s*\n/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+        const obj = {
+          id: id || "post-" + Date.now(),
+          title: document.getElementById("bTitle").value.trim(),
+          category: document.getElementById("bCat").value,
+          status: document.getElementById("bStatus").value,
+          date: document.getElementById("bDate").value.trim() || "November 2026",
+          readTime: document.getElementById("bRead").value.trim() || "4 min read",
+          coverImage: document.getElementById("bCoverUrl").value.trim(),
+          pullQuote: document.getElementById("bQuote").value.trim(),
+          excerpt: document.getElementById("bExcerpt").value.trim(),
+          content: paras,
+          likes: 12
+        };
+        if (id) {
+          const i = state.blogs.findIndex((x) => x.id === id);
+          if (i !== -1) state.blogs[i] = { ...state.blogs[i], ...obj };
+        } else {
+          state.blogs.unshift(obj);
+        }
+        document.getElementById("blogEditorForm").reset();
+        document.getElementById("bId").value = "";
+        document.getElementById("editorTitle").textContent = "Write New Essay";
+        document.getElementById("cancelEditBtn").style.display = "none";
+        syncPreview();
+        renderPostsList();
+        await saveAll("Essay published!");
+      });
+
+      // Hero Photo & Profile Controls
+      function setHeroPreview(src) {
+        const preview = document.getElementById("portraitPreviewImg");
+        delete preview.dataset.fb;
+        preview.src = src || "assets/iktadarul-portrait.jpg";
+      }
+
+      function fillProfile() {
+        const p = state.profile;
+        document.getElementById("pName").value = p.fullName || "";
+        document.getElementById("pPill").value = p.statusPill || "";
+        document.getElementById("pMain").value = p.heroTitleMain || "";
+        document.getElementById("pItalic").value = p.heroTitleItalic || "";
+        document.getElementById("pLead").value = p.heroLead || "";
+        document.getElementById("pEmail").value = p.email || "";
+        document.getElementById("pPhone").value = p.phone || "";
+        document.getElementById("pFb").value = p.facebookUrl || "";
+        document.getElementById("pPhotoUrl").value = p.portraitUrl || "assets/iktadarul-portrait.jpg";
+        setHeroPreview(p.portraitUrl);
+      }
+
+      document.getElementById("pPhotoUrl").addEventListener("input", (e) => {
+        setHeroPreview(e.target.value.trim());
+      });
+
+      document.getElementById("pPhotoFile").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        compressImageFile(file, 640, (dataUrl) => {
+          document.getElementById("pPhotoUrl").value = dataUrl;
+          state.profile.portraitUrl = dataUrl;
+          setHeroPreview(dataUrl);
+          toast("New portrait loaded! Click 'Apply & Publish Photo' to make it live.");
+        });
+      });
+
+      document.getElementById("savePhotoNowBtn").addEventListener("click", async () => {
+        const val = document.getElementById("pPhotoUrl").value.trim() || "assets/iktadarul-portrait.jpg";
+        state.profile.portraitUrl = val;
+        setHeroPreview(val);
+        await saveAll("Hero portrait updated & published!");
+      });
+
+      document.getElementById("resetPhotoBtn").addEventListener("click", async () => {
+        document.getElementById("pPhotoUrl").value = "assets/iktadarul-portrait.jpg";
+        state.profile.portraitUrl = "assets/iktadarul-portrait.jpg";
+        setHeroPreview("assets/iktadarul-portrait.jpg");
+        await saveAll("Restored default hero portrait.");
+      });
+
+      document.getElementById("profEditForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        state.profile = {
+          ...state.profile,
+          fullName: document.getElementById("pName").value.trim(),
+          statusPill: document.getElementById("pPill").value.trim(),
+          heroTitleMain: document.getElementById("pMain").value.trim(),
+          heroTitleItalic: document.getElementById("pItalic").value.trim(),
+          heroLead: document.getElementById("pLead").value.trim(),
+          portraitUrl: document.getElementById("pPhotoUrl").value.trim() || "assets/iktadarul-portrait.jpg",
+          email: document.getElementById("pEmail").value.trim(),
+          phone: document.getElementById("pPhone").value.trim(),
+          facebookUrl: document.getElementById("pFb").value.trim()
+        };
+        await saveAll("Profile & Hero Photo updated!");
+      });
+
+      function renderExpList() {
+        document.getElementById("expManageList").innerHTML = (state.experiences || [])
+          .map(
+            (x) => `
+            <div class="saved-row">
+              <div>
+                <span style="font-family:var(--font-mono); font-size:0.68rem; color:var(--terracotta);">${esc(x.company)} • ${esc(x.period)}</span>
+                <h4>${esc(x.role)}</h4>
+              </div>
+              <button type="button" class="btn btn-paper" style="padding:0.35rem 0.65rem; font-size:0.75rem; color:var(--terracotta);" onclick="delExp('${x.id}')">Remove</button>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      window.delExp = async function (id) {
+        state.experiences = state.experiences.filter((x) => x.id !== id);
+        renderExpList();
+        await saveAll("Role removed.");
+      };
+
+      document.getElementById("expAddForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        state.experiences.unshift({
+          id: "exp-" + Date.now(),
+          featured: true,
+          company: document.getElementById("eComp").value.trim(),
+          role: document.getElementById("eRole").value.trim(),
+          period: document.getElementById("ePeriod").value.trim(),
+          location: document.getElementById("eLoc").value.trim(),
+          summary: document.getElementById("eSum").value.trim(),
+          bullets: []
+        });
+        e.target.reset();
+        renderExpList();
+        await saveAll("New role published!");
+      });
+
+      document.getElementById("copySql").addEventListener("click", () => {
+        navigator.clipboard.writeText(document.getElementById("sqlText").textContent);
+        toast("SQL copied!");
+      });
+
+      document.getElementById("sbConfigForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        window.PortfolioStore.saveSupabaseConfig({
+          url: document.getElementById("cfgUrl").value.trim(),
+          anonKey: document.getElementById("cfgKey").value.trim()
+        });
+        await saveAll("Synced live to Supabase Cloud!");
+      });
+
+      function renderInbox() {
+        const msgs = state.inquiries || [];
+        document.getElementById("inboxBox").innerHTML = msgs.length
+          ? msgs
+              .map(
+                (m) => `
+              <div class="saved-row">
+                <div>
+                  <span style="font-family:var(--font-mono); font-size:0.68rem; color:var(--terracotta);">${esc(m.date)} • ${esc(m.subject)}</span>
+                  <h4>${esc(m.name)} (${esc(m.contact)})</h4>
+                  <p style="font-size:0.84rem; color:var(--ink-secondary);">${esc(m.message)}</p>
+                </div>
+              </div>
+            `
+              )
+              .join("")
+          : `<p style="font-size:0.85rem; color:var(--ink-muted);">No messages in inbox yet.</p>`;
+      }
+
+      document.getElementById("savePinBtn").addEventListener("click", () => {
+        const pin = document.getElementById("newPinInput").value.trim();
+        if (pin.length < 4) return toast("PIN must be at least 4 characters.");
+        window.PortfolioStore.saveSupabaseConfig({ adminPin: pin });
+        document.getElementById("newPinInput").value = "";
+        toast("Admin PIN updated!");
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", async () => {
+        if (!confirm("Restore original resume & blog content?")) return;
+        state = window.PortfolioStore.resetToDefaults();
+        renderPostsList();
+        fillProfile();
+        renderExpList();
+        await saveAll("Defaults restored.");
+      });
+
+      document.getElementById("pushLiveBtn").addEventListener("click", () => saveAll("All changes synced live!"));
+    })();
+  </script>
+</body>
+</html>
