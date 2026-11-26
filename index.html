@@ -84,7 +84,7 @@
               src="assets/iktadarul-portrait.jpg"
               id="heroImg"
               alt="Md. Iktadarul Hoque"
-              onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 420%22><rect width=%22400%22 height=%22420%22 fill=%22%23f0ece2%22/><circle cx=%22200%22 cy=%22160%22 r=%2262%22 fill=%22%23ffffff%22 stroke=%22%23d94e28%22 stroke-width=%222%22/><path d=%22M95 360c15-68 65-98 105-98s90 30 105 98%22 fill=%22%23ffffff%22 stroke=%22%23d94e28%22 stroke-width=%222%22/><text x=%22200%22 y=%22173%22 font-family=%22Georgia,serif%22 font-size=%2242%22 fill=%22%23161513%22 text-anchor=%22middle%22>IH</text></svg>';"
+              onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 420%22><rect width=%22400%22 height=%22420%22 fill=%22%23f0ece2%22/><circle cx=%22200%22 cy=%22160%22 r=%2262%22 fill=%22%23ffffff%22 stroke=%22%23d94e28%22 stroke-width=%222%22/><path d=%22M95 360c15-68 65-98 105-98s90 30 105 98%22 fill=%22%23ffffff%22 stroke=%22%23d94e28%22 stroke-width=%222%22/><text x=%22200%22 y=%22173%22 font-family=%22Georgia,serif%22 font-size=%2242%22 fill=%22%23161513%22 text-anchor=%22middle%22>IH</text></svg>';}"
             />
           </div>
           <div class="portrait-plate">
@@ -98,7 +98,7 @@
       </div>
     </section>
 
-    <!-- Featured Essays (Addictive Reader Hook) -->
+    <!-- Featured Essays -->
     <section class="page-section">
       <div class="container">
         <div class="section-top">
@@ -253,7 +253,11 @@
         document.getElementById("heroLead").textContent = p.heroLead;
         document.getElementById("plateName").textContent = p.fullName;
         document.getElementById("plateCity").textContent = p.currentCity;
-        if (p.portraitUrl) document.getElementById("heroImg").src = p.portraitUrl;
+        if (p.portraitUrl) {
+          const img = document.getElementById("heroImg");
+          delete img.dataset.fb;
+          img.src = p.portraitUrl;
+        }
         if (p.facebookUrl) {
           document.getElementById("heroFb").href = p.facebookUrl;
           document.getElementById("cFb").href = p.facebookUrl;
@@ -270,6 +274,7 @@
             (post) => `
             <a href="journal.html?post=${encodeURIComponent(post.id)}" class="essay-card">
               <div>
+                ${post.coverImage ? `<img src="${esc(post.coverImage)}" alt="" class="essay-cover-thumb" />` : ""}
                 <div class="essay-card-top">
                   <span class="topic-tag">${esc(post.category)}</span>
                   <span class="read-time">${esc(post.readTime || "4 min read")}</span>
