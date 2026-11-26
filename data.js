@@ -1,91 +1,103 @@
 /**
- * MD. IKTADARUL HOQUE — PORTFOLIO DATA & LIVE SYNC ENGINE
- * Supports instant zero-config local persistence + real-time Supabase Cloud Sync.
+ * MD. IKTADARUL HOQUE — SHARED CONTENT STORE & LIVE SYNC ENGINE
  */
-
 window.DEFAULT_PORTFOLIO_DATA = {
   profile: {
     fullName: "Md. Iktadarul Hoque",
     monogram: "IH",
-    statusPill: "Management Trainee Officer • Baly Trade Link, Step Group",
-    heroTitleMain: "Bridging Commercial Precision with",
-    heroTitleItalic: "Human-Centric Strategy.",
+    statusPill: "Writing from Chattogram • MTO at Baly Trade Link, Step Group",
+    heroTitleMain: "Ideas, Trade Craft &",
+    heroTitleItalic: "Human Ambition.",
     heroLead:
-      "Tracing a disciplined journey from Brahmanbaria to Dhaka and Chattogram—combining an MBA in Supply Chain Management with hands-on execution in statutory VAT compliance, LC/RTGS trade finance, digital financial services, and creative business thinking.",
+      "The personal journal and executive archive of Md. Iktadarul Hoque. Tracing a journey from Brahmanbaria to Dhaka and Chattogram—where statutory VAT compliance, LC/RTGS trade finance, digital fintech, and human-centered leadership meet.",
     portraitUrl: "assets/iktadarul-portrait.jpg",
     statBadgeValue: "3.53",
-    statBadgeLabel: "MBA CGPA • Supply Chain Management",
+    statBadgeLabel: "UCTC MBA • Supply Chain",
     email: "mdiktadarulhoque@gmail.com",
     phone: "+880 1814-232557",
     facebookUrl: "https://www.facebook.com/iktadaarr",
-    currentCity: "Chandgaon, Chattogram, Bangladesh",
-    hometown: "Brahmanbaria, Bangladesh",
-    languages: "Bangla (Native) • English (Professional)"
+    currentCity: "Chandgaon, Chattogram",
+    hometown: "Brahmanbaria, Bangladesh"
   },
   origins: [
     {
-      step: "Chapter I • Origins",
+      step: "01 • Where It Started",
       city: "Brahmanbaria",
-      subtitle: "Analytical Roots & Early Banking Exposure",
+      subtitle: "Science Foundation & Early Banking",
       description:
-        "Raised in Brahmanbaria, building a disciplined academic foundation in the Science Group at Bangladesh Gas Fields School & College (GPA 4.94/5.00), and later returning for a foundational banking internship at United Commercial Bank Limited (UCB).",
+        "Born and raised in Brahmanbaria, building analytical discipline in the Science Group at Bangladesh Gas Fields School & College (GPA 4.94/5.00), and later returning for an intensive banking internship at United Commercial Bank Limited (UCB).",
       highlight: "SSC GPA 4.94/5.00 • UCB Court Road Branch"
     },
     {
-      step: "Chapter II • Capital Crucible",
+      step: "02 • Capital Crucible",
       city: "Dhaka",
       subtitle: "University Leadership & Fintech Scale",
       description:
-        "Completed Higher Secondary studies at Cambrian College Dhaka (GPA 4.92/5.00) and earned a BBA in Human Resource Management from AIUB—leading business plan exhibitions before stepping into high-velocity digital service operations at bKash Limited.",
+        "Completed HSC at Cambrian College Dhaka (GPA 4.92/5.00) and earned a BBA in Human Resource Management at AIUB—leading business plan exhibitions before stepping into high-velocity digital service operations at bKash Limited.",
       highlight: "AIUB BBA (HRM) • bKash Digital Service"
     },
     {
-      step: "Chapter III • Port City Command",
+      step: "03 • Port City Command",
       city: "Chattogram",
-      subtitle: "Supply Chain MBA & Commercial Operations",
+      subtitle: "Supply Chain MBA & Commercial Trade",
       description:
-        "Earned an MBA in Supply Chain Management from the University of Creative Technology Chittagong (CGPA 3.53/4.00) and transitioned into corporate trade execution as Management Trainee Officer at Baly Trade Link, Step Group.",
-      highlight: "UCTC MBA (SCM) • MTO at Step Group"
+        "Earned an MBA in Supply Chain Management from the University of Creative Technology Chittagong (CGPA 3.53/4.00) and joined Baly Trade Link, Step Group as Management Trainee Officer overseeing VAT, LC/RTGS, and commercial execution.",
+      highlight: "UCTC MBA (SCM) • Step Group MTO"
+    }
+  ],
+  vatWorkflow: [
+    {
+      id: "step-pi",
+      stepLabel: "Stage 01 • Initiation",
+      shortTitle: "Proforma Invoice (PI)",
+      badge: "PI & Client Order",
+      summary: "Drafting commercial Proforma Invoices, emailing clients directly, and verifying order specifications.",
+      details:
+        "Every commercial cycle begins with precision. Prepares and dispatches formal Proforma Invoices (PI) via official email, responds to buyer queries promptly, and aligns delivery timelines before goods move."
+    },
+    {
+      id: "step-lc",
+      stepLabel: "Stage 02 • Settlement",
+      shortTitle: "LC & RTGS Banking",
+      badge: "Trade Finance",
+      summary: "Following up on Letter of Credit (LC) and RTGS realizations alongside official bank visits.",
+      details:
+        "Tracks incoming customer settlements through Letter of Credit (LC) and Real-Time Gross Settlement (RTGS) channels, assists the Commercial Department in organizing LC document sets, and conducts official bank visits."
+    },
+    {
+      id: "step-vat",
+      stepLabel: "Stage 03 • Tax Compliance",
+      shortTitle: "Mushak 6.3 & 6.10",
+      badge: "Statutory VAT",
+      summary: "Preparing and maintaining Mushak 6.3 tax invoices and Mushak 6.10 high-value disclosures.",
+      details:
+        "Upon payment confirmation via LC or RTGS, issues compliant Mushak 6.3 VAT challans and maintains Mushak 6.10 regulatory records in strict accordance with national VAT rules and audit standards."
+    },
+    {
+      id: "step-tally",
+      stepLabel: "Stage 04 • Dispatch & ERP",
+      shortTitle: "Challan, Tally & Archive",
+      badge: "ERP & Records",
+      summary: "Generating Delivery Challans, Sales Invoices, Tally entries, and indexed commercial archives.",
+      details:
+        "Executes accurate Delivery Challans and Sales Invoices for timely dispatch, records commercial entries in Tally software following company SOPs, and scans/indexes all physical and digital records."
     }
   ],
   experiences: [
     {
-      id: "exp-step-group",
+      id: "exp-step",
       featured: true,
       company: "Baly Trade Link • Step Group",
       role: "Management Trainee Officer (MTO)",
       period: "April 2026 – Present (Probation Completed Oct 2026)",
       location: "Chattogram, Bangladesh",
       summary:
-        "Driving end-to-end commercial operations, statutory VAT governance, trade finance settlements, and client invoicing workflows across daily B2B supply chain transactions.",
-      pillars: [
-        {
-          title: "VAT & Statutory Compliance",
-          detail:
-            "Prepare and maintain Mushak 6.3 and Mushak 6.10 VAT documents in strict adherence to national regulatory standards."
-        },
-        {
-          title: "Trade Finance & Banking",
-          detail:
-            "Follow up on customer settlements via Letter of Credit (LC) and RTGS, prepare LC documentation, and conduct official bank visits."
-        },
-        {
-          title: "Invoicing & Logistics Flow",
-          detail:
-            "Issue accurate Proforma Invoices (PI), Delivery Challans, and commercial Invoices to ensure timely dispatch and billing."
-        },
-        {
-          title: "Tally ERP & Client Relations",
-          detail:
-            "Operate Tally software for commercial accounting workflows, manage official client correspondence, and maintain structured archives."
-        }
-      ],
+        "Leading daily commercial operations, statutory VAT governance (Mushak 6.3 & 6.10), LC/RTGS trade finance documentation, invoicing, and Tally ERP workflows.",
       bullets: [
-        "Prepare and verify Mushak 6.3 tax invoices and Mushak 6.10 high-value transaction disclosures for full regulatory compliance.",
-        "Track customer realizations via LC and RTGS channels to trigger timely Mushak 6.3 issuance and complete LC document sets.",
-        "Generate Proforma Invoices (PI), Delivery Challans, and Sales Invoices with zero-defect reconciliation.",
-        "Coordinate directly with commercial banks on official trade documentation, payment advices, and compliance formalities.",
-        "Maintain digital and physical commercial archives while managing official client email queries professionally."
+        "Prepare and maintain Mushak 6.3 and Mushak 6.10 VAT documents in full statutory compliance.",
+        "Follow up on LC and RTGS customer payments to issue Mushak 6.3 and compile complete LC documentation.",
+        "Issue Proforma Invoices (PI), Delivery Challans, and commercial Invoices accurately and on schedule.",
+        "Operate Tally software for commercial accounting and manage official bank visits and client correspondence."
       ]
     },
     {
@@ -93,15 +105,13 @@ window.DEFAULT_PORTFOLIO_DATA = {
       featured: false,
       company: "bKash Limited",
       role: "Executive – Digital Service",
-      period: "31 December 2023 – 31 March 2024",
+      period: "31 Dec 2023 – 31 Mar 2024",
       location: "Mohakhali, Dhaka",
       summary:
-        "Operated inside Bangladesh's flagship mobile financial services ecosystem, supporting digital customer onboarding, verification integrity, and responsive service delivery.",
-      pillars: [],
+        "Executed high-accuracy digital customer onboarding, verification compliance, and responsive service operations at Bangladesh's largest mobile financial service provider.",
       bullets: [
-        "Executed high-accuracy digital service and customer verification workflows under strict turnaround SLAs.",
-        "Collaborated across cross-functional operational teams in Mohakhali headquarters to maintain service reliability.",
-        "Strengthened customer trust through meticulous attention to regulatory compliance and data precision."
+        "Maintained strict verification precision and SLA turnaround speed across daily digital service workflows.",
+        "Collaborated across cross-functional operational teams in Mohakhali headquarters."
       ]
     },
     {
@@ -109,154 +119,93 @@ window.DEFAULT_PORTFOLIO_DATA = {
       featured: false,
       company: "United Commercial Bank Limited (UCB)",
       role: "Banking Intern",
-      period: "25 May 2023 – 27 August 2023",
+      period: "25 May 2023 – 27 Aug 2023",
       location: "Court Road Branch, Brahmanbaria",
       summary:
-        "Completed a three-month intensive branch banking internship bridging academic business theory with frontline commercial banking operations.",
-      pillars: [],
+        "Gained frontline exposure to branch banking operations, customer account servicing, and institutional financial recordkeeping.",
       bullets: [
-        "Assisted general banking and customer service desks with account documentation, client inquiries, and operational filing.",
-        "Observed branch-level financial controls, clearing protocols, and relationship banking standards.",
-        "Earned formal commendation from branch leadership for punctuality, teamwork, and institutional discipline."
+        "Supported general banking desks with client inquiries, account documentation, and operational filing.",
+        "Commended by branch leadership for discipline, teamwork, and institutional professionalism."
       ]
     }
   ],
   education: [
     {
-      id: "edu-mba",
-      degree: "Master of Business Administration (MBA)",
+      degree: "MBA in Supply Chain Management",
       institution: "University of Creative Technology Chittagong (UCTC)",
-      major: "Major in Supply Chain Management",
       year: "2025",
       result: "CGPA 3.53 / 4.00"
     },
     {
-      id: "edu-bba",
-      degree: "Bachelor of Business Administration (BBA)",
+      degree: "BBA in Human Resource Management",
       institution: "American International University-Bangladesh (AIUB)",
-      major: "Major in Human Resource Management",
       year: "2023",
       result: "CGPA 3.35 / 4.00"
     },
     {
-      id: "edu-hsc",
-      degree: "Higher Secondary Certificate (HSC)",
+      degree: "HSC (Science Group)",
       institution: "Cambrian College Dhaka",
-      major: "Science Group",
       year: "2016",
       result: "GPA 4.92 / 5.00"
     },
     {
-      id: "edu-ssc",
-      degree: "Secondary School Certificate (SSC)",
-      institution: "Bangladesh Gas Fields School & College",
-      major: "Science Group • Brahmanbaria",
+      degree: "SSC (Science Group)",
+      institution: "Bangladesh Gas Fields School & College, Brahmanbaria",
       year: "2014",
       result: "GPA 4.94 / 5.00"
     }
   ],
   leadership: [
     {
-      id: "lead-aiub-expo",
-      tag: "University Leadership & Venture Design",
-      title: "AIUB Business Plan Exhibition — Fall 2022–2023",
+      id: "lead-1",
+      tag: "University Leadership • AIUB",
+      title: "Business Plan Exhibition — Fall 2022–2023",
       description:
-        "Awarded Certificate of Recognition by the Faculty of Business Administration, American International University-Bangladesh (AIUB), for proactive leadership, market feasibility modeling, and team presentation.",
+        "Awarded Certificate of Recognition by the Faculty of Business Administration, AIUB, for proactive leadership, venture modeling, and team presentation.",
       verifyUrl: ""
     },
     {
-      id: "lead-dual-discipline",
-      tag: "Cross-Functional Philosophy",
-      title: "Uniting Human Resource Strategy with Supply Chain Execution",
+      id: "lead-2",
+      tag: "Verified Credential • Coursera",
+      title: "Public Health & Organizational Resilience",
       description:
-        "Trained across both HRM (AIUB) and Supply Chain Management (UCTC)—bringing a rare dual lens that aligns organizational people dynamics with disciplined commercial logistics and trade compliance.",
-      verifyUrl: ""
-    },
-    {
-      id: "lead-coursera",
-      tag: "Verified Global Credential",
-      title: "Public Health & Organizational Resilience — Coursera",
-      description:
-        "Completed the specialization course 'COVID-19: What You Need to Know' with verified digital certification (ID: ZEPRZJSXRWVK).",
+        "Completed the specialization course 'COVID-19: What You Need to Know' with verified certification (ID: ZEPRZJSXRWVK).",
       verifyUrl: "https://coursera.org/verify/ZEPRZJSXRWVK"
-    }
-  ],
-  skills: [
-    {
-      domain: "Commercial & Trade Finance",
-      items: [
-        "Letter of Credit (LC) Documentation",
-        "RTGS Settlement Tracking",
-        "Proforma Invoices (PI)",
-        "Delivery Challans & Sales Invoices",
-        "Official Bank Liaison",
-        "Order-to-Delivery Coordination"
-      ]
-    },
-    {
-      domain: "VAT Compliance & ERP",
-      items: [
-        "Mushak 6.3 Preparation",
-        "Mushak 6.10 Regulatory Filing",
-        "Tally ERP Operations",
-        "Commercial Audit Archiving",
-        "Statutory Recordkeeping"
-      ]
-    },
-    {
-      domain: "HR & Digital Financial Services",
-      items: [
-        "Human Resource Principles",
-        "Digital Service & e-KYC Ops",
-        "Cross-Functional Teamwork",
-        "Client Query Resolution",
-        "Stakeholder Communication"
-      ]
-    },
-    {
-      domain: "Executive Productivity & Languages",
-      items: [
-        "Microsoft Excel (Commercial Reporting)",
-        "Microsoft Word & PowerPoint",
-        "Corporate Email Correspondence",
-        "English (Professional Fluency)",
-        "Bangla (Native Proficiency)"
-      ]
     }
   ],
   blogs: [
     {
       id: "post-commercial-desk",
-      title: "Behind the Commercial Desk: Mastering Mushak 6.3, LC & RTGS Without Losing Sight of the Human Element",
+      title: "Behind the Commercial Desk: Mastering Mushak 6.3, LC & RTGS Without Losing the Human Touch",
       category: "Supply Chain & Trade",
       date: "October 18, 2026",
       readTime: "4 min read",
-      coverImage: "",
-      glyph: "I",
+      likes: 48,
       status: "published",
+      pullQuote: "Accuracy in commercial documentation is never mere paperwork—it is the clearest language of trust between a company and its client.",
       excerpt:
-        "In commercial operations, a single mismatched figure on a Proforma Invoice or a delayed RTGS advice can stall an entire delivery chain. Here is what six months at Step Group taught me about precision and trust.",
+        "In commercial operations, a single mismatched figure on a Proforma Invoice or a delayed RTGS advice can stall an entire delivery chain. Here is what six months at Step Group taught me.",
       content: [
         "When you step from a university lecture hall into a live commercial department, you quickly realize that supply chain management is not merely a diagram of warehouses and trucks—it is a living chain of documents, statutory compliance, and human accountability.",
-        "During my probation as a Management Trainee Officer at Baly Trade Link, Step Group, my daily rhythm revolved around the critical intersection of finance, taxation, and customer fulfillment. Whether preparing Mushak 6.3 and Mushak 6.10 VAT records or reconciling customer payments arriving through Letter of Credit (LC) and RTGS channels, accuracy is never optional.",
+        "During my probation as a Management Trainee Officer at Baly Trade Link, Step Group, my daily rhythm revolved around the critical intersection of finance, taxation, and customer fulfillment. Whether preparing Mushak 6.3 and Mushak 6.10 VAT records or reconciling customer payments arriving through Letter of Credit (LC) and RTGS channels, precision is never optional.",
         "One of the most valuable lessons I have internalized is that documentation is actually a form of customer service. When a Proforma Invoice (PI), Delivery Challan, and commercial invoice align seamlessly—and when bank visits and email updates happen proactively—clients experience reliability before a single carton even reaches their gate.",
         "Combining Tally software discipline with clear, empathetic communication turns routine paperwork into genuine commercial momentum."
       ]
     },
     {
       id: "post-three-cities",
-      title: "From Brahmanbaria to Dhaka & Chattogram: Why Combining HR with Supply Chain Changed How I View Business",
+      title: "From Brahmanbaria to Dhaka & Chattogram: Why Pairing HR with Supply Chain Changed How I Think",
       category: "Career & Leadership",
       date: "August 09, 2026",
       readTime: "5 min read",
-      coverImage: "",
-      glyph: "II",
+      likes: 64,
       status: "published",
+      pullQuote: "Systems move goods and statutory rules protect enterprises, but motivated people drive every single link in the chain.",
       excerpt:
-        "People often ask why I paired a BBA in Human Resource Management at AIUB with an MBA in Supply Chain Management at UCTC. Across three cities and three industries, that combination became my greatest edge.",
+        "People often ask why I paired a BBA in Human Resource Management at AIUB with an MBA in Supply Chain Management at UCTC. Across three cities and three industries, that blend became my edge.",
       content: [
-        "My journey began in Brahmanbaria, where studying science at Bangladesh Gas Fields School & College taught me structured problem-solving, and later interning at United Commercial Bank (UCB) introduced me to institutional discipline.",
-        "Moving to Dhaka for Cambrian College and later American International University-Bangladesh (AIUB) opened a wider horizon. Majoring in Human Resource Management—and stepping onto the floor of the AIUB Business Plan Exhibition—taught me how organizations motivate teams, resolve friction, and turn ideas into collaborative execution.",
+        "My journey began in Brahmanbaria, where studying science at Bangladesh Gas Fields School & College taught me structured problem-solving, and later interning at United Commercial Bank (UCB) introduced me to institutional banking discipline.",
+        "Moving to Dhaka for Cambrian College and later American International University-Bangladesh (AIUB) opened a wider horizon. Majoring in Human Resource Management—and stepping onto the floor of the AIUB Business Plan Exhibition—taught me how organizations align teams and turn ideas into collaborative execution.",
         "When I later joined bKash Limited in Mohakhali as an Executive in Digital Service, I witnessed how technology and human process discipline scale to serve millions of users every single day.",
         "Relocating to Chattogram—the commercial heartbeat of Bangladesh—to pursue my MBA in Supply Chain Management at UCTC connected the final puzzle piece. Systems move goods, and compliance protects organizations, but people drive every link in the chain."
       ]
@@ -267,15 +216,15 @@ window.DEFAULT_PORTFOLIO_DATA = {
       category: "Creative & Personal",
       date: "June 22, 2026",
       readTime: "3 min read",
-      coverImage: "",
-      glyph: "III",
+      likes: 39,
       status: "published",
+      pullQuote: "Creativity inside corporate life looks like turning a chaotic archive into an effortless system or writing an email that solves a problem in three lines.",
       excerpt:
-        "Corporate rigor does not mean shutting down creative curiosity. From designing business exhibition concepts to writing reflective essays, creativity sharpens how we solve everyday operational bottlenecks.",
+        "Corporate rigor does not mean shutting down creative curiosity. From designing business exhibition concepts to writing reflective essays, creativity sharpens operational problem-solving.",
       content: [
         "There is an outdated myth that commercial and financial roles require purely mechanical thinking. In reality, some of the best operational improvements come from creative framing—asking how an archive can be indexed faster, how a client email can bring clarity in three sentences instead of ten, or how a business plan can tell a compelling story.",
         "Back during the Fall 2022–2023 Business Plan Exhibition at AIUB, building a venture concept from scratch reminded me how energizing it is to blend analytical numbers with visual storytelling and human insight.",
-        "This personal journal is my space to document those intersections—sharing reflections on career growth, commercial trade craft, and the everyday observations that keep work meaningful."
+        "This journal is my personal studio to document those intersections—sharing reflections on career growth, commercial trade craft, and the everyday observations that keep work meaningful."
       ]
     }
   ],
@@ -283,8 +232,8 @@ window.DEFAULT_PORTFOLIO_DATA = {
 };
 
 window.PortfolioStore = (function () {
-  const STORAGE_KEY = "iktadarul_portfolio_state_v1";
-  const SUPABASE_CFG_KEY = "iktadarul_supabase_cfg_v1";
+  const STORAGE_KEY = "iktadarul_editorial_v2";
+  const SUPABASE_CFG_KEY = "iktadarul_sb_cfg_v2";
 
   function cloneDefault() {
     return JSON.parse(JSON.stringify(window.DEFAULT_PORTFOLIO_DATA));
@@ -306,8 +255,7 @@ window.PortfolioStore = (function () {
   }
 
   function saveSupabaseConfig(cfg) {
-    const current = getSupabaseConfig();
-    const merged = { ...current, ...cfg };
+    const merged = { ...getSupabaseConfig(), ...cfg };
     localStorage.setItem(SUPABASE_CFG_KEY, JSON.stringify(merged));
     return merged;
   }
@@ -321,8 +269,7 @@ window.PortfolioStore = (function () {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return cloneDefault();
-      const parsed = JSON.parse(raw);
-      return { ...cloneDefault(), ...parsed };
+      return { ...cloneDefault(), ...JSON.parse(raw) };
     } catch (e) {
       return cloneDefault();
     }
@@ -335,40 +282,32 @@ window.PortfolioStore = (function () {
   async function load() {
     const localData = getLocalData();
     const cfg = getSupabaseConfig();
-    if (!cfg.url || !cfg.anonKey) {
-      return { data: localData, source: "local" };
-    }
+    if (!cfg.url || !cfg.anonKey) return { data: localData, source: "local" };
     try {
-      const endpoint = `${cfg.url}/rest/v1/${cfg.table}?id=eq.${encodeURIComponent(cfg.rowId)}&select=payload,updated_at`;
-      const res = await fetch(endpoint, {
-        headers: {
-          apikey: cfg.anonKey,
-          Authorization: `Bearer ${cfg.anonKey}`
-        }
+      const url = `${cfg.url}/rest/v1/${cfg.table}?id=eq.${encodeURIComponent(cfg.rowId)}&select=payload`;
+      const res = await fetch(url, {
+        headers: { apikey: cfg.anonKey, Authorization: `Bearer ${cfg.anonKey}` }
       });
-      if (!res.ok) throw new Error("Supabase fetch status " + res.status);
+      if (!res.ok) throw new Error("HTTP " + res.status);
       const rows = await res.json();
-      if (Array.isArray(rows) && rows.length > 0 && rows[0].payload) {
+      if (Array.isArray(rows) && rows.length && rows[0].payload) {
         const merged = { ...cloneDefault(), ...rows[0].payload };
         setLocalData(merged);
-        return { data: merged, source: "cloud", updatedAt: rows[0].updated_at };
+        return { data: merged, source: "cloud" };
       }
-      return { data: localData, source: "local-fallback" };
-    } catch (err) {
-      console.warn("Cloud sync read fallback to local:", err);
-      return { data: localData, source: "local-offline" };
+      return { data: localData, source: "local" };
+    } catch (e) {
+      return { data: localData, source: "local" };
     }
   }
 
   async function save(data) {
     setLocalData(data);
     const cfg = getSupabaseConfig();
-    if (!cfg.url || !cfg.anonKey) {
-      return { ok: true, mode: "local" };
-    }
+    if (!cfg.url || !cfg.anonKey) return { ok: true, mode: "local" };
     try {
-      const endpoint = `${cfg.url}/rest/v1/${cfg.table}`;
-      const res = await fetch(endpoint, {
+      const url = `${cfg.url}/rest/v1/${cfg.table}`;
+      const res = await fetch(url, {
         method: "POST",
         headers: {
           apikey: cfg.anonKey,
@@ -376,19 +315,11 @@ window.PortfolioStore = (function () {
           "Content-Type": "application/json",
           Prefer: "resolution=merge-duplicates,return=representation"
         },
-        body: JSON.stringify({
-          id: cfg.rowId,
-          payload: data,
-          updated_at: new Date().toISOString()
-        })
+        body: JSON.stringify({ id: cfg.rowId, payload: data, updated_at: new Date().toISOString() })
       });
-      if (!res.ok) {
-        const errText = await res.text();
-        throw new Error(errText || "HTTP " + res.status);
-      }
+      if (!res.ok) throw new Error(await res.text());
       return { ok: true, mode: "cloud" };
     } catch (err) {
-      console.error("Supabase save error:", err);
       return { ok: false, mode: "local-only", error: err.message };
     }
   }
@@ -396,11 +327,7 @@ window.PortfolioStore = (function () {
   async function submitInquiry(entry) {
     const current = getLocalData();
     current.inquiries = current.inquiries || [];
-    current.inquiries.unshift({
-      id: "inq-" + Date.now(),
-      date: new Date().toLocaleString(),
-      ...entry
-    });
+    current.inquiries.unshift({ id: "inq-" + Date.now(), date: new Date().toLocaleString(), ...entry });
     return await save(current);
   }
 
