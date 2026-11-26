@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Journey, Trade Craft &amp; Academics — Md. Iktadarul Hoque</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .route-atlas {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .atlas-card {
+      background: var(--paper-elevated);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 1.85rem;
+      box-shadow: var(--shadow-card);
+      position: relative;
+    }
+    .atlas-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 1.85rem;
+      right: 1.85rem;
+      height: 3px;
+      background: var(--terracotta);
+      border-radius: 0 0 4px 4px;
+    }
+    .role-strip {
+      background: var(--paper-elevated);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 1.85rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow-card);
+    }
+    .role-strip.is-current {
+      border-color: var(--terracotta-border);
+      background: linear-gradient(135deg, #ffffff 0%, #fcf8f3 100%);
+    }
+    .edu-card-mini {
+      background: var(--paper-elevated);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 1.4rem 1.6rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.9rem;
+    }
+    @media (max-width: 900px) {
+      .route-atlas {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-lockup">
+        <div class="brand-seal">IH</div>
+        <div class="brand-meta">
+          <span class="brand-title">Md. Iktadarul Hoque</span>
+          <span class="brand-sub">Origins • Trade Craft • Credentials</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html">Front Page</a>
+        <a href="journal.html">The Journal</a>
+        <a href="journey.html" class="active">Journey &amp; Trade Craft</a>
+        <a href="index.html#connect">Connect</a>
+      </nav>
+
+      <div class="nav-cta-wrap">
+        <a href="journal.html" class="btn btn-primary" style="padding: 0.55rem 1.05rem; font-size: 0.82rem;">Read Essays →</a>
+        <button class="hamburger-btn" id="menuToggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Chapter I: Three-City Route Map -->
+    <section class="page-section">
+      <div class="container">
+        <span class="eyebrow">Chapter I • Geographical Trajectory</span>
+        <h1 class="display-title">Where It Started: <em>Three Cities,</em> One Discipline.</h1>
+        <p class="hero-summary" style="max-width: 680px;">
+          From early analytical roots in Brahmanbaria to university leadership and fintech velocity in Dhaka, and commercial supply chain command in Chattogram.
+        </p>
+
+        <div class="route-atlas" id="originAtlas"></div>
+      </div>
+    </section>
+
+    <!-- Chapter II: Interactive Animated VAT, Tax & Commercial Workflow Engine -->
+    <section class="page-section" id="vat-engine" style="background: var(--paper-tint);">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <span class="eyebrow">Chapter II • Interactive Paper Dossier</span>
+            <h2 class="section-heading">Statutory VAT, Tax &amp; Trade Finance Workflow</h2>
+          </div>
+          <button type="button" class="btn btn-primary" id="simulateFlowBtn">▶ Simulate Live Workflow</button>
+        </div>
+
+        <div class="vat-studio-box">
+          <div class="vat-studio-header">
+            <div>
+              <strong style="font-family: var(--font-serif); font-size: 1.35rem; display: block;">Baly Trade Link • Step Group Commercial Desk</strong>
+              <span style="font-size: 0.84rem; color: var(--ink-secondary);">Click any stage below or press Simulate to see how Proforma Invoices, LC/RTGS payments, and Mushak 6.3 / 6.10 VAT records unfold.</span>
+            </div>
+            <span id="simStatusLabel" style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--terracotta); font-weight: 600;">● Interactive Mode Ready</span>
+          </div>
+
+          <!-- Animated Ink Flow Line -->
+          <svg class="ink-flow-svg" viewBox="0 0 1000 22" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="40" y1="11" x2="960" y2="11" class="ink-dash-line" />
+            <circle id="flowPacket" cx="40" cy="11" r="6" fill="#d94e28" />
+          </svg>
+
+          <!-- 4 Interactive Stage Nodes -->
+          <div class="pipeline-track" id="pipelineTrack"></div>
+
+          <!-- Expandable Paper Accordion Dossiers -->
+          <div class="dossier-stack" id="dossierStack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter III: Corporate Track Record -->
+    <section class="page-section">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <span class="eyebrow">Chapter III • Corporate Experience</span>
+            <h2 class="section-heading">Commercial Trade, Fintech &amp; Banking</h2>
+          </div>
+        </div>
+
+        <div id="careerList"></div>
+      </div>
+    </section>
+
+    <!-- Chapter IV: Education & University Leadership -->
+    <section class="page-section" style="background: var(--paper-tint);">
+      <div class="container">
+        <div class="bento-grid">
+          <div class="span-7">
+            <span class="eyebrow">Chapter IV • Academic Pedigree</span>
+            <h2 class="section-heading" style="margin-bottom: 1.5rem;">Education Timeline</h2>
+            <div id="eduList"></div>
+          </div>
+
+          <div class="span-5">
+            <span class="eyebrow">Campus &amp; Recognition</span>
+            <h2 class="section-heading" style="margin-bottom: 1.5rem;">University Life &amp; Leadership</h2>
+            <div id="leadershipCards"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div><strong>Md. Iktadarul Hoque</strong> • Journey, Trade Craft &amp; Academics.</div>
+      <div class="footer-links">
+        <a href="index.html">Front Page</a>
+        <a href="journal.html">The Journal</a>
+        <a href="admin.html" style="font-family: var(--font-mono); font-size: 0.74rem;">⚙ Studio Admin</a>
+        <span class="edgelead-credit">©edgelead.online</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      function esc(s) {
+        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      document.getElementById("menuToggle").addEventListener("click", () => {
+        document.getElementById("navMenu").classList.toggle("open");
+      });
+
+      const stepIcons = [
+        `<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>`,
+        `<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg>`,
+        `<svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>`,
+        `<svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`
+      ];
+
+      let activeStepIdx = 0;
+      let simTimer = null;
+
+      function activateVatStep(idx, steps) {
+        activeStepIdx = idx;
+        const packetX = [120, 380, 640, 890][idx] || 120;
+        const packet = document.getElementById("flowPacket");
+        if (packet) {
+          packet.style.transition = "cx 0.55s cubic-bezier(0.22, 1, 0.36, 1)";
+          packet.setAttribute("cx", packetX);
+        }
+
+        document.querySelectorAll(".pipeline-node").forEach((n, i) => {
+          n.classList.toggle("active", i === idx);
+        });
+        document.querySelectorAll(".paper-dossier").forEach((d, i) => {
+          d.classList.toggle("is-open", i === idx);
+        });
+        if (steps[idx]) {
+          document.getElementById("simStatusLabel").textContent = "● Active: " + steps[idx].shortTitle;
+        }
+      }
+
+      window.PortfolioStore.load().then(({ data }) => {
+        // 1. Origins
+        document.getElementById("originAtlas").innerHTML = (data.origins || [])
+          .map(
+            (o) => `
+            <div class="atlas-card">
+              <span class="eyebrow">${esc(o.step)}</span>
+              <h3 style="font-family:var(--font-serif); font-size:1.75rem; margin-bottom:0.25rem;">${esc(o.city)}</h3>
+              <div style="font-size:0.84rem; font-weight:700; color:var(--slate-green); margin-bottom:0.75rem;">${esc(o.subtitle)}</div>
+              <p style="font-size:0.92rem; color:var(--ink-secondary); margin-bottom:1.1rem;">${esc(o.description)}</p>
+              <div style="font-family:var(--font-mono); font-size:0.72rem; padding-top:0.85rem; border-top:1px solid var(--hairline);">${esc(o.highlight)}</div>
+            </div>
+          `
+          )
+          .join("");
+
+        // 2. Animated VAT Workflow
+        const steps = data.vatWorkflow || [];
+        document.getElementById("pipelineTrack").innerHTML = steps
+          .map(
+            (st, idx) => `
+            <button type="button" class="pipeline-node ${idx === 0 ? "active" : ""}" data-step="${idx}">
+              <div class="node-icon-box">${stepIcons[idx % stepIcons.length]}</div>
+              <span class="pipeline-step-num">${esc(st.stepLabel)}</span>
+              <h4>${esc(st.shortTitle)}</h4>
+              <p>${esc(st.summary)}</p>
+            </button>
+          `
+          )
+          .join("");
+
+        document.getElementById("dossierStack").innerHTML = steps
+          .map(
+            (st, idx) => `
+            <div class="paper-dossier ${idx === 0 ? "is-open" : ""}" data-dossier="${idx}">
+              <button type="button" class="dossier-trigger" data-toggle="${idx}">
+                <div class="dossier-title-group">
+                  <span class="dossier-badge">${esc(st.badge)}</span>
+                  <h4>${esc(st.shortTitle)} — Operational Protocol</h4>
+                </div>
+                <span class="dossier-chevron">⌄</span>
+              </button>
+              <div class="dossier-drawer">
+                <div class="dossier-inner">
+                  <div class="dossier-body">
+                    <p>${esc(st.details)}</p>
+                    <div class="ink-stamp">VERIFIED • ${esc(st.badge)}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+
+        document.querySelectorAll(".pipeline-node").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            clearInterval(simTimer);
+            activateVatStep(Number(btn.getAttribute("data-step")), steps);
+          });
+        });
+
+        document.querySelectorAll(".dossier-trigger").forEach((trg) => {
+          trg.addEventListener("click", () => {
+            clearInterval(simTimer);
+            const idx = Number(trg.getAttribute("data-toggle"));
+            const parent = trg.closest(".paper-dossier");
+            const alreadyOpen = parent.classList.contains("is-open");
+            if (alreadyOpen) {
+              parent.classList.remove("is-open");
+            } else {
+              activateVatStep(idx, steps);
+            }
+          });
+        });
+
+        document.getElementById("simulateFlowBtn").addEventListener("click", () => {
+          clearInterval(simTimer);
+          let step = 0;
+          activateVatStep(0, steps);
+          simTimer = setInterval(() => {
+            step++;
+            if (step >= steps.length) {
+              clearInterval(simTimer);
+              document.getElementById("simStatusLabel").textContent = "● Cycle Complete • Statutory VAT & Archive Verified";
+              return;
+            }
+            activateVatStep(step, steps);
+          }, 1750);
+        });
+
+        // 3. Corporate Experience
+        document.getElementById("careerList").innerHTML = (data.experiences || [])
+          .map(
+            (exp) => `
+            <div class="role-strip ${exp.featured ? "is-current" : ""}">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+                <div>
+                  <span class="eyebrow" style="margin-bottom:0.3rem;">${esc(exp.company)}</span>
+                  <h3 style="font-family:var(--font-serif); font-size:1.6rem;">${esc(exp.role)}</h3>
+                </div>
+                <div style="text-align:right;">
+                  <span class="dossier-badge">${esc(exp.period)}</span>
+                  <div style="font-size:0.78rem; color:var(--ink-muted); margin-top:0.3rem;">${esc(exp.location)}</div>
+                </div>
+              </div>
+              <p style="color:var(--ink-secondary); margin-bottom:1rem;">${esc(exp.summary)}</p>
+              <ul style="padding-left:1.2rem; display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:0.5rem 1.5rem; font-size:0.9rem; color:var(--ink-secondary);">
+                ${(exp.bullets || []).map((b) => `<li>${esc(b)}</li>`).join("")}
+              </ul>
+            </div>
+          `
+          )
+          .join("");
+
+        // 4. Education & Leadership
+        document.getElementById("eduList").innerHTML = (data.education || [])
+          .map(
+            (ed) => `
+            <div class="edu-card-mini">
+              <div>
+                <h4 style="font-family:var(--font-serif); font-size:1.25rem;">${esc(ed.degree)}</h4>
+                <div style="font-size:0.86rem; color:var(--ink-secondary);">${esc(ed.institution)}</div>
+              </div>
+              <div style="text-align:right; flex-shrink:0;">
+                <span style="font-family:var(--font-mono); font-size:0.74rem; color:var(--terracotta); display:block;">${esc(ed.year)}</span>
+                <strong style="font-family:var(--font-mono); font-size:0.8rem;">${esc(ed.result)}</strong>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+
+        document.getElementById("leadershipCards").innerHTML = (data.leadership || [])
+          .map(
+            (ld) => `
+            <div class="bento-card" style="margin-bottom:1rem;">
+              <span class="eyebrow">${esc(ld.tag)}</span>
+              <h4 style="font-family:var(--font-serif); font-size:1.25rem; margin-bottom:0.45rem;">${esc(ld.title)}</h4>
+              <p style="font-size:0.88rem; color:var(--ink-secondary);">${esc(ld.description)}</p>
+              ${
+                ld.verifyUrl
+                  ? `<a href="${esc(ld.verifyUrl)}" target="_blank" rel="noopener noreferrer" class="read-cta" style="display:inline-block; margin-top:0.65rem; font-size:0.8rem;">Verify Credential ↗</a>`
+                  : ""
+              }
+            </div>
+          `
+          )
+          .join("");
+      });
+    })();
+  </script>
+</body>
+</html>
