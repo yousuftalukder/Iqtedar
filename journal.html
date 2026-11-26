@@ -83,6 +83,14 @@
       padding: clamp(1.75rem, 4vw, 3.4rem);
       box-shadow: var(--shadow-paper);
     }
+    .reader-hero-img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 1.65rem;
+      border: 1px solid var(--hairline);
+    }
     .reader-title {
       font-family: var(--font-serif);
       font-size: clamp(2rem, 3.8vw, 3rem);
@@ -227,6 +235,7 @@
 
     <!-- Right Distraction-Free Article Sheet -->
     <article class="reader-sheet" id="readerSheet">
+      <img src="" id="artCoverImg" alt="" class="reader-hero-img" style="display:none;" />
       <span class="topic-tag" id="artCat">Supply Chain &amp; Trade</span>
       <h2 class="reader-title" id="artTitle">Loading Essay...</h2>
       <div class="reader-byline">
@@ -329,6 +338,13 @@
 
       function selectArticle(post, scrollTop) {
         currentPost = post;
+        const coverEl = document.getElementById("artCoverImg");
+        if (post.coverImage) {
+          coverEl.src = post.coverImage;
+          coverEl.style.display = "block";
+        } else {
+          coverEl.style.display = "none";
+        }
         document.getElementById("artCat").textContent = post.category;
         document.getElementById("artTitle").textContent = post.title;
         document.getElementById("artDate").textContent = post.date;
@@ -345,7 +361,6 @@
         });
         document.getElementById("artBody").innerHTML = html;
 
-        // Up next recommendation
         const published = (state.blogs || []).filter((b) => b.status !== "draft");
         const curIdx = published.findIndex((b) => b.id === post.id);
         const nextPost = published[(curIdx + 1) % published.length];
