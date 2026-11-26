@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Admin CMS — Md. Iktadarul Hoque</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .admin-shell {
+      min-height: 100vh;
+      padding-bottom: 4rem;
+    }
+    .admin-topbar {
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 90;
+    }
+    .admin-topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 2rem 0 1.75rem;
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 1rem;
+    }
+    .admin-tab {
+      padding: 0.65rem 1.15rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .admin-tab.active, .admin-tab:hover {
+      background: var(--gold-dim);
+      border-color: var(--gold-border);
+      color: var(--gold);
+    }
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    .cms-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+    .cms-card {
+      background: var(--bg-glass);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 1.85rem;
+      margin-bottom: 1.5rem;
+    }
+    .cms-card h2, .cms-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      margin-bottom: 0.4rem;
+    }
+    .item-row {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .item-row h4 {
+      font-size: 0.98rem;
+      margin-bottom: 0.25rem;
+    }
+    .item-row p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+    .row-actions {
+      display: flex;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+    .btn-sm {
+      padding: 0.42rem 0.78rem;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #f87171;
+    }
+    .btn-danger:hover {
+      background: rgba(239, 68, 68, 0.25);
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+    }
+    .status-published {
+      background: var(--emerald-dim);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .status-draft {
+      background: var(--gold-dim);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+    }
+    .sql-box {
+      background: #060911;
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      padding: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: #cbd5e1;
+      overflow-x: auto;
+      white-space: pre;
+      margin: 0.75rem 0;
+    }
+    .lock-screen {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+    }
+    .lock-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-glass);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      padding: 2.35rem;
+      text-align: center;
+      box-shadow: var(--shadow-elevated);
+    }
+    @media (max-width: 920px) {
+      .cms-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-backdrop"></div>
+
+  <!-- Security Lock Gate -->
+  <div class="lock-screen" id="lockScreen">
+    <div class="lock-card">
+      <div class="brand-monogram" style="margin: 0 auto 1rem; width: 52px; height: 52px; font-size: 1.5rem;">IH</div>
+      <span class="eyebrow" style="justify-content: center;">Executive Studio CMS</span>
+      <h1 style="font-family: var(--font-serif); font-size: 2rem; margin-bottom: 0.5rem;">Admin Access</h1>
+      <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+        Enter your Studio PIN to edit live portfolio content, career milestones, and blog posts.
+      </p>
+      <form id="unlockForm">
+        <div class="form-group">
+          <input type="password" id="pinInput" class="form-control" style="text-align: center; letter-spacing: 0.25em; font-size: 1.1rem;" placeholder="••••" required autofocus />
+        </div>
+        <button type="submit" class="btn btn-gold" style="width: 100%;">Unlock Studio →</button>
+      </form>
+      <p style="font-size: 0.76rem; color: var(--text-muted); margin-top: 1.1rem;">
+        Default PIN: <code style="color: var(--gold);">2026</code> (Change anytime inside Live Sync &amp; Settings)
+      </p>
+      <div style="margin-top: 1.25rem;">
+        <a href="index.html" style="font-size: 0.82rem; color: var(--text-secondary);">← Return to Public Portfolio</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Admin Workspace -->
+  <div class="admin-shell" id="adminWorkspace" style="display: none;">
+    <header class="admin-topbar">
+      <div class="container admin-topbar-inner">
+        <div class="brand-mark">
+          <div class="brand-monogram">IH</div>
+          <div class="brand-text">
+            <span class="brand-name">Studio Admin &amp; Live Publisher</span>
+            <span class="brand-role" id="cloudStatusText">Checking sync mode...</span>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center;">
+          <a href="index.html" target="_blank" class="btn btn-outline btn-sm">View Public Site ↗</a>
+          <button id="globalPublishBtn" class="btn btn-gold btn-sm">Publish Live Now</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="tab-blogs">1. Blog &amp; Creativity Studio</button>
+        <button class="admin-tab" data-tab="tab-profile">2. Profile &amp; Origin Story</button>
+        <button class="admin-tab" data-tab="tab-career">3. Experience &amp; Education</button>
+        <button class="admin-tab" data-tab="tab-sync">4. Live Cloud Sync (Supabase) &amp; Inbox</button>
+      </div>
+
+      <!-- TAB 1: BLOG & CREATIVITY STUDIO -->
+      <section class="tab-panel active" id="tab-blogs">
+        <div class="cms-grid">
+          <div class="cms-card">
+            <h2 id="blogEditorHeading">Write New Essay or Creative Post</h2>
+            <p style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 1.35rem;">
+              Publish career insights, supply chain reflections, or creative writing directly to your live site.
+            </p>
+
+            <form id="blogForm">
+              <input type="hidden" id="editPostId" />
+              <div class="form-group">
+                <label for="postTitle">Article Title</label>
+                <input type="text" id="postTitle" class="form-control" required placeholder="e.g., Lessons from International Trade Finance & LC Operations" />
+              </div>
+
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem;">
+                <div class="form-group">
+                  <label for="postCategory">Category</label>
+                  <select id="postCategory" class="form-control">
+                    <option value="Supply Chain & Trade">Supply Chain &amp; Trade</option>
+                    <option value="Career & Leadership">Career &amp; Leadership</option>
+                    <option value="Creative & Personal">Creative &amp; Personal</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="postStatus">Visibility Status</label>
+                  <select id="postStatus" class="form-control">
+                    <option value="published">Published Live</option>
+                    <option value="draft">Save as Draft</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem;">
+                <div class="form-group">
+                  <label for="postDate">Publication Date</label>
+                  <input type="text" id="postDate" class="form-control" placeholder="e.g., November 26, 2026" />
+                </div>
+                <div class="form-group">
+                  <label for="postReadTime">Estimated Read Time</label>
+                  <input type="text" id="postReadTime" class="form-control" value="4 min read" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="postCoverUrl">Optional Cover Image URL</label>
+                <input type="url" id="postCoverUrl" class="form-control" placeholder="https://... (leave blank for signature editorial cover)" />
+              </div>
+
+              <div class="form-group">
+                <label for="postExcerpt">Short Summary / Excerpt</label>
+                <textarea id="postExcerpt" rows="2" class="form-control" required placeholder="A compelling 1-2 sentence hook shown on the blog card..."></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="postBody">Full Essay Body (Separate paragraphs with a blank line)</label>
+                <textarea id="postBody" rows="8" class="form-control" required placeholder="Write your full article here. Press Enter twice between paragraphs..."></textarea>
+              </div>
+
+              <div style="display: flex; gap: 0.75rem;">
+                <button type="submit" class="btn btn-gold" style="flex: 1;">Save &amp; Publish Post →</button>
+                <button type="button" id="cancelEditPostBtn" class="btn btn-outline" style="display: none;">Cancel Edit</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="cms-card">
+            <h3>Published &amp; Draft Articles</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.2rem;">
+              Click Edit to update any post or Delete to remove it from the live site.
+            </p>
+            <div id="adminBlogList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: PROFILE & ORIGIN STORY -->
+      <section class="tab-panel" id="tab-profile">
+        <div class="cms-grid">
+          <div class="cms-card">
+            <h2>Executive Identity &amp; Hero Section</h2>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.25rem;">
+              Update your headline, current role badge, bio, and portrait photo.
+            </p>
+            <form id="profileForm">
+              <div class="form-group">
+                <label for="profFullName">Full Display Name</label>
+                <input type="text" id="profFullName" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="profStatusPill">Live Status Pill (Top Hero Badge)</label>
+                <input type="text" id="profStatusPill" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="profHeroMain">Hero Headline (Primary Line)</label>
+                <input type="text" id="profHeroMain" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="profHeroItalic">Hero Headline (Gold Italic Accent)</label>
+                <input type="text" id="profHeroItalic" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="profHeroLead">Executive Introduction Paragraph</label>
+                <textarea id="profHeroLead" rows="4" class="form-control" required></textarea>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem;">
+                <div class="form-group">
+                  <label for="profStatVal">Floating Card Stat</label>
+                  <input type="text" id="profStatVal" class="form-control" />
+                </div>
+                <div class="form-group">
+                  <label for="profStatLabel">Floating Card Label</label>
+                  <input type="text" id="profStatLabel" class="form-control" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="profPortraitUrl">Portrait Photo Path or URL</label>
+                <input type="text" id="profPortraitUrl" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label for="profPhotoUpload">Or Upload New Portrait Photo from Device</label>
+                <input type="file" id="profPhotoUpload" accept="image/*" class="form-control" />
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem;">
+                <div class="form-group">
+                  <label for="profEmail">Email</label>
+                  <input type="email" id="profEmail" class="form-control" />
+                </div>
+                <div class="form-group">
+                  <label for="profPhone">Phone</label>
+                  <input type="text" id="profPhone" class="form-control" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="profFacebook">Facebook Profile URL</label>
+                <input type="url" id="profFacebook" class="form-control" />
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem;">
+                <div class="form-group">
+                  <label for="profCurrentCity">Current City</label>
+                  <input type="text" id="profCurrentCity" class="form-control" />
+                </div>
+                <div class="form-group">
+                  <label for="profHometown">Hometown (Where You're From)</label>
+                  <input type="text" id="profHometown" class="form-control" />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-gold" style="width: 100%;">Save &amp; Publish Profile Changes</button>
+            </form>
+          </div>
+
+          <div class="cms-card">
+            <h3>Three-City Origin Story ("Where It Started")</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.2rem;">
+              Customize the narrative cards for Brahmanbaria, Dhaka, and Chattogram.
+            </p>
+            <div id="originsEditorList"></div>
+            <button type="button" id="saveOriginsBtn" class="btn btn-gold" style="width: 100%; margin-top: 0.5rem;">Save Origin Chapters</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: EXPERIENCE & EDUCATION -->
+      <section class="tab-panel" id="tab-career">
+        <div class="cms-grid">
+          <div class="cms-card">
+            <h2>Corporate Roles &amp; Internships</h2>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.2rem;">
+              Add a new promotion/job role or remove outdated entries.
+            </p>
+            <form id="addExpForm" style="margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-hairline);">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem;">
+                <div class="form-group">
+                  <label>Company / Organization</label>
+                  <input type="text" id="newExpCompany" class="form-control" required placeholder="e.g., Step Group" />
+                </div>
+                <div class="form-group">
+                  <label>Job Title / Designation</label>
+                  <input type="text" id="newExpRole" class="form-control" required placeholder="e.g., Senior Commercial Officer" />
+                </div>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem;">
+                <div class="form-group">
+                  <label>Period / Dates</label>
+                  <input type="text" id="newExpPeriod" class="form-control" required placeholder="e.g., October 2026 – Present" />
+                </div>
+                <div class="form-group">
+                  <label>Location</label>
+                  <input type="text" id="newExpLocation" class="form-control" required placeholder="e.g., Chattogram, Bangladesh" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Executive Summary</label>
+                <textarea id="newExpSummary" rows="2" class="form-control" required placeholder="Brief overview of your mandate..."></textarea>
+              </div>
+              <div class="form-group">
+                <label>Key Responsibilities (One per line)</label>
+                <textarea id="newExpBullets" rows="3" class="form-control" placeholder="Manage LC & RTGS settlements&#10;Oversee Mushak 6.3 VAT compliance"></textarea>
+              </div>
+              <button type="submit" class="btn btn-gold btn-sm">+ Add Role to Live Timeline</button>
+            </form>
+
+            <div id="adminExpList"></div>
+          </div>
+
+          <div class="cms-card">
+            <h2>Education &amp; University Leadership</h2>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.2rem;">
+              Manage degrees, certifications, and university leadership highlights.
+            </p>
+            <form id="addLeadForm" style="margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-hairline);">
+              <div class="form-group">
+                <label>Category Tag</label>
+                <input type="text" id="newLeadTag" class="form-control" required placeholder="e.g., University Leadership / Certification" />
+              </div>
+              <div class="form-group">
+                <label>Achievement or Leadership Title</label>
+                <input type="text" id="newLeadTitle" class="form-control" required placeholder="e.g., Supply Chain Symposium Lead" />
+              </div>
+              <div class="form-group">
+                <label>Description</label>
+                <textarea id="newLeadDesc" rows="2" class="form-control" required></textarea>
+              </div>
+              <div class="form-group">
+                <label>Optional Verification URL</label>
+                <input type="url" id="newLeadUrl" class="form-control" placeholder="https://..." />
+              </div>
+              <button type="submit" class="btn btn-gold btn-sm">+ Add Leadership / Credential</button>
+            </form>
+
+            <div id="adminEduLeadList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: LIVE CLOUD SYNC (SUPABASE) & INBOX -->
+      <section class="tab-panel" id="tab-sync">
+        <div class="cms-grid">
+          <div class="cms-card">
+            <h2>Global Live Process (Supabase Cloud Sync)</h2>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 1rem;">
+              Netlify hosts static frontend files. Connecting a free <strong>Supabase</strong> project makes every edit or blog post you publish here go <strong>live worldwide for all visitors</strong> immediately.
+            </p>
+
+            <div style="background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 12px; padding: 1rem; margin-bottom: 1.25rem;">
+              <strong style="color: var(--gold); font-size: 0.85rem; display: block; margin-bottom: 0.35rem;">Step 1: Run this SQL once in your Supabase SQL Editor</strong>
+              <div class="sql-box" id="sqlSnippet">create table if not exists public.portfolio_content (
+  id text primary key,
+  payload jsonb not null,
+  updated_at timestamptz default now()
+);
+
+alter table public.portfolio_content enable row level security;
+
+create policy "Public read portfolio"
+  on public.portfolio_content for select using (true);
+
+create policy "Public write portfolio"
+  on public.portfolio_content for insert with check (true);
+
+create policy "Public update portfolio"
+  on public.portfolio_content for update using (true);</div>
+              <button type="button" id="copySqlBtn" class="btn btn-outline btn-sm">Copy SQL Script</button>
+            </div>
+
+            <form id="supabaseForm">
+              <div class="form-group">
+                <label for="sbUrl">Supabase Project URL</label>
+                <input type="url" id="sbUrl" class="form-control" placeholder="https://xxxxxxxxxxxx.supabase.co" />
+              </div>
+              <div class="form-group">
+                <label for="sbKey">Supabase Anon Public Key</label>
+                <input type="text" id="sbKey" class="form-control" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." />
+              </div>
+              <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 1rem;">
+                Tip: To make visitors on other phones/computers load from Supabase automatically, also paste these two values into <code>config.js</code> before uploading to Netlify.
+              </p>
+              <button type="submit" class="btn btn-gold" style="width: 100%;">Save &amp; Sync All Data to Supabase Cloud</button>
+            </form>
+          </div>
+
+          <div>
+            <div class="cms-card">
+              <h3>Visitor Messages Inbox</h3>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem;">
+                Messages submitted via your portfolio's contact form.
+              </p>
+              <div id="inboxList"></div>
+            </div>
+
+            <div class="cms-card">
+              <h3>Security &amp; Backup Controls</h3>
+              <div class="form-group">
+                <label for="newAdminPin">Change Studio Admin PIN</label>
+                <div style="display: flex; gap: 0.6rem;">
+                  <input type="text" id="newAdminPin" class="form-control" placeholder="New PIN (e.g., 2026)" />
+                  <button type="button" id="updatePinBtn" class="btn btn-outline">Update PIN</button>
+                </div>
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.25rem;">
+                <button type="button" id="exportJsonBtn" class="btn btn-outline btn-sm">Download JSON Backup</button>
+                <button type="button" id="resetDefaultBtn" class="btn btn-danger btn-sm">Reset to Original Resume Data</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      let state = null;
+
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 3400);
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Security Unlock
+      document.getElementById("unlockForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const entered = document.getElementById("pinInput").value.trim();
+        const cfg = window.PortfolioStore.getSupabaseConfig();
+        if (entered === cfg.adminPin) {
+          document.getElementById("lockScreen").style.display = "none";
+          document.getElementById("adminWorkspace").style.display = "block";
+          await initAdmin();
+        } else {
+          showToast("Incorrect PIN. Default is 2026.");
+        }
+      });
+
+      // Tabs
+      document.querySelectorAll(".admin-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".admin-tab").forEach((t) => t.classList.remove("active"));
+          document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+          tab.classList.add("active");
+          document.getElementById(tab.getAttribute("data-tab")).classList.add("active");
+        });
+      });
+
+      async function persistState(customMsg) {
+        const res = await window.PortfolioStore.save(state);
+        updateSyncHeader();
+        if (res.mode === "cloud") {
+          showToast(customMsg || "Published LIVE to Supabase Cloud & Local!");
+        } else if (res.mode === "local-only") {
+          showToast("Saved locally, but Supabase sync failed: " + (res.error || "Check URL/Key"));
+        } else {
+          showToast(customMsg || "Saved & live in browser preview! Connect Supabase for global sync.");
+        }
+      }
+
+      function updateSyncHeader() {
+        const el = document.getElementById("cloudStatusText");
+        if (window.PortfolioStore.isCloudConfigured()) {
+          el.textContent = "● Supabase Live Cloud Connected";
+          el.style.color = "var(--emerald)";
+        } else {
+          el.textContent = "● Local Browser Mode (Connect Supabase in Tab 4 for Global Live Sync)";
+          el.style.color = "var(--gold)";
+        }
+      }
+
+      async function initAdmin() {
+        const loaded = await window.PortfolioStore.load();
+        state = loaded.data;
+        updateSyncHeader();
+
+        // Populate Supabase settings
+        const cfg = window.PortfolioStore.getSupabaseConfig();
+        document.getElementById("sbUrl").value = cfg.url;
+        document.getElementById("sbKey").value = cfg.anonKey;
+
+        // Default date in blog form
+        document.getElementById("postDate").value = new Date().toLocaleDateString("en-US", {
+          month: "long",
+          day: "2-digit",
+          year: "numeric"
+        });
+
+        renderBlogManager();
+        populateProfileForm();
+        renderOriginsEditor();
+        renderCareerEducationManager();
+        renderInbox();
+      }
+
+      // 1. BLOG MANAGER
+      function renderBlogManager() {
+        const container = document.getElementById("adminBlogList");
+        const posts = state.blogs || [];
+        if (!posts.length) {
+          container.innerHTML = `<p style="color:var(--text-muted);">No articles yet. Create your first post on the left.</p>`;
+          return;
+        }
+        container.innerHTML = posts
+          .map(
+            (post) => `
+            <div class="item-row">
+              <div>
+                <div style="display:flex; gap:0.5rem; align-items:center; margin-bottom:0.35rem;">
+                  <span class="status-badge ${post.status === "draft" ? "status-draft" : "status-published"}">
+                    ${post.status === "draft" ? "Draft" : "Published Live"}
+                  </span>
+                  <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-muted);">${escapeHtml(post.category)} • ${escapeHtml(post.date)}</span>
+                </div>
+                <h4>${escapeHtml(post.title)}</h4>
+                <p>${escapeHtml(post.excerpt)}</p>
+              </div>
+              <div class="row-actions">
+                <button type="button" class="btn btn-outline btn-sm" onclick="editPost('${post.id}')">Edit</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deletePost('${post.id}')">Delete</button>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      window.editPost = function (id) {
+        const post = (state.blogs || []).find((b) => b.id === id);
+        if (!post) return;
+        document.getElementById("editPostId").value = post.id;
+        document.getElementById("blogEditorHeading").textContent = "Edit Existing Article";
+        document.getElementById("postTitle").value = post.title;
+        document.getElementById("postCategory").value = post.category;
+        document.getElementById("postStatus").value = post.status || "published";
+        document.getElementById("postDate").value = post.date;
+        document.getElementById("postReadTime").value = post.readTime || "4 min read";
+        document.getElementById("postCoverUrl").value = post.coverImage || "";
+        document.getElementById("postExcerpt").value = post.excerpt;
+        document.getElementById("postBody").value = Array.isArray(post.content)
+          ? post.content.join("\n\n")
+          : post.content;
+        document.getElementById("cancelEditPostBtn").style.display = "inline-flex";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+
+      window.deletePost = async function (id) {
+        if (!confirm("Delete this article permanently?")) return;
+        state.blogs = (state.blogs || []).filter((b) => b.id !== id);
+        renderBlogManager();
+        await persistState("Article deleted.");
+      };
+
+      document.getElementById("cancelEditPostBtn").addEventListener("click", () => {
+        document.getElementById("blogForm").reset();
+        document.getElementById("editPostId").value = "";
+        document.getElementById("blogEditorHeading").textContent = "Write New Essay or Creative Post";
+        document.getElementById("cancelEditPostBtn").style.display = "none";
+      });
+
+      document.getElementById("blogForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const existingId = document.getElementById("editPostId").value;
+        const paragraphs = document
+          .getElementById("postBody")
+          .value.split(/\n\s*\n/)
+          .map((p) => p.trim())
+          .filter(Boolean);
+
+        const entry = {
+          id: existingId || "post-" + Date.now(),
+          title: document.getElementById("postTitle").value.trim(),
+          category: document.getElementById("postCategory").value,
+          status: document.getElementById("postStatus").value,
+          date: document.getElementById("postDate").value.trim() || "November 2026",
+          readTime: document.getElementById("postReadTime").value.trim() || "4 min read",
+          coverImage: document.getElementById("postCoverUrl").value.trim(),
+          glyph: "§" + ((state.blogs || []).length + 1),
+          excerpt: document.getElementById("postExcerpt").value.trim(),
+          content: paragraphs
+        };
+
+        state.blogs = state.blogs || [];
+        if (existingId) {
+          const idx = state.blogs.findIndex((b) => b.id === existingId);
+          if (idx !== -1) state.blogs[idx] = { ...state.blogs[idx], ...entry };
+        } else {
+          state.blogs.unshift(entry);
+        }
+
+        document.getElementById("blogForm").reset();
+        document.getElementById("editPostId").value = "";
+        document.getElementById("blogEditorHeading").textContent = "Write New Essay or Creative Post";
+        document.getElementById("cancelEditPostBtn").style.display = "none";
+        renderBlogManager();
+        await persistState("Article saved & published!");
+      });
+
+      // 2. PROFILE & ORIGINS
+      function populateProfileForm() {
+        const p = state.profile;
+        document.getElementById("profFullName").value = p.fullName || "";
+        document.getElementById("profStatusPill").value = p.statusPill || "";
+        document.getElementById("profHeroMain").value = p.heroTitleMain || "";
+        document.getElementById("profHeroItalic").value = p.heroTitleItalic || "";
+        document.getElementById("profHeroLead").value = p.heroLead || "";
+        document.getElementById("profStatVal").value = p.statBadgeValue || "";
+        document.getElementById("profStatLabel").value = p.statBadgeLabel || "";
+        document.getElementById("profPortraitUrl").value = p.portraitUrl || "";
+        document.getElementById("profEmail").value = p.email || "";
+        document.getElementById("profPhone").value = p.phone || "";
+        document.getElementById("profFacebook").value = p.facebookUrl || "";
+        document.getElementById("profCurrentCity").value = p.currentCity || "";
+        document.getElementById("profHometown").value = p.hometown || "";
+      }
+
+      // Compress uploaded image via Canvas so it stores cleanly
+      document.getElementById("profPhotoUpload").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const img = new Image();
+          img.onload = function () {
+            const canvas = document.createElement("canvas");
+            const maxDim = 520;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.88);
+            document.getElementById("profPortraitUrl").value = dataUrl;
+            showToast("Photo optimized! Click 'Save & Publish Profile Changes' to apply.");
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById("profileForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        state.profile = {
+          ...state.profile,
+          fullName: document.getElementById("profFullName").value.trim(),
+          statusPill: document.getElementById("profStatusPill").value.trim(),
+          heroTitleMain: document.getElementById("profHeroMain").value.trim(),
+          heroTitleItalic: document.getElementById("profHeroItalic").value.trim(),
+          heroLead: document.getElementById("profHeroLead").value.trim(),
+          statBadgeValue: document.getElementById("profStatVal").value.trim(),
+          statBadgeLabel: document.getElementById("profStatLabel").value.trim(),
+          portraitUrl: document.getElementById("profPortraitUrl").value.trim(),
+          email: document.getElementById("profEmail").value.trim(),
+          phone: document.getElementById("profPhone").value.trim(),
+          facebookUrl: document.getElementById("profFacebook").value.trim(),
+          currentCity: document.getElementById("profCurrentCity").value.trim(),
+          hometown: document.getElementById("profHometown").value.trim()
+        };
+        await persistState("Profile & Hero section updated!");
+      });
+
+      function renderOriginsEditor() {
+        const wrap = document.getElementById("originsEditorList");
+        wrap.innerHTML = (state.origins || [])
+          .map(
+            (o, idx) => `
+            <div style="background:var(--bg-surface); border:1px solid var(--border-hairline); border-radius:12px; padding:1rem; margin-bottom:1rem;">
+              <div style="font-family:var(--font-mono); font-size:0.72rem; color:var(--gold); margin-bottom:0.5rem;">${escapeHtml(o.step)}</div>
+              <div class="form-group">
+                <label>City Name</label>
+                <input type="text" class="form-control origin-city-in" data-idx="${idx}" value="${escapeHtml(o.city)}" />
+              </div>
+              <div class="form-group">
+                <label>Subtitle</label>
+                <input type="text" class="form-control origin-sub-in" data-idx="${idx}" value="${escapeHtml(o.subtitle)}" />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Story Description</label>
+                <textarea rows="3" class="form-control origin-desc-in" data-idx="${idx}">${escapeHtml(o.description)}</textarea>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      document.getElementById("saveOriginsBtn").addEventListener("click", async () => {
+        document.querySelectorAll(".origin-city-in").forEach((inp) => {
+          const i = Number(inp.getAttribute("data-idx"));
+          state.origins[i].city = inp.value.trim();
+        });
+        document.querySelectorAll(".origin-sub-in").forEach((inp) => {
+          const i = Number(inp.getAttribute("data-idx"));
+          state.origins[i].subtitle = inp.value.trim();
+        });
+        document.querySelectorAll(".origin-desc-in").forEach((inp) => {
+          const i = Number(inp.getAttribute("data-idx"));
+          state.origins[i].description = inp.value.trim();
+        });
+        await persistState("Geographical journey chapters updated!");
+      });
+
+      // 3. CAREER & EDUCATION
+      function renderCareerEducationManager() {
+        document.getElementById("adminExpList").innerHTML = (state.experiences || [])
+          .map(
+            (exp) => `
+            <div class="item-row">
+              <div>
+                <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--gold);">${escapeHtml(exp.company)} • ${escapeHtml(exp.period)}</span>
+                <h4>${escapeHtml(exp.role)}</h4>
+                <p>${escapeHtml(exp.summary)}</p>
+              </div>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteExp('${exp.id}')">Remove</button>
+            </div>
+          `
+          )
+          .join("");
+
+        document.getElementById("adminEduLeadList").innerHTML = (state.leadership || [])
+          .map(
+            (ld) => `
+            <div class="item-row">
+              <div>
+                <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--gold);">${escapeHtml(ld.tag)}</span>
+                <h4>${escapeHtml(ld.title)}</h4>
+                <p>${escapeHtml(ld.description)}</p>
+              </div>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteLead('${ld.id}')">Remove</button>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      document.getElementById("addExpForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const bullets = document
+          .getElementById("newExpBullets")
+          .value.split("\n")
+          .map((s) => s.trim())
+          .filter(Boolean);
+        state.experiences.unshift({
+          id: "exp-" + Date.now(),
+          featured: true,
+          company: document.getElementById("newExpCompany").value.trim(),
+          role: document.getElementById("newExpRole").value.trim(),
+          period: document.getElementById("newExpPeriod").value.trim(),
+          location: document.getElementById("newExpLocation").value.trim(),
+          summary: document.getElementById("newExpSummary").value.trim(),
+          pillars: [],
+          bullets
+        });
+        e.target.reset();
+        renderCareerEducationManager();
+        await persistState("New career milestone published!");
+      });
+
+      window.deleteExp = async function (id) {
+        if (!confirm("Remove this experience entry?")) return;
+        state.experiences = state.experiences.filter((x) => x.id !== id);
+        renderCareerEducationManager();
+        await persistState("Experience entry removed.");
+      };
+
+      document.getElementById("addLeadForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        state.leadership.unshift({
+          id: "lead-" + Date.now(),
+          tag: document.getElementById("newLeadTag").value.trim(),
+          title: document.getElementById("newLeadTitle").value.trim(),
+          description: document.getElementById("newLeadDesc").value.trim(),
+          verifyUrl: document.getElementById("newLeadUrl").value.trim()
+        });
+        e.target.reset();
+        renderCareerEducationManager();
+        await persistState("Leadership/credential item published!");
+      });
+
+      window.deleteLead = async function (id) {
+        if (!confirm("Remove this item?")) return;
+        state.leadership = state.leadership.filter((x) => x.id !== id);
+        renderCareerEducationManager();
+        await persistState("Item removed.");
+      };
+
+      // 4. SUPABASE SYNC, INBOX & SETTINGS
+      document.getElementById("copySqlBtn").addEventListener("click", () => {
+        navigator.clipboard.writeText(document.getElementById("sqlSnippet").textContent);
+        showToast("SQL setup script copied to clipboard!");
+      });
+
+      document.getElementById("supabaseForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        window.PortfolioStore.saveSupabaseConfig({
+          url: document.getElementById("sbUrl").value.trim(),
+          anonKey: document.getElementById("sbKey").value.trim()
+        });
+        await persistState("Connected & synced all portfolio content to Supabase Cloud!");
+      });
+
+      function renderInbox() {
+        const box = document.getElementById("inboxList");
+        const msgs = state.inquiries || [];
+        if (!msgs.length) {
+          box.innerHTML = `<p style="font-size:0.85rem; color:var(--text-muted);">No visitor messages yet.</p>`;
+          return;
+        }
+        box.innerHTML = msgs
+          .map(
+            (m) => `
+            <div class="item-row">
+              <div>
+                <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--gold);">${escapeHtml(m.date)} • ${escapeHtml(m.subject)}</span>
+                <h4>${escapeHtml(m.name)} (${escapeHtml(m.contact)})</h4>
+                <p style="margin-top:0.35rem;">${escapeHtml(m.message)}</p>
+              </div>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteInquiry('${m.id}')">✕</button>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      window.deleteInquiry = async function (id) {
+        state.inquiries = (state.inquiries || []).filter((i) => i.id !== id);
+        renderInbox();
+        await persistState("Message removed.");
+      };
+
+      document.getElementById("updatePinBtn").addEventListener("click", () => {
+        const pin = document.getElementById("newAdminPin").value.trim();
+        if (pin.length < 4) {
+          showToast("PIN should be at least 4 characters.");
+          return;
+        }
+        window.PortfolioStore.saveSupabaseConfig({ adminPin: pin });
+        document.getElementById("newAdminPin").value = "";
+        showToast("Studio Admin PIN updated!");
+      });
+
+      document.getElementById("exportJsonBtn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "iktadarul-portfolio-backup.json";
+        a.click();
+      });
+
+      document.getElementById("resetDefaultBtn").addEventListener("click", async () => {
+        if (!confirm("Reset all sections and blog posts back to the original default content?")) return;
+        state = window.PortfolioStore.resetToDefaults();
+        renderBlogManager();
+        populateProfileForm();
+        renderOriginsEditor();
+        renderCareerEducationManager();
+        await persistState("Restored original portfolio defaults.");
+      });
+
+      document.getElementById("globalPublishBtn").addEventListener("click", async () => {
+        await persistState("All portfolio content synced live!");
+      });
+    })();
+  </script>
+</body>
+</html>
