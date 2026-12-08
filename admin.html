@@ -2,457 +2,278 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23161513'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' font-weight='700' fill='%23f8f6f1' text-anchor='middle'%3EIH%3C/text%3E%3C/svg%3E" />
-  <title>Studio Admin &amp; Live Publisher — Md. Iktadarul Hoque</title>
+  <title>Studio: Md. Iktadarul Hoque</title>
+  <meta name="theme-color" content="#08090c" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%2308090c'/%3E%3Ccircle cx='32' cy='32' r='29' fill='none' stroke='%23d4af6a' stroke-width='1.5'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='24' fill='%23ecd29c' text-anchor='middle'%3EIH%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/site.css" />
   <style>
-    .lock-wrap {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 1.5rem;
+    [hidden] { display: none !important; }
+    .gate { min-height: 100vh; display: grid; place-items: center; padding: 1.5rem; }
+    .gate__box { width: min(420px, 100%); padding: 2.5rem; text-align: center; }
+    .gate__box .mark__seal { width: 56px; height: 56px; font-size: 1.4rem; margin: 0 auto 1.25rem; }
+    .gate__box h1 { font-family: var(--f-display); font-weight: 400; font-size: 2.4rem; line-height: 1; margin: 1rem 0 0.75rem; }
+    .gate__box .field { text-align: left; }
+    .err { min-height: 1.2em; margin-top: 0.75rem; font-size: 0.85rem; color: var(--signal); }
+
+    .studio-bar { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid var(--line); background: rgba(8, 9, 12, 0.85); backdrop-filter: blur(16px); }
+    .studio-bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 68px; }
+    .studio-bar__actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .sync { font-family: var(--f-mono); font-size: 0.7rem; letter-spacing: 0.06em; color: var(--text-3); }
+    .sync[data-state="ok"] { color: #7fe0b2; }
+    .sync[data-state="bad"] { color: var(--signal); }
+
+    .studio { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 2rem; padding-block: 2rem 5rem; align-items: start; }
+    .studio-nav { position: sticky; top: 92px; display: flex; flex-direction: column; gap: 0.25rem; }
+    .studio-nav button { text-align: left; padding: 0.8rem 1rem; border-radius: var(--r-sm); color: var(--text-2); font-size: 0.92rem; transition: all 0.2s; }
+    .studio-nav button:hover { color: var(--text); background: rgba(255, 255, 255, 0.03); }
+    .studio-nav button[aria-selected="true"] { color: var(--ink-950); background: var(--text); }
+    .panel-title { font-family: var(--f-display); font-weight: 400; font-size: 2.2rem; line-height: 1.05; margin-bottom: 0.4rem; }
+    .panel-sub { color: var(--text-2); font-size: 0.92rem; margin-bottom: 1.75rem; }
+    .pad { padding: clamp(1.25rem, 3vw, 2rem); }
+    .split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); gap: 1.25rem; align-items: start; }
+    .stack { display: grid; gap: 1.25rem; }
+    .sticky-col { position: sticky; top: 92px; display: grid; gap: 1.25rem; }
+    .help { font-size: 0.8rem; color: var(--text-3); margin-top: 0.5rem; line-height: 1.6; }
+    .help code { font-family: var(--f-mono); color: var(--brass-2); background: rgba(255, 255, 255, 0.04); padding: 0.05rem 0.35rem; border-radius: 4px; }
+    .check { display: flex; align-items: center; gap: 0.6rem; font-size: 0.9rem; color: var(--text-2); margin-bottom: 1rem; cursor: pointer; }
+    .check input { width: 18px; height: 18px; accent-color: var(--brass); }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+    .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+    .row:last-child { border-bottom: 0; }
+    .row h4 { font-family: var(--f-display); font-weight: 400; font-size: 1.3rem; line-height: 1.2; margin: 0.35rem 0 0.2rem; }
+    .row small { color: var(--text-3); font-size: 0.8rem; }
+    .row__actions { display: flex; gap: 0.4rem; flex-shrink: 0; }
+    .row .reply { font-family: var(--f-sans); font-size: 0.85rem; color: var(--brass-2); }
+    .row .msg { color: var(--text-2); font-size: 0.92rem; white-space: pre-wrap; margin-top: 0.35rem; }
+    .photo { display: grid; grid-template-columns: 180px 1fr; gap: 1.5rem; align-items: center; margin-bottom: 1.75rem; }
+    .photo img { width: 180px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: var(--r-md); border: 1px solid var(--line-2); }
+    .sql { max-height: 260px; overflow: auto; padding: 1rem; border-radius: var(--r-sm); background: #050608; border: 1px solid var(--line); font-family: var(--f-mono); font-size: 0.72rem; color: var(--text-2); white-space: pre; margin: 1rem 0; }
+    .h-sm { font-family: var(--f-display); font-weight: 400; font-size: 1.6rem; margin-bottom: 1rem; }
+    #prevCard .e-card { pointer-events: none; }
+    #bBody { min-height: 320px; font-family: var(--f-display); font-size: 1.15rem; line-height: 1.6; }
+    @media (max-width: 1000px) {
+      .studio { grid-template-columns: 1fr; }
+      .studio-nav { position: static; flex-direction: row; overflow-x: auto; }
+      .studio-nav button { white-space: nowrap; }
+      .split { grid-template-columns: 1fr; }
+      .sticky-col { position: static; }
     }
-    .lock-box {
-      width: 100%;
-      max-width: 400px;
-      background: var(--paper-elevated);
-      border: 1px solid var(--hairline-strong);
-      border-radius: var(--radius-lg);
-      padding: 2.25rem;
-      text-align: center;
-      box-shadow: var(--shadow-paper);
-    }
-    .studio-layout {
-      display: grid;
-      grid-template-columns: 230px 1fr;
-      gap: 2rem;
-      padding: 2rem 0 4rem;
-      align-items: start;
-    }
-    .studio-sidebar {
-      background: var(--paper-elevated);
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius-md);
-      padding: 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-    .studio-nav-btn {
-      width: 100%;
-      text-align: left;
-      padding: 0.68rem 0.9rem;
-      border-radius: 8px;
-      border: none;
-      background: transparent;
-      color: var(--ink-secondary);
-      font-family: var(--font-sans);
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .studio-nav-btn.active, .studio-nav-btn:hover {
-      background: var(--terracotta-soft);
-      color: var(--terracotta);
-    }
-    .login-error {
-      min-height: 1.2em;
-      font-size: 0.8rem;
-      color: var(--terracotta);
-      margin-top: 0.75rem;
-    }
-    .check-row {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.84rem;
-      color: var(--ink-secondary);
-      margin-bottom: 1rem;
-    }
-    .studio-panel { display: none; }
-    .studio-panel.active { display: block; }
-    .writer-split {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 1.5rem;
-      align-items: start;
-    }
-    .saved-row {
-      background: var(--paper-bg);
-      border: 1px solid var(--hairline);
-      border-radius: 10px;
-      padding: 0.95rem 1.1rem;
-      margin-bottom: 0.75rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.75rem;
-    }
-    .photo-studio-grid {
-      display: grid;
-      grid-template-columns: 190px 1fr;
-      gap: 1.5rem;
-      align-items: center;
-      background: var(--paper-bg);
-      border: 1px solid var(--hairline-strong);
-      border-radius: var(--radius-md);
-      padding: 1.25rem;
-      margin-bottom: 1.5rem;
-    }
-    .photo-preview-frame {
-      width: 190px;
-      height: 205px;
-      border-radius: 12px;
-      overflow: hidden;
-      background: var(--paper-tint);
-      border: 1px solid var(--hairline-strong);
-    }
-    .photo-preview-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-    }
-    .sql-code {
-      background: var(--ink-primary);
-      color: #f8f6f1;
-      padding: 0.9rem;
-      border-radius: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      overflow-x: auto;
-      white-space: pre;
-      margin: 0.65rem 0;
-    }
-    @media (max-width: 900px) {
-      .studio-layout, .writer-split, .photo-studio-grid {
-        grid-template-columns: 1fr;
-      }
-      .photo-preview-frame {
-        width: 100%;
-        max-width: 240px;
-      }
-    }
+    @media (max-width: 600px) { .photo { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-  <!-- PIN Gate -->
-  <div class="lock-wrap" id="pinGate">
-    <div class="lock-box">
-      <div class="brand-seal" style="margin: 0 auto 1rem; width: 48px; height: 48px;">IH</div>
-      <span class="eyebrow" style="justify-content: center;">Writer &amp; Portfolio CMS</span>
-      <h1 style="font-family: var(--font-serif); font-size: 1.9rem; margin-bottom: 0.45rem;">Studio Access</h1>
-      <p id="gateIntro" style="font-size: 0.86rem; color: var(--ink-secondary); margin-bottom: 1.35rem;"></p>
-      <form id="loginCloud" style="display:none;">
-        <div class="form-field" style="text-align:left;">
-          <label for="loginEmail">Admin email</label>
-          <input type="email" id="loginEmail" class="input-paper" required autocomplete="username" />
-        </div>
-        <div class="form-field" style="text-align:left;">
-          <label for="loginPassword">Password</label>
-          <input type="password" id="loginPassword" class="input-paper" required autocomplete="current-password" />
-        </div>
-        <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In to Studio →</button>
+  <!-- ============ ACCESS GATE ============ -->
+  <div class="gate" id="pinGate">
+    <div class="card gate__box">
+      <div class="mark__seal" aria-hidden="true">IH</div>
+      <span class="kicker kicker--plain">The Studio</span>
+      <h1>Writer's desk</h1>
+      <p class="muted" id="gateIntro" style="font-size:0.92rem; margin-bottom:1.5rem;"></p>
+      <form id="loginCloud" hidden>
+        <div class="field"><label for="loginEmail">Admin email</label><input class="input" type="email" id="loginEmail" required autocomplete="username" /></div>
+        <div class="field"><label for="loginPassword">Password</label><input class="input" type="password" id="loginPassword" required autocomplete="current-password" /></div>
+        <button type="submit" class="btn btn--brass" style="width:100%">Sign in <span class="arr">→</span></button>
       </form>
       <div id="loginLocal">
         <form id="pinForm">
-          <div class="form-field">
-            <label for="pinField" class="visually-hidden">Studio PIN</label>
-            <input type="password" id="pinField" class="input-paper" style="text-align:center; letter-spacing:0.25em; font-size:1.1rem;" placeholder="••••" required autocomplete="current-password" />
+          <div class="field">
+            <label for="pinField">Studio PIN</label>
+            <input class="input" type="password" id="pinField" required autocomplete="current-password" style="text-align:center; letter-spacing:0.3em;" placeholder="••••" />
           </div>
-          <button type="submit" class="btn btn-primary" style="width: 100%;">Unlock Writer Studio →</button>
+          <button type="submit" class="btn btn--brass" style="width:100%">Unlock the studio <span class="arr">→</span></button>
         </form>
       </div>
-      <p class="login-error" id="loginError" role="alert"></p>
-      <a href="index.html" style="display:inline-block; margin-top:0.5rem; font-size:0.8rem; color:var(--ink-secondary);">← Back to Front Page</a>
+      <p class="err" id="loginError" role="alert"></p>
+      <a href="index.html" class="faint" style="font-size:0.85rem;">← Back to the site</a>
     </div>
   </div>
 
-  <!-- Studio Workspace -->
-  <div id="studioApp" style="display: none;">
-    <header class="site-header">
-      <div class="container nav-bar">
-        <div class="brand-lockup">
-          <div class="brand-seal">IH</div>
-          <div class="brand-meta">
-            <span class="brand-title">Editorial Writer Studio</span>
-            <span class="brand-sub" id="syncBadge" role="status">● Local browser mode</span>
+  <!-- ============ STUDIO ============ -->
+  <div id="studioApp" hidden>
+    <div class="studio-bar">
+      <div class="wrap">
+        <div style="display:flex; align-items:center; gap:0.9rem;">
+          <span class="mark__seal" data-brand-seal aria-hidden="true">IH</span>
+          <div>
+            <div style="font-family:var(--f-display); font-size:1.2rem; line-height:1;">The Studio</div>
+            <div class="sync" id="syncBadge" role="status">Local browser mode</div>
           </div>
         </div>
-        <div class="nav-cta-wrap">
-          <a href="index.html" target="_blank" rel="noopener" class="btn btn-paper" style="padding: 0.5rem 0.9rem; font-size: 0.8rem;">View Live Site ↗</a>
-          <button type="button" id="signOutBtn" class="btn btn-paper" style="padding: 0.5rem 0.9rem; font-size: 0.8rem; display:none;">Sign Out</button>
-          <button type="button" id="pushLiveBtn" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.8rem;">Publish Live</button>
+        <div class="studio-bar__actions">
+          <a class="btn btn--ghost btn--sm" href="index.html" target="_blank" rel="noopener">View site ↗</a>
+          <button type="button" class="btn btn--ghost btn--sm" id="signOutBtn" hidden>Sign out</button>
+          <button type="button" class="btn btn--brass btn--sm" id="pushLiveBtn">Publish all</button>
         </div>
       </div>
-    </header>
+    </div>
 
-    <main class="container studio-layout" id="main">
-      <aside class="studio-sidebar">
-        <button type="button" class="studio-nav-btn active" data-panel="p-blog">✎ Write &amp; Manage Blog</button>
-        <button type="button" class="studio-nav-btn" data-panel="p-profile">◈ Hero Photo &amp; Profile</button>
-        <button type="button" class="studio-nav-btn" data-panel="p-career">❖ Career Timeline</button>
-        <button type="button" class="studio-nav-btn" data-panel="p-cloud">✉ Inbox &amp; Settings</button>
-      </aside>
+    <main class="wrap studio" id="main">
+      <nav class="studio-nav" role="tablist" aria-label="Studio sections">
+        <button type="button" role="tab" aria-selected="true" data-panel="p-blog">✎ Essays</button>
+        <button type="button" role="tab" aria-selected="false" data-panel="p-profile">◐ Profile & photo</button>
+        <button type="button" role="tab" aria-selected="false" data-panel="p-career">◆ Career</button>
+        <button type="button" role="tab" aria-selected="false" data-panel="p-inbox">✉ Inbox <span id="inboxCount"></span></button>
+        <button type="button" role="tab" aria-selected="false" data-panel="p-settings">⚙ Settings</button>
+      </nav>
 
       <div>
-        <!-- PANEL 1: BLOG EDITOR WITH COVER PHOTO & LIVE CARD PREVIEW -->
-        <section class="studio-panel active" id="p-blog">
-          <div class="writer-split">
-            <div class="bento-card">
-              <h2 id="editorTitle" style="font-family: var(--font-serif); font-size: 1.65rem; margin-bottom: 1rem;">Write New Essay</h2>
-              <form id="blogEditorForm">
-                <input type="hidden" id="bId" />
-                <div class="form-field">
-                  <label>Headline</label>
-                  <input type="text" id="bTitle" class="input-paper" required placeholder="e.g., How LC & RTGS Discipline Shapes Supply Chain Trust" />
+        <!-- ESSAYS -->
+        <section class="studio-panel" id="p-blog">
+          <h2 class="panel-title" id="editorTitle">Write a new essay</h2>
+          <p class="panel-sub">Write about anything. Type a new topic and it becomes its own shelf in the journal automatically.</p>
+          <div class="split">
+            <form class="card pad" id="blogEditorForm">
+              <input type="hidden" id="bId" />
+              <div class="field"><label for="bTitle">Headline</label><input class="input" id="bTitle" required placeholder="How LC discipline builds client trust" /></div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="bCat">Topic</label>
+                  <input class="input" id="bCat" list="catList" required placeholder="Pick or type a new topic" autocomplete="off" />
+                  <datalist id="catList"></datalist>
                 </div>
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.8rem;">
-                  <div class="form-field">
-                    <label>Category</label>
-                    <select id="bCat" class="input-paper">
-                      <option value="Supply Chain & Trade">Supply Chain &amp; Trade</option>
-                      <option value="Career & Leadership">Career &amp; Leadership</option>
-                      <option value="Creative & Personal">Creative &amp; Personal</option>
-                    </select>
-                  </div>
-                  <div class="form-field">
-                    <label>Status</label>
-                    <select id="bStatus" class="input-paper">
-                      <option value="published">Published Live</option>
-                      <option value="draft">Draft</option>
-                    </select>
-                  </div>
-                </div>
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.8rem;">
-                  <div class="form-field">
-                    <label>Date</label>
-                    <input type="text" id="bDate" class="input-paper" />
-                  </div>
-                  <div class="form-field">
-                    <label>Read Time <span style="font-weight:400; color:var(--ink-muted);">(auto from body)</span></label>
-                    <input type="text" id="bRead" class="input-paper" value="4 min read" />
-                  </div>
-                </div>
-
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.8rem;">
-                  <div class="form-field">
-                    <label>Cover Photo (Upload from Device)</label>
-                    <input type="file" id="bCoverFile" accept="image/*" class="input-paper" />
-                  </div>
-                  <div class="form-field">
-                    <label>Or Cover Photo URL (Optional)</label>
-                    <input type="text" id="bCoverUrl" class="input-paper" placeholder="https://..." />
-                  </div>
-                </div>
-
-                <div class="form-field">
-                  <label>Featured Pull-Quote (Shown highlighted inside reader)</label>
-                  <input type="text" id="bQuote" class="input-paper" placeholder="A memorable one-sentence insight..." />
-                </div>
-                <div class="form-field">
-                  <label>Card Summary / Excerpt</label>
-                  <textarea id="bExcerpt" rows="2" class="input-paper" required placeholder="Short hook for the front page card..."></textarea>
-                </div>
-                <div class="form-field">
-                  <label>Full Essay Body (Leave a blank line between paragraphs)</label>
-                  <textarea id="bBody" rows="7" class="input-paper" required placeholder="Start writing your essay here..."></textarea>
-                </div>
-                <div style="display:flex; gap:0.65rem;">
-                  <button type="submit" class="btn btn-primary" style="flex:1;">Publish Essay Live →</button>
-                  <button type="button" id="cancelEditBtn" class="btn btn-paper" style="display:none;">Cancel</button>
-                </div>
-              </form>
-            </div>
-
-            <div>
-              <div class="bento-card" style="margin-bottom: 1.25rem;">
-                <span class="eyebrow">Live Card Preview</span>
-                <div class="essay-card" style="box-shadow:none;">
-                  <div>
-                    <img id="prevCoverImg" alt="" class="essay-cover-thumb" style="display:none;" />
-                    <div class="essay-card-top">
-                      <span class="topic-tag" id="prevCat">Supply Chain &amp; Trade</span>
-                      <span class="read-time" id="prevRead">4 min read</span>
-                    </div>
-                    <h3 id="prevTitle">Your Essay Headline Appears Here</h3>
-                    <p id="prevExcerpt">As you type on the left, this live preview shows how readers will see your essay card on the Front Page.</p>
-                  </div>
-                  <div class="essay-card-foot">
-                    <span style="font-family:var(--font-mono); font-size:0.7rem; color:var(--ink-muted);" id="prevDate">Today</span>
-                    <span class="read-cta">Read Essay →</span>
-                  </div>
+                <div class="field">
+                  <label for="bStatus">Status</label>
+                  <select class="input" id="bStatus"><option value="published">Published</option><option value="draft">Draft (hidden)</option></select>
                 </div>
               </div>
-
-              <div class="bento-card">
-                <h3 style="font-family: var(--font-serif); font-size: 1.35rem; margin-bottom: 0.85rem;">All Essays</h3>
+              <div class="form-row">
+                <div class="field"><label for="bDate">Date</label><input class="input" id="bDate" /></div>
+                <div class="field"><label for="bRead">Read time (auto)</label><input class="input" id="bRead" value="4 min read" /></div>
+              </div>
+              <div class="form-row">
+                <div class="field"><label for="bCoverFile">Cover photo (optional)</label><input class="input" type="file" id="bCoverFile" accept="image/*" /></div>
+                <div class="field"><label for="bCoverUrl">…or image URL</label><input class="input" id="bCoverUrl" placeholder="https://…" /></div>
+              </div>
+              <div class="field"><label for="bExcerpt">Card summary</label><textarea class="input" id="bExcerpt" rows="2" required style="min-height:80px" placeholder="One or two sentences that make people want to read it."></textarea></div>
+              <div class="field"><label for="bQuote">Pull quote (optional)</label><input class="input" id="bQuote" placeholder="The one line you'd want people to remember." /></div>
+              <div class="field">
+                <label for="bBody">Essay <span id="wordCount" style="float:right; text-transform:none; letter-spacing:0;">0 words</span></label>
+                <textarea class="input" id="bBody" required placeholder="Start writing…"></textarea>
+                <p class="help">Leave a blank line between paragraphs. Formatting: <code>## Heading</code> · <code>**bold**</code> · <code>*italic*</code> · <code>&gt; quote</code> · <code>- list item</code> · <code>[link](https://…)</code></p>
+              </div>
+              <label class="check"><input type="checkbox" id="bFeatured" /> Feature this essay at the top of the journal</label>
+              <div class="actions">
+                <button type="submit" class="btn btn--brass">Publish essay <span class="arr">→</span></button>
+                <button type="button" class="btn btn--ghost" id="cancelEditBtn" hidden>Cancel edit</button>
+              </div>
+            </form>
+            <div class="sticky-col">
+              <div>
+                <span class="kicker" style="margin-bottom:0.9rem;">Live preview</span>
+                <div id="prevCard"></div>
+              </div>
+              <div class="card pad">
+                <h3 class="h-sm">All essays</h3>
                 <div id="postsManageList"></div>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- PANEL 2: HERO PHOTO & PROFILE STUDIO -->
-        <section class="studio-panel" id="p-profile">
-          <div class="bento-card">
-            <h2 style="font-family: var(--font-serif); font-size: 1.65rem; margin-bottom: 0.4rem;">Hero Portrait &amp; Executive Identity</h2>
-            <p style="font-size: 0.88rem; color: var(--ink-secondary); margin-bottom: 1.25rem;">
-              Update the main framed portrait on the Front Page by uploading a new photo from your phone/computer or pasting a direct image link.
-            </p>
-
-            <!-- Live Hero Photo Manager Box -->
-            <div class="photo-studio-grid">
-              <div class="photo-preview-frame">
-                <img
-                  src="assets/iktadarul-portrait.jpg"
-                  id="portraitPreviewImg"
-                  alt="Hero Portrait Preview"
-                  onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 420%22><rect width=%22400%22 height=%22420%22 fill=%22%23f0ece2%22/><circle cx=%22200%22 cy=%22160%22 r=%2262%22 fill=%22%23ffffff%22 stroke=%22%23d94e28%22 stroke-width=%222%22/><path d=%22M95 360c15-68 65-98 105-98s90 30 105 98%22 fill=%22%23ffffff%22 stroke=%22%23d94e28%22 stroke-width=%222%22/><text x=%22200%22 y=%22173%22 font-family=%22Georgia,serif%22 font-size=%2242%22 fill=%22%23161513%22 text-anchor=%22middle%22>IH</text></svg>';}"
-                />
-              </div>
-
+        <!-- PROFILE -->
+        <section class="studio-panel" id="p-profile" hidden>
+          <h2 class="panel-title">Profile & photo</h2>
+          <p class="panel-sub">The portrait, headline and contact details on the home page.</p>
+          <div class="card pad">
+            <div class="photo">
+              <img id="portraitPreviewImg" src="assets/iktadarul-portrait.jpg" alt="Portrait preview" />
               <div>
-                <span class="eyebrow" style="margin-bottom: 0.4rem;">Hero Portrait Photo</span>
-                <div class="form-field">
-                  <label for="pPhotoFile">1. Upload Photo from Phone Gallery or PC</label>
-                  <input type="file" id="pPhotoFile" accept="image/*" class="input-paper" />
-                </div>
-
-                <div class="form-field">
-                  <label for="pPhotoUrl">2. Or Paste Direct Photo URL / Path</label>
-                  <input type="text" id="pPhotoUrl" class="input-paper" placeholder="assets/iktadarul-portrait.jpg or https://..." />
-                </div>
-
-                <div style="display:flex; flex-wrap:wrap; gap:0.65rem; align-items:center;">
-                  <button type="button" id="savePhotoNowBtn" class="btn btn-primary" style="padding: 0.55rem 1.05rem; font-size: 0.82rem;">Apply &amp; Publish Photo</button>
-                  <button type="button" id="resetPhotoBtn" class="btn btn-paper" style="padding: 0.55rem 0.95rem; font-size: 0.82rem;">Reset Default</button>
+                <div class="field"><label for="pPhotoFile">Upload a new photo</label><input class="input" type="file" id="pPhotoFile" accept="image/*" /></div>
+                <div class="field"><label for="pPhotoUrl">…or photo URL / path</label><input class="input" id="pPhotoUrl" /></div>
+                <div class="actions">
+                  <button type="button" class="btn btn--brass btn--sm" id="savePhotoNowBtn">Publish photo</button>
+                  <button type="button" class="btn btn--ghost btn--sm" id="resetPhotoBtn">Use default</button>
                 </div>
               </div>
             </div>
-
             <form id="profEditForm">
-              <div class="form-field">
-                <label>Full Name</label>
-                <input type="text" id="pName" class="input-paper" required />
+              <div class="form-row">
+                <div class="field"><label for="pName">Full name</label><input class="input" id="pName" required /></div>
+                <div class="field"><label for="pRole">Role line</label><input class="input" id="pRole" /></div>
               </div>
-              <div class="form-field">
-                <label>Live Dispatch Badge (Top Hero)</label>
-                <input type="text" id="pPill" class="input-paper" required />
+              <div class="field"><label for="pPill">Status badge</label><input class="input" id="pPill" required /></div>
+              <div class="form-row">
+                <div class="field"><label for="pMain">Headline</label><input class="input" id="pMain" required /></div>
+                <div class="field"><label for="pItalic">Headline, gold italic part</label><input class="input" id="pItalic" required /></div>
               </div>
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.8rem;">
-                <div class="form-field">
-                  <label>Hero Headline Main</label>
-                  <input type="text" id="pMain" class="input-paper" required />
-                </div>
-                <div class="form-field">
-                  <label>Hero Italic Terracotta Accent</label>
-                  <input type="text" id="pItalic" class="input-paper" required />
-                </div>
+              <div class="field"><label for="pLead">Introduction</label><textarea class="input" id="pLead" rows="4" required></textarea></div>
+              <div class="form-row">
+                <div class="field"><label for="pEmail">Email</label><input class="input" type="email" id="pEmail" /></div>
+                <div class="field"><label for="pPhone">Phone</label><input class="input" id="pPhone" /></div>
               </div>
-              <div class="form-field">
-                <label>Hero Lead Bio</label>
-                <textarea id="pLead" rows="3" class="input-paper" required></textarea>
-              </div>
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.8rem;">
-                <div class="form-field">
-                  <label>Email</label>
-                  <input type="email" id="pEmail" class="input-paper" />
-                </div>
-                <div class="form-field">
-                  <label>Phone</label>
-                  <input type="text" id="pPhone" class="input-paper" />
-                </div>
-              </div>
-              <div class="form-field">
-                <label>Facebook Profile URL</label>
-                <input type="url" id="pFb" class="input-paper" />
-              </div>
-              <button type="submit" class="btn btn-primary">Save All Profile Changes</button>
+              <div class="field"><label for="pFb">Facebook URL</label><input class="input" type="url" id="pFb" /></div>
+              <button type="submit" class="btn btn--brass">Save profile</button>
             </form>
           </div>
         </section>
 
-        <!-- PANEL 3: CAREER & TIMELINE -->
-        <section class="studio-panel" id="p-career">
-          <div class="bento-card">
-            <h2 style="font-family: var(--font-serif); font-size: 1.65rem; margin-bottom: 1rem;">Add Corporate Role or Promotion</h2>
-            <form id="expAddForm" style="margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--hairline);">
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.8rem;">
-                <div class="form-field">
-                  <label>Company</label>
-                  <input type="text" id="eComp" class="input-paper" required placeholder="e.g., Step Group" />
-                </div>
-                <div class="form-field">
-                  <label>Role / Designation</label>
-                  <input type="text" id="eRole" class="input-paper" required placeholder="e.g., Commercial Executive" />
-                </div>
+        <!-- CAREER -->
+        <section class="studio-panel" id="p-career" hidden>
+          <h2 class="panel-title">Career</h2>
+          <p class="panel-sub">Add a new role or promotion. It appears at the top of the Journey timeline.</p>
+          <div class="split">
+            <form class="card pad" id="expAddForm">
+              <div class="form-row">
+                <div class="field"><label for="eComp">Company</label><input class="input" id="eComp" required placeholder="Step Group" /></div>
+                <div class="field"><label for="eRole">Role</label><input class="input" id="eRole" required placeholder="Commercial Executive" /></div>
               </div>
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.8rem;">
-                <div class="form-field">
-                  <label>Period</label>
-                  <input type="text" id="ePeriod" class="input-paper" required placeholder="e.g., Oct 2026 – Present" />
-                </div>
-                <div class="form-field">
-                  <label>Location</label>
-                  <input type="text" id="eLoc" class="input-paper" required placeholder="Chattogram, Bangladesh" />
-                </div>
+              <div class="form-row">
+                <div class="field"><label for="ePeriod">Period</label><input class="input" id="ePeriod" required placeholder="Jan 2027 – Present" /></div>
+                <div class="field"><label for="eLoc">Location</label><input class="input" id="eLoc" required placeholder="Chattogram, Bangladesh" /></div>
               </div>
-              <div class="form-field">
-                <label>Summary</label>
-                <textarea id="eSum" rows="2" class="input-paper" required></textarea>
-              </div>
-              <div class="form-field">
-                <label for="eBullets">Key responsibilities (one per line, optional)</label>
-                <textarea id="eBullets" rows="3" class="input-paper"></textarea>
-              </div>
-              <label class="check-row"><input type="checkbox" id="eCurrent" checked /> This is my current role (highlight it)</label>
-              <button type="submit" class="btn btn-primary">+ Add Role to Journey Page</button>
+              <div class="field"><label for="eSum">Summary</label><textarea class="input" id="eSum" rows="3" required style="min-height:90px"></textarea></div>
+              <div class="field"><label for="eBullets">Key responsibilities (one per line)</label><textarea class="input" id="eBullets" rows="4" style="min-height:110px"></textarea></div>
+              <label class="check"><input type="checkbox" id="eCurrent" checked /> This is the current role</label>
+              <button type="submit" class="btn btn--brass">Add role</button>
             </form>
-            <div id="expManageList"></div>
+            <div class="card pad"><h3 class="h-sm">Timeline</h3><div id="expManageList"></div></div>
           </div>
         </section>
 
-        <!-- PANEL 4: SUPABASE LIVE SYNC & INBOX -->
-        <section class="studio-panel" id="p-cloud">
-          <div class="bento-card" style="margin-bottom: 1.5rem;">
-            <h2 style="font-family: var(--font-serif); font-size: 1.65rem; margin-bottom: 0.5rem;">Live Publishing (Supabase)</h2>
-            <p style="font-size: 0.88rem; color: var(--ink-secondary);">
-              To publish for every visitor and receive messages: run this SQL once in the Supabase SQL Editor, create your admin user, then put your Project URL and anon key in <code>config.js</code>. Full steps are in the README.
-            </p>
-            <div class="sql-code" id="sqlText" style="max-height: 260px; overflow: auto;">Loading…</div>
-            <button type="button" id="copySql" class="btn btn-paper" style="margin-bottom: 1.1rem; font-size:0.8rem;">Copy SQL Script</button>
-
-            <form id="sbConfigForm">
-              <div class="form-field">
-                <label>Supabase Project URL</label>
-                <input type="url" id="cfgUrl" class="input-paper" placeholder="https://xxxx.supabase.co" />
-              </div>
-              <div class="form-field">
-                <label>Supabase Anon Public Key</label>
-                <input type="text" id="cfgKey" class="input-paper" placeholder="eyJhbGci..." />
-              </div>
-              <button type="submit" class="btn btn-paper">Save for This Browser</button>
-            </form>
-          </div>
-
-          <div class="bento-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom: 0.85rem;">
-              <h3 style="font-family: var(--font-serif); font-size: 1.45rem;">Reader &amp; Visitor Inbox</h3>
-              <button type="button" id="refreshInboxBtn" class="btn btn-paper" style="padding:0.35rem 0.75rem; font-size:0.78rem;">↻ Refresh</button>
+        <!-- INBOX -->
+        <section class="studio-panel" id="p-inbox" hidden>
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap;">
+            <div>
+              <h2 class="panel-title">Inbox</h2>
+              <p class="panel-sub">Messages sent through the contact form.</p>
             </div>
-            <div id="inboxBox"></div>
-            <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--hairline); display:flex; gap:0.65rem; flex-wrap:wrap;">
-              <span id="pinBox" style="display:contents;">
-                <input type="password" id="newPinInput" class="input-paper" style="max-width:180px;" placeholder="New local PIN" autocomplete="new-password" />
-                <button type="button" id="savePinBtn" class="btn btn-paper">Update PIN</button>
-              </span>
-              <button type="button" id="resetBtn" class="btn btn-paper" style="color:var(--terracotta);">Restore Original Content</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="refreshInboxBtn">↻ Refresh</button>
+          </div>
+          <div class="card pad" id="inboxBox"></div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="studio-panel" id="p-settings" hidden>
+          <h2 class="panel-title">Settings</h2>
+          <p class="panel-sub">Go live with Supabase so edits reach every visitor and messages land in your inbox. Full steps are in the README.</p>
+          <div class="stack">
+            <div class="card pad">
+              <h3 class="h-sm">1 · Run the database setup</h3>
+              <p class="muted" style="font-size:0.92rem;">Paste this into Supabase's SQL Editor and run it once.</p>
+              <div class="sql" id="sqlText">Loading…</div>
+              <button type="button" class="btn btn--ghost btn--sm" id="copySql">Copy SQL</button>
+            </div>
+            <form class="card pad" id="sbConfigForm">
+              <h3 class="h-sm">2 · Connect</h3>
+              <p class="muted" style="font-size:0.92rem; margin-bottom:1rem;">For visitors, put these in <code class="mono">config.js</code>. Saving here only affects this browser.</p>
+              <div class="field"><label for="cfgUrl">Project URL</label><input class="input" type="url" id="cfgUrl" placeholder="https://xxxx.supabase.co" /></div>
+              <div class="field"><label for="cfgKey">Anon public key</label><input class="input" id="cfgKey" placeholder="eyJhbGci…" /></div>
+              <button type="submit" class="btn btn--ghost btn--sm">Save for this browser</button>
+            </form>
+            <div class="card pad">
+              <h3 class="h-sm">Maintenance</h3>
+              <div class="actions">
+                <span id="pinBox" style="display:contents;">
+                  <input class="input" type="password" id="newPinInput" style="max-width:200px;" placeholder="New local PIN" autocomplete="new-password" />
+                  <button type="button" class="btn btn--ghost btn--sm" id="savePinBtn">Update PIN</button>
+                </span>
+                <button type="button" class="btn btn--ghost btn--sm" id="resetBtn" style="color:var(--signal)">Restore original content</button>
+              </div>
             </div>
           </div>
         </section>
@@ -460,490 +281,10 @@
     </main>
   </div>
 
-  <footer class="site-footer">
-    <div class="container footer-row">
-      <div><strong>Md. Iktadarul Hoque</strong> • Editorial Writer Studio.</div>
-      <div class="footer-links">
-        <a href="index.html">Front Page</a>
-        <a href="journal.html">The Journal</a>
-        <a href="journey.html">Journey</a>
-        <span class="edgelead-credit">©edgelead.online</span>
-      </div>
-    </div>
-  </footer>
-
-  <div class="toast-banner" id="toast" role="status" aria-live="polite"></div>
-
   <script src="config.js"></script>
-  <script src="data.js"></script>
-  <script>
-    (function () {
-      const { esc, safeUrl, toast } = window.SiteUI;
-      const Store = window.PortfolioStore;
-      const $ = (id) => document.getElementById(id);
-      const DEFAULT_PORTRAIT = "assets/iktadarul-portrait.jpg";
-      const cloud = Store.isCloudConfigured();
-      let state = null;
-
-      // Reusable image compressor → small JPEG data URLs that sync quickly
-      function compressImageFile(file, maxDim, callback) {
-        if (!file.type.startsWith("image/")) return toast("Please choose an image file.");
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
-            const c = document.createElement("canvas");
-            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
-            c.width = Math.round(img.width * scale);
-            c.height = Math.round(img.height * scale);
-            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-            callback(c.toDataURL("image/jpeg", 0.82));
-          };
-          img.onerror = () => toast("That image couldn't be read.");
-          img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
-      }
-
-      /* ---------- Access gate ---------- */
-      function setGateMode() {
-        $("loginCloud").style.display = cloud ? "" : "none";
-        $("loginLocal").style.display = cloud ? "none" : "";
-        $("gateIntro").textContent = cloud
-          ? "Sign in with your admin account to publish essays, photos and career updates for every visitor."
-          : "Local drafting mode: Supabase isn't connected yet, so edits are saved only in this browser.";
-      }
-
-      async function openStudio() {
-        $("pinGate").style.display = "none";
-        $("studioApp").style.display = "block";
-        await bootStudio();
-      }
-
-      $("loginCloud").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const btn = e.target.querySelector("button[type=submit]");
-        btn.disabled = true;
-        $("loginError").textContent = "";
-        try {
-          await Store.signIn($("loginEmail").value.trim(), $("loginPassword").value);
-          $("loginPassword").value = "";
-          await openStudio();
-        } catch (err) {
-          $("loginError").textContent = "Sign-in failed: " + err.message;
-        } finally {
-          btn.disabled = false;
-        }
-      });
-
-      $("pinForm").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        if ($("pinField").value.trim() === Store.getSupabaseConfig().adminPin) {
-          $("pinField").value = "";
-          await openStudio();
-        } else {
-          $("loginError").textContent = "Incorrect PIN.";
-        }
-      });
-
-      $("signOutBtn").addEventListener("click", async () => {
-        await Store.signOut();
-        location.reload();
-      });
-
-      /* ---------- Navigation ---------- */
-      document.querySelectorAll(".studio-nav-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".studio-nav-btn").forEach((b) => b.classList.remove("active"));
-          document.querySelectorAll(".studio-panel").forEach((p) => p.classList.remove("active"));
-          btn.classList.add("active");
-          $(btn.getAttribute("data-panel")).classList.add("active");
-          if (btn.getAttribute("data-panel") === "p-cloud") renderInbox();
-        });
-      });
-
-      async function saveAll(msg) {
-        const res = await Store.save(state);
-        const badge = $("syncBadge");
-        if (res.ok && res.mode === "cloud") {
-          badge.textContent = "● Published live";
-          badge.style.color = "var(--slate-green)";
-          toast(msg || "Published live for every visitor!");
-        } else if (res.ok) {
-          toast((msg || "Saved") + " (this browser only)");
-        } else {
-          badge.textContent = "● Not published";
-          badge.style.color = "var(--terracotta)";
-          toast("Not published: " + (res.error || "unknown error"), 6000);
-          if (/sign in/i.test(res.error || "")) setTimeout(() => location.reload(), 1500);
-        }
-        return res;
-      }
-
-      async function bootStudio() {
-        const loaded = await Store.load();
-        state = loaded.data;
-        const cfg = Store.getSupabaseConfig();
-        $("cfgUrl").value = cfg.url;
-        $("cfgKey").value = cfg.anonKey;
-        const session = cloud ? await Store.getSession() : null;
-        $("syncBadge").textContent = cloud
-          ? "● Signed in" + (session && session.email ? " as " + session.email : "")
-          : "● Local browser mode";
-        $("signOutBtn").style.display = cloud ? "" : "none";
-        $("pinBox").style.display = cloud ? "none" : "";
-        $("bDate").value = new Date().toLocaleDateString("en-US", { month: "long", day: "2-digit", year: "numeric" });
-        syncPreview();
-        renderPostsList();
-        fillProfile();
-        renderExpList();
-        renderInbox();
-      }
-
-      /* ---------- Essays ---------- */
-      function syncPreview() {
-        $("prevTitle").textContent = $("bTitle").value.trim() || "Your Essay Headline Appears Here";
-        $("prevCat").textContent = $("bCat").value;
-        $("prevRead").textContent = $("bRead").value || "4 min read";
-        $("prevDate").textContent = $("bDate").value || "Today";
-        $("prevExcerpt").textContent =
-          $("bExcerpt").value.trim() ||
-          "As you type on the left, this live preview shows how readers will see your essay card on the Front Page.";
-        const coverUrl = safeUrl($("bCoverUrl").value);
-        const prevImg = $("prevCoverImg");
-        if (coverUrl) {
-          prevImg.src = coverUrl;
-          prevImg.style.display = "block";
-        } else {
-          prevImg.style.display = "none";
-        }
-      }
-      ["bTitle", "bCat", "bRead", "bDate", "bExcerpt", "bCoverUrl"].forEach((id) => $(id).addEventListener("input", syncPreview));
-
-      // Estimate read time from the body automatically (~200 words per minute)
-      $("bBody").addEventListener("input", () => {
-        const words = $("bBody").value.trim().split(/\s+/).filter(Boolean).length;
-        if (words) {
-          $("bRead").value = Math.max(1, Math.round(words / 200)) + " min read";
-          syncPreview();
-        }
-      });
-
-      $("bCoverFile").addEventListener("change", (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        compressImageFile(file, 1000, (dataUrl) => {
-          $("bCoverUrl").value = dataUrl;
-          syncPreview();
-          toast("Cover photo loaded.");
-        });
-      });
-
-      function renderPostsList() {
-        $("postsManageList").innerHTML = (state.blogs || []).length
-          ? state.blogs
-              .map(
-                (p) => `
-            <div class="saved-row">
-              <div>
-                <span style="font-family:var(--font-mono); font-size:0.66rem; color:var(--terracotta);">${esc(p.category)} • ${esc(p.status)}</span>
-                <h4 style="font-family:var(--font-serif); font-size:1.05rem;">${esc(p.title)}</h4>
-              </div>
-              <div style="display:flex; gap:0.4rem; flex-shrink:0;">
-                <button type="button" class="btn btn-paper" style="padding:0.35rem 0.65rem; font-size:0.75rem;" data-action="edit-post" data-id="${esc(p.id)}">Edit</button>
-                <button type="button" class="btn btn-paper" style="padding:0.35rem 0.65rem; font-size:0.75rem; color:var(--terracotta);" data-action="delete-post" data-id="${esc(p.id)}" aria-label="Delete essay">✕</button>
-              </div>
-            </div>`
-              )
-              .join("")
-          : `<p style="font-size:0.85rem; color:var(--ink-muted);">No essays yet.</p>`;
-      }
-
-      function resetEditor() {
-        $("blogEditorForm").reset();
-        $("bId").value = "";
-        $("bDate").value = new Date().toLocaleDateString("en-US", { month: "long", day: "2-digit", year: "numeric" });
-        $("editorTitle").textContent = "Write New Essay";
-        $("cancelEditBtn").style.display = "none";
-        syncPreview();
-      }
-
-      function loadEditPost(id) {
-        const p = state.blogs.find((x) => x.id === id);
-        if (!p) return;
-        $("bId").value = p.id;
-        $("editorTitle").textContent = "Edit Essay";
-        $("bTitle").value = p.title;
-        $("bCat").value = p.category;
-        $("bStatus").value = p.status || "published";
-        $("bDate").value = p.date;
-        $("bRead").value = p.readTime || "4 min read";
-        $("bCoverUrl").value = p.coverImage || "";
-        $("bQuote").value = p.pullQuote || "";
-        $("bExcerpt").value = p.excerpt;
-        $("bBody").value = Array.isArray(p.content) ? p.content.join("\n\n") : p.content;
-        $("cancelEditBtn").style.display = "inline-flex";
-        syncPreview();
-        $("blogEditorForm").scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-
-      $("postsManageList").addEventListener("click", async (e) => {
-        const btn = e.target.closest("[data-action]");
-        if (!btn) return;
-        const id = btn.getAttribute("data-id");
-        if (btn.dataset.action === "edit-post") loadEditPost(id);
-        if (btn.dataset.action === "delete-post") {
-          const post = state.blogs.find((x) => x.id === id);
-          if (!post || !confirm(`Delete “${post.title}”? This can't be undone.`)) return;
-          state.blogs = state.blogs.filter((x) => x.id !== id);
-          renderPostsList();
-          await saveAll("Essay deleted.");
-        }
-      });
-
-      $("cancelEditBtn").addEventListener("click", resetEditor);
-
-      function slugify(text) {
-        const base = String(text)
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, "-")
-          .replace(/^-+|-+$/g, "")
-          .slice(0, 60);
-        let slug = "post-" + (base || Date.now());
-        let n = 2;
-        while ((state.blogs || []).some((b) => b.id === slug)) slug = "post-" + base + "-" + n++;
-        return slug;
-      }
-
-      $("blogEditorForm").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const id = $("bId").value;
-        const paras = $("bBody")
-          .value.split(/\n\s*\n/)
-          .map((s) => s.trim())
-          .filter(Boolean);
-        const obj = {
-          title: $("bTitle").value.trim(),
-          category: $("bCat").value,
-          status: $("bStatus").value,
-          date: $("bDate").value.trim() || new Date().toLocaleDateString("en-US", { month: "long", day: "2-digit", year: "numeric" }),
-          readTime: $("bRead").value.trim() || "4 min read",
-          coverImage: $("bCoverUrl").value.trim(),
-          pullQuote: $("bQuote").value.trim(),
-          excerpt: $("bExcerpt").value.trim(),
-          content: paras
-        };
-        if (id) {
-          const i = state.blogs.findIndex((x) => x.id === id);
-          if (i !== -1) state.blogs[i] = { ...state.blogs[i], ...obj }; // keeps id & applause
-        } else {
-          state.blogs.unshift({ id: slugify(obj.title), likes: 0, ...obj });
-        }
-        resetEditor();
-        renderPostsList();
-        await saveAll(obj.status === "draft" ? "Draft saved." : "Essay published!");
-      });
-
-      /* ---------- Profile & portrait ---------- */
-      function setHeroPreview(src) {
-        const preview = $("portraitPreviewImg");
-        delete preview.dataset.fb;
-        preview.src = safeUrl(src) || DEFAULT_PORTRAIT;
-      }
-
-      function fillProfile() {
-        const p = state.profile;
-        $("pName").value = p.fullName || "";
-        $("pPill").value = p.statusPill || "";
-        $("pMain").value = p.heroTitleMain || "";
-        $("pItalic").value = p.heroTitleItalic || "";
-        $("pLead").value = p.heroLead || "";
-        $("pEmail").value = p.email || "";
-        $("pPhone").value = p.phone || "";
-        $("pFb").value = p.facebookUrl || "";
-        $("pPhotoUrl").value = p.portraitUrl || DEFAULT_PORTRAIT;
-        setHeroPreview(p.portraitUrl);
-      }
-
-      $("pPhotoUrl").addEventListener("input", (e) => setHeroPreview(e.target.value.trim()));
-
-      $("pPhotoFile").addEventListener("change", (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        compressImageFile(file, 720, (dataUrl) => {
-          $("pPhotoUrl").value = dataUrl;
-          setHeroPreview(dataUrl);
-          toast("New portrait loaded — click “Apply & Publish Photo” to make it live.");
-        });
-      });
-
-      $("savePhotoNowBtn").addEventListener("click", async () => {
-        const val = $("pPhotoUrl").value.trim() || DEFAULT_PORTRAIT;
-        state.profile.portraitUrl = val;
-        setHeroPreview(val);
-        await saveAll("Portrait updated!");
-      });
-
-      $("resetPhotoBtn").addEventListener("click", async () => {
-        $("pPhotoUrl").value = DEFAULT_PORTRAIT;
-        state.profile.portraitUrl = DEFAULT_PORTRAIT;
-        setHeroPreview(DEFAULT_PORTRAIT);
-        await saveAll("Default portrait restored.");
-      });
-
-      $("profEditForm").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        state.profile = {
-          ...state.profile,
-          fullName: $("pName").value.trim(),
-          statusPill: $("pPill").value.trim(),
-          heroTitleMain: $("pMain").value.trim(),
-          heroTitleItalic: $("pItalic").value.trim(),
-          heroLead: $("pLead").value.trim(),
-          portraitUrl: $("pPhotoUrl").value.trim() || DEFAULT_PORTRAIT,
-          email: $("pEmail").value.trim(),
-          phone: $("pPhone").value.trim(),
-          facebookUrl: $("pFb").value.trim()
-        };
-        await saveAll("Profile updated!");
-      });
-
-      /* ---------- Career ---------- */
-      function renderExpList() {
-        $("expManageList").innerHTML = (state.experiences || [])
-          .map(
-            (x) => `
-            <div class="saved-row">
-              <div>
-                <span style="font-family:var(--font-mono); font-size:0.68rem; color:var(--terracotta);">${esc(x.company)} • ${esc(x.period)}</span>
-                <h4>${esc(x.role)}</h4>
-              </div>
-              <button type="button" class="btn btn-paper" style="padding:0.35rem 0.65rem; font-size:0.75rem; color:var(--terracotta); flex-shrink:0;" data-action="delete-exp" data-id="${esc(x.id)}">Remove</button>
-            </div>`
-          )
-          .join("");
-      }
-
-      $("expManageList").addEventListener("click", async (e) => {
-        const btn = e.target.closest('[data-action="delete-exp"]');
-        if (!btn) return;
-        const exp = state.experiences.find((x) => x.id === btn.dataset.id);
-        if (!exp || !confirm(`Remove “${exp.role}” at ${exp.company}?`)) return;
-        state.experiences = state.experiences.filter((x) => x.id !== exp.id);
-        renderExpList();
-        await saveAll("Role removed.");
-      });
-
-      $("expAddForm").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const featured = $("eCurrent").checked;
-        if (featured) state.experiences.forEach((x) => (x.featured = false));
-        state.experiences.unshift({
-          id: "exp-" + Date.now(),
-          featured,
-          company: $("eComp").value.trim(),
-          role: $("eRole").value.trim(),
-          period: $("ePeriod").value.trim(),
-          location: $("eLoc").value.trim(),
-          summary: $("eSum").value.trim(),
-          bullets: $("eBullets")
-            .value.split("\n")
-            .map((s) => s.replace(/^[-•*]\s*/, "").trim())
-            .filter(Boolean)
-        });
-        e.target.reset();
-        renderExpList();
-        await saveAll("New role published!");
-      });
-
-      /* ---------- Supabase setup ---------- */
-      fetch("supabase/setup.sql")
-        .then((r) => (r.ok ? r.text() : Promise.reject()))
-        .then((sql) => ($("sqlText").textContent = sql))
-        .catch(() => ($("sqlText").textContent = "-- Open supabase/setup.sql in the repository and run it in the Supabase SQL Editor."));
-
-      $("copySql").addEventListener("click", async () => {
-        toast((await window.SiteUI.copyText($("sqlText").textContent)) ? "SQL copied!" : "Copy failed — select the text manually.");
-      });
-
-      $("sbConfigForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        Store.saveSupabaseConfig({ url: $("cfgUrl").value.trim(), anonKey: $("cfgKey").value.trim() });
-        toast("Saved for this browser. Add the same values to config.js so visitors see live content.", 6000);
-        setTimeout(() => location.reload(), 1800);
-      });
-
-      /* ---------- Inbox ---------- */
-      async function renderInbox() {
-        const box = $("inboxBox");
-        if (!cloud) {
-          box.innerHTML = `<p style="font-size:0.85rem; color:var(--ink-muted);">Messages are collected once Supabase is connected. Until then, the contact form opens the visitor's email app addressed to you.</p>`;
-          return;
-        }
-        box.innerHTML = `<p style="font-size:0.85rem; color:var(--ink-muted);">Loading messages…</p>`;
-        const res = await Store.listInquiries();
-        if (!res.ok) {
-          box.innerHTML = `<p style="font-size:0.85rem; color:var(--terracotta);">Couldn't load messages: ${esc(res.error)}</p>`;
-          return;
-        }
-        box.innerHTML = res.items.length
-          ? res.items
-              .map((m) => {
-                const contact = String(m.contact || "");
-                const reply = contact.includes("@")
-                  ? `mailto:${contact}?subject=${encodeURIComponent("Re: " + (m.subject || "your message"))}`
-                  : "tel:" + contact.replace(/[^\d+]/g, "");
-                return `
-              <div class="saved-row">
-                <div>
-                  <span style="font-family:var(--font-mono); font-size:0.68rem; color:var(--terracotta);">${esc(m.date)} • ${esc(m.subject)}</span>
-                  <h4>${esc(m.name)} <a href="${esc(reply)}" style="font-weight:500; font-size:0.85rem; color:var(--terracotta);">(${esc(contact)})</a></h4>
-                  <p style="font-size:0.84rem; color:var(--ink-secondary); white-space:pre-wrap;">${esc(m.message)}</p>
-                </div>
-                <button type="button" class="btn btn-paper" style="padding:0.35rem 0.65rem; font-size:0.75rem; color:var(--terracotta); flex-shrink:0;" data-action="delete-msg" data-id="${esc(m.id)}" aria-label="Delete message">✕</button>
-              </div>`;
-              })
-              .join("")
-          : `<p style="font-size:0.85rem; color:var(--ink-muted);">No messages yet.</p>`;
-      }
-
-      $("inboxBox").addEventListener("click", async (e) => {
-        const btn = e.target.closest('[data-action="delete-msg"]');
-        if (!btn || !confirm("Delete this message permanently?")) return;
-        const res = await Store.deleteInquiry(btn.dataset.id);
-        toast(res.ok ? "Message deleted." : "Couldn't delete: " + res.error);
-        renderInbox();
-      });
-
-      $("refreshInboxBtn").addEventListener("click", renderInbox);
-
-      $("savePinBtn").addEventListener("click", () => {
-        const pin = $("newPinInput").value.trim();
-        if (pin.length < 4) return toast("PIN must be at least 4 characters.");
-        Store.saveSupabaseConfig({ adminPin: pin });
-        $("newPinInput").value = "";
-        toast("Local PIN updated.");
-      });
-
-      $("resetBtn").addEventListener("click", async () => {
-        if (!confirm("Replace ALL site content with the original built-in content? Your edits will be lost.")) return;
-        state = Store.resetToDefaults();
-        renderPostsList();
-        fillProfile();
-        renderExpList();
-        await saveAll("Original content restored.");
-      });
-
-      $("pushLiveBtn").addEventListener("click", () => saveAll());
-
-      /* ---------- Start ---------- */
-      setGateMode();
-      if (cloud) {
-        Store.getSession().then((s) => {
-          if (s) openStudio();
-        });
-      }
-    })();
-  </script>
+  <script src="assets/js/content.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/admin.js"></script>
 </body>
 </html>

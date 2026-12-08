@@ -1,17 +1,36 @@
 # Md. Iktadarul Hoque — Personal Journal & Portfolio
 
-A static, no-build personal website: a front page, an essay journal, a career
-"journey" page with an interactive VAT / trade-finance workflow, and a private
-writer studio (`admin.html`) for editing everything from the browser.
+A static, no-build personal website: a front page, a categorised essay journal,
+a career "journey" page with a scroll-drawn route map, a desk explorer and a
+small "clear the shipment" game, and a private writer studio (`admin.html`) for
+editing everything from the browser.
 
 | Page | What it is |
 | --- | --- |
-| `index.html` | Front page: hero, featured essays, contact form |
-| `journal.html` | Reading room. Each essay has a shareable link (`journal.html?post=<id>`) |
-| `journey.html` | Three-city story, animated VAT workflow, experience, education |
-| `admin.html` | Writer studio: essays, portrait, profile, career, inbox |
+| `index.html` | Front page: hero, trademarks, journal preview, what's next, contact |
+| `journal.html` | Reading room. Topic shelves, search (`?q=`), topic pages (`?cat=`), essays (`?post=<id>`) |
+| `journey.html` | Route map, career timeline, desk explorer, mini game, education, skills |
+| `admin.html` | Writer studio: essays, portrait, profile, career, inbox, settings |
 
-Content defaults live in `data.js`; `styles.css` is the shared design system.
+### Project layout
+
+| File | Purpose |
+| --- | --- |
+| `assets/css/site.css` | The whole design system (tokens, components, pages) |
+| `assets/js/content.js` | **Default content**: profile, trademarks, career, topics, essays |
+| `assets/js/store.js` | Saving and loading (browser storage or Supabase) |
+| `assets/js/ui.js` | Shared UI: header, command palette (Ctrl K), animations, essay cards |
+| `assets/js/home.js`, `journal.js`, `journey.js`, `admin.js` | One script per page |
+| `assets/iktadarul-portrait.jpg` | Portrait photo |
+
+### Writing essays
+
+Essays are written in the studio. Pick an existing topic or type a new one; a
+new topic gets its own shelf automatically. The editor supports simple
+Markdown: `## Heading`, `**bold**`, `*italic*`, `> quote`, `- list` and
+`[link](https://…)`. Tick **Feature** to put an essay at the top of the journal.
+To change the built-in topics or their colours, edit `categories` in
+`assets/js/content.js`.
 
 ## Run it locally
 
@@ -24,17 +43,17 @@ npx serve .
 Then open the printed address. (Opening the files directly with `file://` also
 works, but the studio can't load the SQL preview that way.)
 
-## Add the portrait
+## Change the portrait
 
-Put a portrait photo at `assets/iktadarul-portrait.jpg` (portrait orientation,
-about 800×850 px). Until then a drawn placeholder with the monogram is shown.
-You can also upload a photo from the studio's **Hero Photo & Profile** panel.
+The portrait lives at `assets/iktadarul-portrait.jpg` (square or portrait
+orientation, at least 640 px wide). Replace that file, or upload a photo from
+the studio's **Profile & photo** tab.
 
 ## Publishing modes
 
 **Local mode (default).** `config.js` has no Supabase keys. Studio edits are
 saved only in the browser you edit from, so visitors keep seeing the content in
-`data.js`. The contact form opens the visitor's email app, addressed to the
+`assets/js/content.js`. The contact form opens the visitor's email app, addressed to the
 email in the profile.
 
 **Live mode (recommended).** With Supabase connected, studio edits are
