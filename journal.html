@@ -2,409 +2,194 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Journal — Essays by Md. Iktadarul Hoque</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>The Journal: Essays by Md. Iktadarul Hoque</title>
+  <meta name="description" content="Essays by Md. Iktadarul Hoque on supply chain and trade, career and leadership, finance, technology, books, places and life, organised by topic." />
+  <meta name="author" content="Md. Iktadarul Hoque" />
+  <meta name="theme-color" content="#f3f0e9" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The Journal: Md. Iktadarul Hoque" />
+  <meta property="og:description" content="Notes from the commercial desk, and everything beyond it." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%230d1321'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%23ff5a1f'/%3E%3Ctext x='32' y='40' font-family='Arial,sans-serif' font-weight='700' font-size='22' fill='%23f3f0e9' text-anchor='middle'%3EIH%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-  <style>
-    .reading-progress {
-      position: fixed;
-      top: 74px;
-      left: 0;
-      height: 3px;
-      width: 0%;
-      background: var(--terracotta);
-      z-index: 120;
-      transition: width 0.1s linear;
-    }
-    .journal-shell {
-      display: grid;
-      grid-template-columns: 360px 1fr;
-      gap: 2.25rem;
-      padding: 2.75rem 0 4.5rem;
-      align-items: start;
-    }
-    .index-rail {
-      position: sticky;
-      top: 96px;
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
-    .cat-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-bottom: 0.5rem;
-    }
-    .cat-pill {
-      padding: 0.38rem 0.78rem;
-      border-radius: 999px;
-      border: 1px solid var(--hairline-strong);
-      background: var(--paper-elevated);
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--ink-secondary);
-      cursor: pointer;
-    }
-    .cat-pill.active, .cat-pill:hover {
-      background: var(--terracotta);
-      border-color: var(--terracotta);
-      color: #ffffff;
-    }
-    .rail-item {
-      background: var(--paper-elevated);
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius-md);
-      padding: 1.15rem 1.25rem;
-      cursor: pointer;
-      transition: all 0.22s var(--ease);
-    }
-    .rail-item:hover, .rail-item.active {
-      border-color: var(--terracotta);
-      box-shadow: var(--shadow-card);
-      transform: translateX(3px);
-    }
-    .rail-item.active {
-      border-left: 4px solid var(--terracotta);
-    }
-    .rail-item h4 {
-      font-family: var(--font-serif);
-      font-size: 1.12rem;
-      line-height: 1.25;
-      margin: 0.35rem 0;
-    }
-    .reader-sheet {
-      background: var(--paper-elevated);
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius-lg);
-      padding: clamp(1.75rem, 4vw, 3.4rem);
-      box-shadow: var(--shadow-paper);
-    }
-    .reader-hero-img {
-      width: 100%;
-      max-height: 360px;
-      object-fit: cover;
-      border-radius: 12px;
-      margin-bottom: 1.65rem;
-      border: 1px solid var(--hairline);
-    }
-    .reader-title {
-      font-family: var(--font-serif);
-      font-size: clamp(2rem, 3.8vw, 3rem);
-      line-height: 1.12;
-      letter-spacing: -0.02em;
-      margin: 0.65rem 0 1.15rem;
-    }
-    .reader-byline {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.75rem;
-      padding-bottom: 1.35rem;
-      margin-bottom: 1.85rem;
-      border-bottom: 1px solid var(--hairline);
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--ink-muted);
-    }
-    .reader-prose p {
-      font-family: var(--font-serif);
-      font-size: 1.22rem;
-      line-height: 1.82;
-      color: var(--ink-primary);
-      margin-bottom: 1.45rem;
-    }
-    .reader-prose p:first-of-type::first-letter {
-      float: left;
-      font-family: var(--font-serif);
-      font-size: 3.9rem;
-      line-height: 0.84;
-      padding-right: 0.65rem;
-      padding-top: 0.2rem;
-      color: var(--terracotta);
-      font-weight: 700;
-    }
-    .pull-quote {
-      margin: 2rem 0;
-      padding: 1.35rem 1.65rem;
-      background: var(--paper-bg);
-      border-left: 3.5px solid var(--terracotta);
-      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 1.32rem;
-      line-height: 1.52;
-      color: var(--ink-primary);
-    }
-    .reader-actions-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      padding-top: 1.5rem;
-      margin-top: 2rem;
-      border-top: 1px solid var(--hairline);
-    }
-    .applause-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.6rem 1.15rem;
-      border-radius: 999px;
-      border: 1px solid var(--terracotta-border);
-      background: var(--terracotta-soft);
-      color: var(--terracotta);
-      font-weight: 700;
-      font-size: 0.86rem;
-      cursor: pointer;
-    }
-    .applause-btn:hover {
-      background: var(--terracotta);
-      color: #ffffff;
-    }
-    .up-next-box {
-      margin-top: 2rem;
-      background: var(--ink-primary);
-      color: var(--paper-bg);
-      border-radius: var(--radius-md);
-      padding: 1.5rem 1.75rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      cursor: pointer;
-    }
-    @media (max-width: 960px) {
-      .journal-shell {
-        grid-template-columns: 1fr;
-      }
-      .index-rail {
-        position: static;
-      }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400..800;1,400..600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/site.css" />
+  <script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("iktadarul_theme");if(t==="dark"||t==="light")d.dataset.theme=t;if(sessionStorage.getItem("iktadarul_intro"))d.classList.add("intro-seen")}catch(e){}})(document.documentElement);</script>
 </head>
-<body>
-  <div class="reading-progress" id="readingProgress"></div>
+<body data-page="journal">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" id="progress" aria-hidden="true" hidden></div>
 
-  <header class="site-header">
-    <div class="container nav-bar">
-      <a href="index.html" class="brand-lockup">
-        <div class="brand-seal">IH</div>
-        <div class="brand-meta">
-          <span class="brand-title">Md. Iktadarul Hoque</span>
-          <span class="brand-sub">The Editorial Journal</span>
-        </div>
+  <header class="hdr" id="hdr">
+    <div class="wrap hdr__in">
+      <a class="mark" href="index.html" aria-label="Md. Iktadarul Hoque, home">
+        <span class="mark__seal" data-brand-seal aria-hidden="true">IH</span>
+        <span class="mark__name" data-brand-name>Md. Iktadarul Hoque</span>
       </a>
-
-      <nav class="nav-menu" id="navMenu">
-        <a href="index.html">Front Page</a>
-        <a href="journal.html" class="active">The Journal</a>
-        <a href="journey.html">Journey &amp; Trade Craft</a>
-        <a href="index.html#connect">Connect</a>
+      <nav class="nav" id="navMenu" aria-label="Main">
+        <a href="index.html" data-nav="home">Home</a>
+        <a href="journal.html" data-nav="journal">Journal</a>
+        <a href="journey.html" data-nav="journey">Journey</a>
+        <a href="index.html#contact" data-nav="contact">Contact</a>
       </nav>
-
-      <div class="nav-cta-wrap">
-        <a href="admin.html" class="btn btn-paper" style="padding: 0.5rem 0.95rem; font-size: 0.8rem;">✎ Write Essay</a>
-        <button class="hamburger-btn" id="menuToggle" aria-label="Menu">☰</button>
+      <div class="hdr__actions">
+        <button type="button" class="kbd-btn" data-palette-open aria-label="Search the site">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span>Search</span><kbd data-kbd-mod>⌘K</kbd>
+        </button>
+        <button type="button" class="menu-btn" id="menuToggle" aria-label="Menu" aria-controls="navMenu" aria-expanded="false"><span></span><span></span></button>
       </div>
     </div>
   </header>
 
-  <main class="container journal-shell">
-    <!-- Left Curated Essay Index -->
-    <aside class="index-rail">
-      <div>
-        <span class="eyebrow">Reading Room</span>
-        <h1 style="font-family: var(--font-serif); font-size: 1.9rem; line-height: 1.15; margin-bottom: 0.85rem;">Curated Essays</h1>
-        <div class="cat-pills" id="catPills">
-          <button class="cat-pill active" data-cat="ALL">All</button>
-          <button class="cat-pill" data-cat="Supply Chain & Trade">Supply Chain</button>
-          <button class="cat-pill" data-cat="Career & Leadership">Career</button>
-          <button class="cat-pill" data-cat="Creative & Personal">Creative</button>
+  <main id="main">
+    <!-- ============ INDEX VIEW ============ -->
+    <div id="indexView">
+      <section class="page-hero">
+        <div class="wrap">
+          <span class="kicker reveal">The Journal</span>
+          <h1 class="display" id="jTitle">Notes from the desk, <em>and everything beyond it.</em></h1>
+          <p class="lead reveal" style="--d:3">Essays on trade and supply chains, careers and leadership, money and technology, books, places and the small disciplines that make work meaningful. Pick a topic or search for anything.</p>
+          <div class="hero__facts reveal" style="--d:4">
+            <div class="fact"><span>Essays</span><strong id="jCount">0</strong></div>
+            <div class="fact"><span>Topics</span><strong id="jTopics">0</strong></div>
+            <div class="fact"><span>Latest</span><strong id="jLatest">–</strong></div>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div id="railList" style="display: flex; flex-direction: column; gap: 0.75rem;"></div>
-    </aside>
+      <section class="section" style="padding-top: 0;">
+        <div class="wrap">
+          <div class="j-tools" role="search">
+            <label class="j-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <span class="visually-hidden">Search essays</span>
+              <input type="search" id="jSearch" placeholder="Search essays…" autocomplete="off" />
+            </label>
+            <div class="cats" id="jCats" role="group" aria-label="Topics"></div>
+            <label class="visually-hidden" for="jSort">Sort essays</label>
+            <select class="input j-sort" id="jSort">
+              <option value="latest">Latest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="short">Quickest reads</option>
+            </select>
+          </div>
 
-    <!-- Right Distraction-Free Article Sheet -->
-    <article class="reader-sheet" id="readerSheet">
-      <img src="" id="artCoverImg" alt="" class="reader-hero-img" style="display:none;" />
-      <span class="topic-tag" id="artCat">Supply Chain &amp; Trade</span>
-      <h2 class="reader-title" id="artTitle">Loading Essay...</h2>
-      <div class="reader-byline">
-        <span>By <strong>Md. Iktadarul Hoque</strong></span>
-        <span>•</span>
-        <span id="artDate">Date</span>
-        <span>•</span>
-        <span id="artReadTime">4 min read</span>
-      </div>
-
-      <div class="reader-prose" id="artBody"></div>
-
-      <div class="reader-actions-bar">
-        <button type="button" class="applause-btn" id="applauseBtn">
-          ♥ Applaud Essay (<span id="likeCount">0</span>)
-        </button>
-        <button type="button" class="btn btn-paper" id="shareEssayBtn" style="padding: 0.55rem 1rem; font-size: 0.82rem;">
-          Copy Essay Link ↗
-        </button>
-      </div>
-
-      <div class="up-next-box" id="upNextBox">
-        <div>
-          <span style="font-family: var(--font-mono); font-size: 0.68rem; color: #f3a68f; text-transform: uppercase;">Up Next to Read</span>
-          <h4 id="upNextTitle" style="font-family: var(--font-serif); font-size: 1.25rem; margin-top: 0.2rem;">Next Article</h4>
+          <div id="catHead"></div>
+          <div id="jFeature" style="margin-bottom: 1.25rem;"></div>
+          <div class="essay-grid" id="jGrid" aria-live="polite"></div>
         </div>
-        <span class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.82rem;">Read Next →</span>
+      </section>
+
+      <section class="section" style="padding-top: 0;" id="topics">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <span class="kicker reveal">Browse by topic</span>
+              <h2 class="h2 reveal" style="--d:1">One journal, <em>many shelves.</em></h2>
+            </div>
+          </div>
+          <div class="topics reveal" id="topicGrid"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ READER VIEW ============ -->
+    <div id="readerView" hidden>
+      <div class="wrap reader-wrap">
+        <a class="reader-back" href="journal.html" id="backLink">← All essays</a>
+        <article class="reader" id="reader">
+          <div class="reader__cover" id="rCover" hidden><img alt="" id="rCoverImg" /></div>
+          <header class="reader__head">
+            <a class="tag" id="rCat" href="journal.html">Category</a>
+            <h1 class="reader__title" id="rTitle" tabindex="-1">Essay</h1>
+            <div class="reader__meta">
+              <img src="assets/iktadarul-portrait.jpg" alt="" id="rAvatar" />
+              <span>By <strong data-brand-name>Md. Iktadarul Hoque</strong></span>
+              <span>·</span>
+              <span id="rDate"></span>
+              <span>·</span>
+              <span id="rRead"></span>
+            </div>
+          </header>
+          <div class="reader__body">
+            <div class="reader__tools" aria-label="Reading tools">
+              <button type="button" class="r-tool" id="fsDown" aria-label="Smaller text">A−</button>
+              <button type="button" class="r-tool" id="fsUp" aria-label="Larger text">A+</button>
+              <button type="button" class="r-tool" id="shareTop" aria-label="Share essay">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg>
+              </button>
+            </div>
+            <div class="prose" id="rBody"></div>
+            <aside class="reader__aside" id="rToc" aria-label="In this essay"></aside>
+          </div>
+          <footer class="reader__end">
+            <button type="button" class="applause" id="applause" aria-pressed="false">
+              <span class="applause__ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.6.7-1.4 2.2-2.6 4.3-2.6 3.7 0 5.8 3.9 4.3 7.2C19.5 16.4 12 21 12 21Z"/></svg></span>
+              <span id="applauseLabel">Applaud this essay</span>
+              <span class="count" id="applauseCount">0</span>
+              <span class="burst" id="burst"></span>
+            </button>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button type="button" class="r-btn" id="shareBtn">Share ↗</button>
+              <a class="r-btn" href="index.html#contact">Reply by message</a>
+            </div>
+          </footer>
+        </article>
+
+        <nav class="pager" id="pager" aria-label="More essays"></nav>
+
+        <section class="section--tight" id="relatedWrap">
+          <div class="section-head" style="margin-bottom: 2rem;">
+            <div>
+              <span class="kicker">Keep reading</span>
+              <h2 class="h2" style="font-size: clamp(2rem, 4vw, 3rem); margin-top: 1rem;" id="relatedTitle">More essays</h2>
+            </div>
+          </div>
+          <div class="essay-grid" id="related"></div>
+        </section>
       </div>
-    </article>
+    </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-row">
-      <div><strong>Md. Iktadarul Hoque</strong> • The Editorial Journal.</div>
-      <div class="footer-links">
-        <a href="index.html">Front Page</a>
-        <a href="journey.html">Journey &amp; Trade Craft</a>
-        <a href="admin.html" style="font-family: var(--font-mono); font-size: 0.74rem;">⚙ Studio Admin</a>
-        <span class="edgelead-credit">©edgelead.online</span>
+  <footer class="ftr">
+    <div class="wrap">
+      <div class="ftr__top">
+        <p class="ftr__big">Have a thought on an essay? <em>Write back.</em></p>
+        <a class="btn btn--brass" href="index.html#contact" data-magnetic>Send a message <span class="arr">→</span></a>
+      </div>
+      <div class="ftr__grid">
+        <div class="ftr__col">
+          <h4>Explore</h4>
+          <a href="index.html">Home</a>
+          <a href="journal.html">The Journal</a>
+          <a href="journey.html">The Journey</a>
+        </div>
+        <div class="ftr__col">
+          <h4>Elsewhere</h4>
+          <a href="mailto:mdiktadarulhoque@gmail.com" data-email>mdiktadarulhoque@gmail.com</a>
+          <a href="https://www.facebook.com/iktadaarr" data-facebook target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+        </div>
+        <div class="ftr__col">
+          <h4>Chattogram, now</h4>
+          <p class="clock" data-clock>--:--</p>
+          <p>GMT+6 · Bangladesh</p>
+        </div>
+      </div>
+      <div class="ftr__word" aria-hidden="true">Iktadarul.</div>
+      <div class="ftr__base">
+        <span>© <span data-year>2026</span> <span data-brand-name>Md. Iktadarul Hoque</span>. All rights reserved.</span>
+        <span><a href="admin.html" rel="nofollow">Studio</a> · <span class="credit">©edgelead.online</span></span>
       </div>
     </div>
   </footer>
 
-  <div class="toast-banner" id="toast"></div>
-
   <script src="config.js"></script>
-  <script src="data.js"></script>
-  <script>
-    (function () {
-      let state = null;
-      let activeCat = "ALL";
-      let currentPost = null;
-
-      function esc(s) {
-        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-      }
-      function toast(msg) {
-        const el = document.getElementById("toast");
-        el.textContent = msg;
-        el.classList.add("show");
-        setTimeout(() => el.classList.remove("show"), 3000);
-      }
-
-      document.getElementById("menuToggle").addEventListener("click", () => {
-        document.getElementById("navMenu").classList.toggle("open");
-      });
-
-      window.addEventListener("scroll", () => {
-        const docH = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
-        document.getElementById("readingProgress").style.width = pct + "%";
-      });
-
-      function renderRail() {
-        const posts = (state.blogs || []).filter((b) => b.status !== "draft");
-        const filtered = posts.filter((b) => activeCat === "ALL" || b.category === activeCat);
-        const rail = document.getElementById("railList");
-        rail.innerHTML = filtered
-          .map(
-            (p) => `
-            <div class="rail-item ${currentPost && currentPost.id === p.id ? "active" : ""}" data-id="${esc(p.id)}">
-              <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.66rem; color:var(--terracotta);">
-                <span>${esc(p.category)}</span>
-                <span>${esc(p.readTime || "4 min")}</span>
-              </div>
-              <h4>${esc(p.title)}</h4>
-              <span style="font-size:0.76rem; color:var(--ink-muted);">${esc(p.date)}</span>
-            </div>
-          `
-          )
-          .join("");
-
-        rail.querySelectorAll(".rail-item").forEach((item) => {
-          item.addEventListener("click", () => {
-            const found = posts.find((x) => x.id === item.getAttribute("data-id"));
-            if (found) selectArticle(found, true);
-          });
-        });
-      }
-
-      function selectArticle(post, scrollTop) {
-        currentPost = post;
-        const coverEl = document.getElementById("artCoverImg");
-        if (post.coverImage) {
-          coverEl.src = post.coverImage;
-          coverEl.style.display = "block";
-        } else {
-          coverEl.style.display = "none";
-        }
-        document.getElementById("artCat").textContent = post.category;
-        document.getElementById("artTitle").textContent = post.title;
-        document.getElementById("artDate").textContent = post.date;
-        document.getElementById("artReadTime").textContent = post.readTime || "4 min read";
-        document.getElementById("likeCount").textContent = post.likes || 24;
-
-        const paras = Array.isArray(post.content) ? post.content : String(post.content || "").split(/\n\n+/);
-        let html = "";
-        paras.forEach((p, idx) => {
-          html += `<p>${esc(p)}</p>`;
-          if (idx === 1 && post.pullQuote) {
-            html += `<blockquote class="pull-quote">“${esc(post.pullQuote)}”</blockquote>`;
-          }
-        });
-        document.getElementById("artBody").innerHTML = html;
-
-        const published = (state.blogs || []).filter((b) => b.status !== "draft");
-        const curIdx = published.findIndex((b) => b.id === post.id);
-        const nextPost = published[(curIdx + 1) % published.length];
-        if (nextPost) {
-          document.getElementById("upNextTitle").textContent = nextPost.title;
-          document.getElementById("upNextBox").onclick = () => selectArticle(nextPost, true);
-        }
-
-        renderRail();
-        if (scrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-
-      document.querySelectorAll("#catPills .cat-pill").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll("#catPills .cat-pill").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          activeCat = btn.getAttribute("data-cat");
-          renderRail();
-        });
-      });
-
-      document.getElementById("applauseBtn").addEventListener("click", async () => {
-        if (!currentPost) return;
-        currentPost.likes = (currentPost.likes || 24) + 1;
-        document.getElementById("likeCount").textContent = currentPost.likes;
-        await window.PortfolioStore.save(state);
-        toast("Appreciation recorded!");
-      });
-
-      document.getElementById("shareEssayBtn").addEventListener("click", () => {
-        const shareUrl = window.location.origin + window.location.pathname + "?post=" + encodeURIComponent(currentPost.id);
-        navigator.clipboard.writeText(shareUrl);
-        toast("Direct article link copied!");
-      });
-
-      window.PortfolioStore.load().then(({ data }) => {
-        state = data;
-        const published = (state.blogs || []).filter((b) => b.status !== "draft");
-        const params = new URLSearchParams(window.location.search);
-        const targetId = params.get("post");
-        const initial = published.find((p) => p.id === targetId) || published[0];
-        if (initial) selectArticle(initial, false);
-      });
-    })();
-  </script>
+  <script src="assets/js/content.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/journal.js"></script>
 </body>
 </html>

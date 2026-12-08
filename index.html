@@ -2,308 +2,334 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Md. Iktadarul Hoque — Ideas, Trade Craft &amp; Personal Journal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Md. Iktadarul Hoque: Commercial Operations, Supply Chain &amp; Journal</title>
+  <meta name="description" content="Md. Iktadarul Hoque is a commercial and supply chain professional in Chattogram, working on LC and RTGS settlements, Mushak VAT compliance and trade documentation, and writing about work, people and ideas." />
+  <meta name="author" content="Md. Iktadarul Hoque" />
+  <meta name="theme-color" content="#f3f0e9" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="Md. Iktadarul Hoque: Commercial Operations &amp; Supply Chain" />
+  <meta property="og:description" content="Every shipment starts as a promise. I make sure it's kept." />
+  <meta property="og:image" content="assets/iktadarul-portrait.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%230d1321'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%23ff5a1f'/%3E%3Ctext x='32' y='40' font-family='Arial,sans-serif' font-weight='700' font-size='22' fill='%23f3f0e9' text-anchor='middle'%3EIH%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400..800;1,400..600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/iktadarul-portrait.jpg" />
+  <link rel="stylesheet" href="assets/css/site.css" />
+  <script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("iktadarul_theme");if(t==="dark"||t==="light")d.dataset.theme=t;if(sessionStorage.getItem("iktadarul_intro"))d.classList.add("intro-seen")}catch(e){}})(document.documentElement);</script>
 </head>
-<body>
-  <header class="site-header">
-    <div class="container nav-bar">
-      <a href="index.html" class="brand-lockup">
-        <div class="brand-seal" id="brandSeal">IH</div>
-        <div class="brand-meta">
-          <span class="brand-title" id="brandTitle">Md. Iktadarul Hoque</span>
-          <span class="brand-sub">Journal • Trade Craft • Strategy</span>
-        </div>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__meta"><span>Md. Iktadarul Hoque</span><span>Chattogram · GMT+6</span></div>
+    <p class="loader__num"><span id="loaderNum">0</span><em>%</em></p>
+    <span class="loader__bar" id="loaderBar"></span>
+  </div>
+
+  <header class="hdr" id="hdr">
+    <div class="wrap hdr__in">
+      <a class="mark" href="index.html" aria-label="Md. Iktadarul Hoque, home">
+        <span class="mark__seal" data-brand-seal aria-hidden="true">IH</span>
+        <span class="mark__name" data-brand-name>Md. Iktadarul Hoque</span>
       </a>
-
-      <nav class="nav-menu" id="navMenu">
-        <a href="index.html" class="active">Front Page</a>
-        <a href="journal.html">The Journal</a>
-        <a href="journey.html">Journey &amp; Trade Craft</a>
-        <a href="#connect">Connect</a>
+      <nav class="nav" id="navMenu" aria-label="Main">
+        <a href="index.html" data-nav="home">Home</a>
+        <a href="journal.html" data-nav="journal">Journal</a>
+        <a href="journey.html" data-nav="journey">Journey</a>
+        <a href="index.html#contact" data-nav="contact">Contact</a>
       </nav>
-
-      <div class="nav-cta-wrap">
-        <a href="journal.html" class="btn btn-primary" style="padding: 0.55rem 1.05rem; font-size: 0.82rem;">Read Essays →</a>
-        <button class="hamburger-btn" id="menuToggle" aria-label="Toggle menu">☰</button>
+      <div class="hdr__actions">
+        <button type="button" class="kbd-btn" data-palette-open aria-label="Search the site">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span>Search</span><kbd data-kbd-mod>⌘K</kbd>
+        </button>
+        <button type="button" class="menu-btn" id="menuToggle" aria-label="Menu" aria-controls="navMenu" aria-expanded="false"><span></span><span></span></button>
       </div>
     </div>
   </header>
 
-  <main>
-    <!-- Editorial Hero -->
-    <section class="editorial-hero">
-      <div class="container hero-layout">
-        <div>
-          <div class="dispatch-pill">
-            <span class="live-dot"></span>
-            <span id="heroPill">Writing from Chattogram • MTO at Baly Trade Link, Step Group</span>
-          </div>
-
-          <h1 class="display-title">
-            <span id="heroMain">Ideas, Trade Craft &amp;</span>
-            <em id="heroItalic">Human Ambition.</em>
-          </h1>
-
-          <p class="hero-summary" id="heroLead">
-            The personal journal and executive archive of Md. Iktadarul Hoque. Tracing a journey from Brahmanbaria to Dhaka and Chattogram—where statutory VAT compliance, LC/RTGS trade finance, digital fintech, and human-centered leadership meet.
-          </p>
-
-          <div class="hero-buttons">
-            <a href="journal.html" class="btn btn-primary">Explore The Journal <span>→</span></a>
-            <a href="journey.html" class="btn btn-paper">Interactive Career &amp; VAT Craft</a>
-            <a href="https://www.facebook.com/iktadaarr" id="heroFb" target="_blank" rel="noopener noreferrer" class="btn btn-paper">Facebook ↗</a>
-          </div>
-
-          <div class="city-ticker">
-            <div class="city-node">
-              <span>01 • Origins</span>
-              <strong>Brahmanbaria</strong>
-              <small>Science Foundation &amp; UCB Bank</small>
-            </div>
-            <div class="city-node">
-              <span>02 • Capital</span>
-              <strong>Dhaka</strong>
-              <small>AIUB BBA (HRM) &amp; bKash Fintech</small>
-            </div>
-            <div class="city-node">
-              <span>03 • Port Hub</span>
-              <strong>Chattogram</strong>
-              <small>UCTC MBA (SCM) &amp; Step Group</small>
-            </div>
-          </div>
-        </div>
-
-        <aside class="portrait-plinth">
-          <div class="portrait-window">
-            <img
-              src="assets/iktadarul-portrait.jpg"
-              id="heroImg"
-              alt="Md. Iktadarul Hoque"
-              onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 420%22><rect width=%22400%22 height=%22420%22 fill=%22%23f0ece2%22/><circle cx=%22200%22 cy=%22160%22 r=%2262%22 fill=%22%23ffffff%22 stroke=%22%23d94e28%22 stroke-width=%222%22/><path d=%22M95 360c15-68 65-98 105-98s90 30 105 98%22 fill=%22%23ffffff%22 stroke=%22%23d94e28%22 stroke-width=%222%22/><text x=%22200%22 y=%22173%22 font-family=%22Georgia,serif%22 font-size=%2242%22 fill=%22%23161513%22 text-anchor=%22middle%22>IH</text></svg>';}"
-            />
-          </div>
-          <div class="portrait-plate">
-            <div>
-              <strong id="plateName">Md. Iktadarul Hoque</strong>
-              <span id="plateCity">Chandgaon, Chattogram</span>
-            </div>
-            <span class="plate-stamp">MBA • BBA</span>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- Featured Essays -->
-    <section class="page-section">
-      <div class="container">
-        <div class="section-top">
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <div class="hero__grid">
           <div>
-            <span class="eyebrow">Featured Dispatches</span>
-            <h2 class="section-heading">Essays on Career, Supply Chain &amp; Creative Curiosity</h2>
-          </div>
-          <a href="journal.html" class="btn btn-paper">Open Full Reading Room →</a>
-        </div>
-
-        <div class="essay-grid" id="featuredEssaysGrid"></div>
-      </div>
-    </section>
-
-    <!-- Quick Interactive Teaser to Page 3 -->
-    <section class="page-section" style="background: var(--paper-tint);">
-      <div class="container">
-        <div class="bento-grid">
-          <div class="bento-card span-7">
-            <span class="eyebrow">Inside The Commercial Desk</span>
-            <h3 class="section-heading" style="font-size: 2rem; margin-bottom: 0.75rem;">How Statutory VAT, LC &amp; RTGS Move Together</h3>
-            <p style="color: var(--ink-secondary); margin-bottom: 1.4rem;">
-              At Baly Trade Link (Step Group), every shipment relies on synchronized compliance: Proforma Invoices, LC/RTGS bank settlements, Mushak 6.3 &amp; 6.10 VAT filings, and Tally ERP reconciliation. Explore the interactive animated workflow on the Journey page.
+            <div class="status reveal">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span id="heroPill">Now: MTO, Commercial at Baly Trade Link, Step Group</span>
+            </div>
+            <h1 class="display hero__title" id="heroTitle">
+              <span id="heroMain">Every shipment starts as a promise.</span>
+              <em id="heroItalic">I make sure it's kept.</em>
+            </h1>
+            <p class="lead hero__lead reveal" style="--d:3" id="heroLead">
+              I'm Iktadarul Hoque, a commercial and supply chain professional in Chattogram. I run the paperwork that trade depends on: Proforma Invoices, LC and RTGS settlements, Mushak 6.3 and 6.10 VAT compliance, and the Tally ledger that ties it all together.
             </p>
-            <a href="journey.html#vat-engine" class="btn btn-ink">Launch Animated VAT &amp; Trade Workflow →</a>
+            <div class="hero__ctas reveal" style="--d:4">
+              <a class="btn btn--accent" href="journal.html" data-magnetic>Read the Journal <span class="arr">→</span></a>
+              <a class="btn btn--ghost" href="journey.html" data-magnetic>Walk the Journey <span class="arr">→</span></a>
+            </div>
+            <div class="hero__facts reveal" style="--d:5">
+              <div class="fact"><span>Based in</span><strong id="factCity">Chattogram, Bangladesh</strong></div>
+              <div class="fact"><span>Focus</span><strong>Trade · VAT · Supply Chain</strong></div>
+              <div class="fact"><span>Local time</span><strong><span data-clock>--:--</span> GMT+6</strong></div>
+            </div>
           </div>
 
-          <div class="bento-card span-5" style="display: flex; flex-direction: column; justify-content: space-between;">
-            <div>
-              <span class="eyebrow">Academic &amp; Campus Pedigree</span>
-              <h3 style="font-family: var(--font-serif); font-size: 1.55rem; margin-bottom: 0.5rem;">MBA (3.53) • BBA (3.35)</h3>
-              <p style="font-size: 0.9rem; color: var(--ink-secondary);">
-                Uniting Human Resource Strategy (AIUB) with Supply Chain Management (UCTC) and proactive venture leadership at the AIUB Business Plan Exhibition.
-              </p>
+          <figure class="portrait reveal" style="--d:2" id="portrait" data-cursor="Hello!">
+            <div class="seal" aria-hidden="true">
+              <svg viewBox="0 0 100 100">
+                <defs><path id="sealPath" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" /></defs>
+                <text><textPath href="#sealPath">MBA Supply Chain · BBA HRM · Chattogram ·</textPath></text>
+              </svg>
+              <span class="seal__core" data-brand-seal>IH</span>
             </div>
-            <div style="margin-top: 1.25rem;">
-              <a href="journey.html" class="read-cta">View Full 3-City Story &amp; Credentials →</a>
+            <div class="portrait__frame" id="portraitFrame">
+              <div class="pass__top" aria-hidden="true"><span>Trade pass</span><b>● Cleared</b></div>
+              <div class="portrait__img">
+                <img src="assets/iktadarul-portrait.jpg" id="heroImg" alt="Portrait of Md. Iktadarul Hoque" width="640" height="640" fetchpriority="high"
+                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 400%22%3E%3Crect width=%22400%22 height=%22400%22 fill=%22%23ebe6db%22/%3E%3Ctext x=%22200%22 y=%22235%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 font-size=%2296%22 fill=%22%230d1321%22 text-anchor=%22middle%22%3EIH%3C/text%3E%3C/svg%3E';" />
+                <div class="portrait__glare"></div>
+              </div>
+              <figcaption class="portrait__caption">
+                <strong data-brand-name>Md. Iktadarul Hoque</strong>
+                <span id="portraitRole">Management Trainee Officer, Commercial</span>
+              </figcaption>
+              <div class="pass__fields" aria-hidden="true">
+                <div>Port<b>CTG</b></div>
+                <div>Desk<b>Commercial</b></div>
+                <div>Since<b id="passSince">2024</b></div>
+              </div>
+              <div class="pass__perf" aria-hidden="true"></div>
+              <div class="pass__stub" aria-hidden="true">
+                <svg class="barcode" id="barcode" viewBox="0 0 180 34" preserveAspectRatio="none"></svg>
+                <span class="pass__no">IH · BD · CTG<br /><span data-year>2026</span></span>
+              </div>
             </div>
+          </figure>
+        </div>
+        <a class="scroll-cue" href="#work"><i></i> Scroll to explore</a>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-label="Areas of expertise">
+      <div class="marquee__track" id="marquee"></div>
+    </div>
+
+    <!-- ============ DEPARTURES BOARD ============ -->
+    <section class="section" id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="kicker reveal">The record so far</span>
+            <h2 class="h2 reveal" style="--d:1">Proof, <em>in plain numbers.</em></h2>
           </div>
+          <p class="idx reveal" style="--d:2">(01) Departures</p>
+        </div>
+        <div class="board reveal" id="board" role="table" aria-label="Career at a glance">
+          <div class="board__head" role="presentation"><span>Chattogram · Outbound</span><strong>Live</strong></div>
+          <div class="board__cols" role="row"><span role="columnheader">Code</span><span role="columnheader">Cargo</span><span role="columnheader">Count</span><span role="columnheader">Status</span></div>
+          <div id="stats"></div>
         </div>
       </div>
     </section>
 
-    <!-- Connect & Correspondence -->
-    <section class="page-section" id="connect">
-      <div class="container">
-        <div class="section-top">
+    <!-- ============ ABOUT BENTO ============ -->
+    <section class="section" id="about" style="padding-top: 0;">
+      <div class="wrap bento">
+        <div class="card bento__intro reveal">
+          <span class="kicker">What I stand for</span>
+          <h2 class="h2" id="aboutTitle">Trade is a chain of promises. <em>Each one needs a record.</em></h2>
+          <div id="aboutBody"></div>
+        </div>
+        <div class="card bento__now reveal" style="--d:1">
+          <span class="idx"><span class="live-dot" aria-hidden="true"></span>Right now</span>
+          <h3 id="nowRole">Management Trainee Officer, Commercial</h3>
+          <p id="nowCompany">Baly Trade Link, Step Group · Chattogram</p>
+        </div>
+        <div class="card bento__city reveal" style="--d:2">
+          <span class="idx">Chattogram</span>
+          <div><p class="clock" data-clock>--:--</p><p class="faint" style="font-size:.85rem">GMT+6</p></div>
+        </div>
+        <div class="card bento__sig reveal" style="--d:3">
+          <span class="idx">Signed</span>
+          <p class="signature"><span data-brand-short>Iktadarul</span><small>Commercial · Supply Chain · Writer</small></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRADEMARKS (pinned reel) ============ -->
+    <section class="tm" id="principles" aria-label="Trademarks">
+      <div class="tm__sticky">
+        <div class="wrap tm__head">
           <div>
-            <span class="eyebrow">Direct Correspondence</span>
-            <h2 class="section-heading">Start a Conversation</h2>
+            <span class="kicker">Trademarks</span>
+            <h2 class="h2" style="margin-top:1.25rem">How I work, <em>in four lines.</em></h2>
           </div>
-          <p style="color: var(--ink-secondary); max-width: 520px;">
-            Whether you want to discuss supply chain operations, commercial trade compliance, or an essay from the journal, leave a note below.
-          </p>
+          <p class="tm__count" aria-hidden="true"><b id="tmNow">01</b> / <span id="tmAll">04</span></p>
+        </div>
+        <div class="tm__track" id="principleList"></div>
+        <div class="wrap"><div class="tm__bar" aria-hidden="true"><i id="tmBar"></i></div></div>
+      </div>
+    </section>
+
+    <!-- ============ JOURNAL PREVIEW ============ -->
+    <section class="section" id="journal" style="padding-top: 0;">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="kicker reveal">The Journal</span>
+            <h2 class="h2 reveal" style="--d:1">Essays on trade, people <em>and whatever's next.</em></h2>
+          </div>
+          <a class="btn btn--ghost reveal" href="journal.html" data-magnetic>All essays <span class="arr">→</span></a>
+        </div>
+        <div class="jp">
+          <div class="jp__bar">
+            <div class="cats" id="homeCats" role="group" aria-label="Filter essays by topic"></div>
+          </div>
+          <div id="homeFeature"></div>
+          <div class="essay-grid" id="homeGrid" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ JOURNEY TEASER ============ -->
+    <section class="section" id="journey" style="padding-top: 0;">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="kicker reveal">The Journey</span>
+            <h2 class="h2 reveal" style="--d:1">Three cities. <em>One discipline.</em></h2>
+          </div>
+          <a class="btn btn--ghost reveal" href="journey.html" data-magnetic>Full story <span class="arr">→</span></a>
+        </div>
+        <div class="route-teaser" id="routeTeaser"></div>
+      </div>
+    </section>
+
+    <!-- ============ NEXT CHAPTER ============ -->
+    <section class="section" id="next" style="padding-top: 0;">
+      <div class="wrap">
+        <div class="next reveal">
+          <div class="next__horizon" aria-hidden="true"></div>
+          <span class="kicker">What's next</span>
+          <h2 class="h2" style="margin-top: 1.5rem; max-width: 18ch;" id="nextTitle"></h2>
+          <p class="lead" style="margin-top: 1.5rem;" id="nextLead"></p>
+          <div class="goals" id="nextGoals"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section" id="contact" style="padding-top: 0;">
+      <div class="wrap contact-grid">
+        <div>
+          <span class="kicker reveal">Contact</span>
+          <h2 class="h2 reveal" style="--d:1; margin-top: 1.5rem;">Let's talk trade, teams <em>or a good essay.</em></h2>
+          <p class="lead reveal" style="--d:2; margin-top: 1.5rem;">Commercial opportunities, supply chain questions, or a reply to something in the journal: every message is read.</p>
+          <div class="info reveal" style="--d:3">
+            <div class="info-row">
+              <span>Email</span>
+              <a href="mailto:mdiktadarulhoque@gmail.com" id="cEmail">mdiktadarulhoque@gmail.com</a>
+              <button type="button" class="icon-btn" id="copyEmail" aria-label="Copy email address">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              </button>
+            </div>
+            <div class="info-row">
+              <span>Phone</span>
+              <a href="tel:+8801814232557" id="cPhone">+880 1814-232557</a>
+              <span></span>
+            </div>
+            <div class="info-row">
+              <span>Facebook</span>
+              <a href="https://www.facebook.com/iktadaarr" id="cFb" target="_blank" rel="noopener noreferrer">facebook.com/iktadaarr</a>
+              <span></span>
+            </div>
+            <div class="info-row">
+              <span>Based in</span>
+              <strong id="cLoc">Chandgaon, Chattogram</strong>
+              <span></span>
+            </div>
+          </div>
         </div>
 
-        <div class="bento-grid">
-          <div class="bento-card span-5">
-            <h3 style="font-family: var(--font-serif); font-size: 1.55rem; margin-bottom: 1rem;">Coordinates</h3>
-            <div style="display: flex; flex-direction: column; gap: 0.95rem; font-size: 0.92rem;">
-              <div>
-                <span style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--terracotta); display: block;">EMAIL</span>
-                <a href="mailto:mdiktadarulhoque@gmail.com" id="cEmail" style="font-weight: 600;">mdiktadarulhoque@gmail.com</a>
-              </div>
-              <div>
-                <span style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--terracotta); display: block;">PHONE</span>
-                <a href="tel:+8801814232557" id="cPhone" style="font-weight: 600;">+880 1814-232557</a>
-              </div>
-              <div>
-                <span style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--terracotta); display: block;">FACEBOOK</span>
-                <a href="https://www.facebook.com/iktadaarr" id="cFb" target="_blank" rel="noopener noreferrer" style="font-weight: 600;">facebook.com/iktadaarr ↗</a>
-              </div>
-              <div>
-                <span style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--terracotta); display: block;">LOCATION</span>
-                <strong id="cLoc">Chandgaon, Chattogram • Hometown: Brahmanbaria</strong>
-              </div>
+        <form class="card form reveal" style="--d:2" id="contactForm" novalidate>
+          <fieldset class="field" style="border:0;">
+            <legend class="legend">What&#39;s it about?</legend>
+            <div class="topic-pick" id="topicPick">
+              <input type="radio" name="topic" id="t1" value="Commercial & Supply Chain Opportunity" checked /><label for="t1">An opportunity</label>
+              <input type="radio" name="topic" id="t2" value="Trade, VAT & Supply Chain Question" /><label for="t2">A trade question</label>
+              <input type="radio" name="topic" id="t3" value="Essay & Journal Discussion" /><label for="t3">An essay</label>
+              <input type="radio" name="topic" id="t4" value="General Note" /><label for="t4">Just saying hi</label>
+            </div>
+          </fieldset>
+          <div class="form-row">
+            <div class="field">
+              <label for="msgName">Your name</label>
+              <input class="input" type="text" id="msgName" required maxlength="120" autocomplete="name" placeholder="Farhan Kabir" />
+            </div>
+            <div class="field">
+              <label for="msgContact">Email or phone</label>
+              <input class="input" type="text" id="msgContact" required minlength="3" maxlength="160" autocomplete="email" placeholder="you@company.com" />
             </div>
           </div>
-
-          <form class="bento-card span-7" id="homeContactForm">
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem;">
-              <div class="form-field">
-                <label for="msgName">Your Name</label>
-                <input type="text" id="msgName" class="input-paper" required placeholder="e.g., Farhan Kabir" />
-              </div>
-              <div class="form-field">
-                <label for="msgContact">Email or Phone</label>
-                <input type="text" id="msgContact" class="input-paper" required placeholder="farhan@domain.com" />
-              </div>
-            </div>
-            <div class="form-field">
-              <label for="msgTopic">Subject</label>
-              <select id="msgTopic" class="input-paper">
-                <option value="Essay & Journal Discussion">Essay &amp; Journal Discussion</option>
-                <option value="Commercial & Supply Chain Opportunity">Commercial &amp; Supply Chain Opportunity</option>
-                <option value="General Note">General Note</option>
-              </select>
-            </div>
-            <div class="form-field">
-              <label for="msgText">Message</label>
-              <textarea id="msgText" rows="3" class="input-paper" required placeholder="Write your message..."></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary" style="width: 100%;">Send Note to Inbox →</button>
-          </form>
-        </div>
+          <div class="field">
+            <label for="msgText">Message</label>
+            <textarea class="input" id="msgText" required maxlength="4000" placeholder="Write as much or as little as you like…"></textarea>
+          </div>
+          <div class="hp-field" aria-hidden="true">
+            <label for="msgWebsite">Leave this empty</label>
+            <input type="text" id="msgWebsite" tabindex="-1" autocomplete="off" />
+          </div>
+          <div class="form-foot">
+            <p class="form-note" id="msgNote" role="status">Goes straight to Iktadarul. Your details are never published.</p>
+            <button type="submit" class="btn btn--accent" id="msgSubmit" data-magnetic>Send message <span class="arr">→</span></button>
+          </div>
+        </form>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-row">
-      <div>
-        <strong id="footerOwner">Md. Iktadarul Hoque</strong> • Personal Journal &amp; Commercial Portfolio.
+  <footer class="ftr">
+    <div class="wrap">
+      <div class="ftr__top">
+        <p class="ftr__big">Building a career <em>worth documenting.</em></p>
+        <a class="btn btn--accent" href="index.html#contact" data-magnetic>Start a conversation <span class="arr">→</span></a>
       </div>
-      <div class="footer-links">
-        <a href="journal.html">Journal</a>
-        <a href="journey.html">Journey</a>
-        <a href="admin.html" style="font-family: var(--font-mono); font-size: 0.74rem;">⚙ Studio Admin</a>
-        <span class="edgelead-credit">©edgelead.online</span>
+      <div class="ftr__grid">
+        <div class="ftr__col">
+          <h4>Explore</h4>
+          <a href="index.html">Home</a>
+          <a href="journal.html">The Journal</a>
+          <a href="journey.html">The Journey</a>
+        </div>
+        <div class="ftr__col">
+          <h4>Elsewhere</h4>
+          <a href="mailto:mdiktadarulhoque@gmail.com" data-email>mdiktadarulhoque@gmail.com</a>
+          <a href="https://www.facebook.com/iktadaarr" data-facebook target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+        </div>
+        <div class="ftr__col">
+          <h4>Chattogram, now</h4>
+          <p class="clock" data-clock>--:--</p>
+          <p>GMT+6 · Bangladesh</p>
+        </div>
+      </div>
+      <div class="ftr__word" aria-hidden="true">Iktadarul.</div>
+      <div class="ftr__base">
+        <span>© <span data-year>2026</span> <span data-brand-name>Md. Iktadarul Hoque</span>. All rights reserved.</span>
+        <span><a href="admin.html" rel="nofollow">Studio</a> · <span class="credit">©edgelead.online</span></span>
       </div>
     </div>
   </footer>
 
-  <div class="toast-banner" id="toast"></div>
-
   <script src="config.js"></script>
-  <script src="data.js"></script>
-  <script>
-    (function () {
-      function toast(msg) {
-        const el = document.getElementById("toast");
-        el.textContent = msg;
-        el.classList.add("show");
-        setTimeout(() => el.classList.remove("show"), 3200);
-      }
-      function esc(s) {
-        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-      }
-
-      document.getElementById("menuToggle").addEventListener("click", () => {
-        document.getElementById("navMenu").classList.toggle("open");
-      });
-
-      window.PortfolioStore.load().then(({ data }) => {
-        const p = data.profile;
-        document.getElementById("brandSeal").textContent = p.monogram || "IH";
-        document.getElementById("brandTitle").textContent = p.fullName;
-        document.getElementById("footerOwner").textContent = p.fullName;
-        document.getElementById("heroPill").textContent = p.statusPill;
-        document.getElementById("heroMain").textContent = p.heroTitleMain + " ";
-        document.getElementById("heroItalic").textContent = p.heroTitleItalic;
-        document.getElementById("heroLead").textContent = p.heroLead;
-        document.getElementById("plateName").textContent = p.fullName;
-        document.getElementById("plateCity").textContent = p.currentCity;
-        if (p.portraitUrl) {
-          const img = document.getElementById("heroImg");
-          delete img.dataset.fb;
-          img.src = p.portraitUrl;
-        }
-        if (p.facebookUrl) {
-          document.getElementById("heroFb").href = p.facebookUrl;
-          document.getElementById("cFb").href = p.facebookUrl;
-        }
-        document.getElementById("cEmail").textContent = p.email;
-        document.getElementById("cEmail").href = "mailto:" + p.email;
-        document.getElementById("cPhone").textContent = p.phone;
-        document.getElementById("cPhone").href = "tel:" + p.phone.replace(/\s+/g, "");
-        document.getElementById("cLoc").textContent = `${p.currentCity} • Hometown: ${p.hometown}`;
-
-        const posts = (data.blogs || []).filter((b) => b.status !== "draft").slice(0, 3);
-        document.getElementById("featuredEssaysGrid").innerHTML = posts
-          .map(
-            (post) => `
-            <a href="journal.html?post=${encodeURIComponent(post.id)}" class="essay-card">
-              <div>
-                ${post.coverImage ? `<img src="${esc(post.coverImage)}" alt="" class="essay-cover-thumb" />` : ""}
-                <div class="essay-card-top">
-                  <span class="topic-tag">${esc(post.category)}</span>
-                  <span class="read-time">${esc(post.readTime || "4 min read")}</span>
-                </div>
-                <h3>${esc(post.title)}</h3>
-                <p>${esc(post.excerpt)}</p>
-              </div>
-              <div class="essay-card-foot">
-                <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-muted);">${esc(post.date)}</span>
-                <span class="read-cta">Read Essay →</span>
-              </div>
-            </a>
-          `
-          )
-          .join("");
-      });
-
-      document.getElementById("homeContactForm").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        await window.PortfolioStore.submitInquiry({
-          name: document.getElementById("msgName").value.trim(),
-          contact: document.getElementById("msgContact").value.trim(),
-          subject: document.getElementById("msgTopic").value,
-          message: document.getElementById("msgText").value.trim()
-        });
-        e.target.reset();
-        toast("Note delivered to Md. Iktadarul Hoque's inbox!");
-      });
-    })();
-  </script>
+  <script src="assets/js/content.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/home.js"></script>
 </body>
 </html>
