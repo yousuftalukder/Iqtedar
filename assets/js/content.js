@@ -282,14 +282,14 @@ window.DEFAULT_PORTFOLIO_DATA = {
   /* Journal categories. New categories typed in the Studio appear automatically
      with a generated colour; add them here to give them a colour and blurb. */
   categories: [
-    { name: "Supply Chain & Trade", color: "#d4af6a", blurb: "LC, VAT, invoicing and how goods actually move." },
-    { name: "Career & Leadership", color: "#6fb3ad", blurb: "Lessons from three cities and three industries." },
-    { name: "Finance & Banking", color: "#7ea6f0", blurb: "Settlements, banking discipline and money in motion." },
-    { name: "Technology & Fintech", color: "#a48df0", blurb: "Digital finance, ERP and the tools behind the work." },
-    { name: "Books & Learning", color: "#e0928a", blurb: "What I'm reading, studying and still figuring out." },
-    { name: "Creative & Personal", color: "#e58fb6", blurb: "Curiosity, craft and life outside the office." },
-    { name: "Travel & Places", color: "#8cc49a", blurb: "Brahmanbaria, Dhaka, Chattogram and beyond." },
-    { name: "Reflections", color: "#c9b48a", blurb: "Notes on discipline, purpose and growing up at work." }
+    { name: "Supply Chain & Trade", color: "#ff5a1f", blurb: "LC, VAT, invoicing and how goods actually move." },
+    { name: "Career & Leadership", color: "#0f766e", blurb: "Lessons from three cities and three industries." },
+    { name: "Finance & Banking", color: "#2747d6", blurb: "Settlements, banking discipline and money in motion." },
+    { name: "Technology & Fintech", color: "#7c3aed", blurb: "Digital finance, ERP and the tools behind the work." },
+    { name: "Books & Learning", color: "#b45309", blurb: "What I'm reading, studying and still figuring out." },
+    { name: "Creative & Personal", color: "#db2777", blurb: "Curiosity, craft and life outside the office." },
+    { name: "Travel & Places", color: "#15803d", blurb: "Brahmanbaria, Dhaka, Chattogram and beyond." },
+    { name: "Reflections", color: "#475569", blurb: "Notes on discipline, purpose and growing up at work." }
   ],
 
   blogs: [

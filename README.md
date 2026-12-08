@@ -16,11 +16,12 @@ editing everything from the browser.
 
 | File | Purpose |
 | --- | --- |
-| `assets/css/site.css` | The whole design system (tokens, components, pages) |
+| `assets/css/site.css` | The whole design system: light and dark theme tokens, components, pages |
 | `assets/js/content.js` | **Default content**: profile, trademarks, career, topics, essays |
 | `assets/js/store.js` | Saving and loading (browser storage or Supabase) |
-| `assets/js/ui.js` | Shared UI: header, command palette (Ctrl K), animations, essay cards |
-| `assets/js/home.js`, `journal.js`, `journey.js`, `admin.js` | One script per page |
+| `assets/js/ui.js` | Shared UI: header, theme toggle, custom cursor, command palette (Ctrl K), animations, essay cards |
+| `assets/js/home.js` | Home: intro loader, sea-chart canvas, departures board, trademark reel |
+| `journal.js`, `journey.js`, `admin.js` | One script per page |
 | `assets/iktadarul-portrait.jpg` | Portrait photo |
 
 ### Writing essays

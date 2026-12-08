@@ -5,18 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Studio: Md. Iktadarul Hoque</title>
-  <meta name="theme-color" content="#08090c" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%2308090c'/%3E%3Ccircle cx='32' cy='32' r='29' fill='none' stroke='%23d4af6a' stroke-width='1.5'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='24' fill='%23ecd29c' text-anchor='middle'%3EIH%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#f3f0e9" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%230d1321'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%23ff5a1f'/%3E%3Ctext x='32' y='40' font-family='Arial,sans-serif' font-weight='700' font-size='22' fill='%23f3f0e9' text-anchor='middle'%3EIH%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400..800;1,400..600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/site.css" />
+  <script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("iktadarul_theme");if(t==="dark"||t==="light")d.dataset.theme=t}catch(e){}})(document.documentElement);</script>
   <style>
     [hidden] { display: none !important; }
     .gate { min-height: 100vh; display: grid; place-items: center; padding: 1.5rem; }
     .gate__box { width: min(420px, 100%); padding: 2.5rem; text-align: center; }
     .gate__box .mark__seal { width: 56px; height: 56px; font-size: 1.4rem; margin: 0 auto 1.25rem; }
-    .gate__box h1 { font-family: var(--f-display); font-weight: 400; font-size: 2.4rem; line-height: 1; margin: 1rem 0 0.75rem; }
+    .gate__box h1 { font-family: var(--f-display); font-weight: 600; letter-spacing: -0.045em; font-size: 2.4rem; line-height: 1; margin: 1rem 0 0.75rem; }
     .gate__box .field { text-align: left; }
     .err { min-height: 1.2em; margin-top: 0.75rem; font-size: 0.85rem; color: var(--signal); }
 
@@ -24,38 +25,38 @@
     .studio-bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 68px; }
     .studio-bar__actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
     .sync { font-family: var(--f-mono); font-size: 0.7rem; letter-spacing: 0.06em; color: var(--text-3); }
-    .sync[data-state="ok"] { color: #7fe0b2; }
+    .sync[data-state="ok"] { color: var(--ok); }
     .sync[data-state="bad"] { color: var(--signal); }
 
     .studio { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 2rem; padding-block: 2rem 5rem; align-items: start; }
     .studio-nav { position: sticky; top: 92px; display: flex; flex-direction: column; gap: 0.25rem; }
     .studio-nav button { text-align: left; padding: 0.8rem 1rem; border-radius: var(--r-sm); color: var(--text-2); font-size: 0.92rem; transition: all 0.2s; }
-    .studio-nav button:hover { color: var(--text); background: rgba(255, 255, 255, 0.03); }
+    .studio-nav button:hover { color: var(--text); background: var(--line); }
     .studio-nav button[aria-selected="true"] { color: var(--ink-950); background: var(--text); }
-    .panel-title { font-family: var(--f-display); font-weight: 400; font-size: 2.2rem; line-height: 1.05; margin-bottom: 0.4rem; }
+    .panel-title { font-family: var(--f-display); font-weight: 600; letter-spacing: -0.035em; font-size: 2.2rem; line-height: 1.05; margin-bottom: 0.4rem; }
     .panel-sub { color: var(--text-2); font-size: 0.92rem; margin-bottom: 1.75rem; }
     .pad { padding: clamp(1.25rem, 3vw, 2rem); }
     .split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); gap: 1.25rem; align-items: start; }
     .stack { display: grid; gap: 1.25rem; }
     .sticky-col { position: sticky; top: 92px; display: grid; gap: 1.25rem; }
     .help { font-size: 0.8rem; color: var(--text-3); margin-top: 0.5rem; line-height: 1.6; }
-    .help code { font-family: var(--f-mono); color: var(--brass-2); background: rgba(255, 255, 255, 0.04); padding: 0.05rem 0.35rem; border-radius: 4px; }
+    .help code { font-family: var(--f-mono); color: var(--brass-2); background: var(--line); padding: 0.05rem 0.35rem; border-radius: 4px; }
     .check { display: flex; align-items: center; gap: 0.6rem; font-size: 0.9rem; color: var(--text-2); margin-bottom: 1rem; cursor: pointer; }
     .check input { width: 18px; height: 18px; accent-color: var(--brass); }
     .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
     .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
     .row:last-child { border-bottom: 0; }
-    .row h4 { font-family: var(--f-display); font-weight: 400; font-size: 1.3rem; line-height: 1.2; margin: 0.35rem 0 0.2rem; }
+    .row h4 { font-family: var(--f-display); font-weight: 600; letter-spacing: -0.035em; font-size: 1.3rem; line-height: 1.2; margin: 0.35rem 0 0.2rem; }
     .row small { color: var(--text-3); font-size: 0.8rem; }
     .row__actions { display: flex; gap: 0.4rem; flex-shrink: 0; }
     .row .reply { font-family: var(--f-sans); font-size: 0.85rem; color: var(--brass-2); }
     .row .msg { color: var(--text-2); font-size: 0.92rem; white-space: pre-wrap; margin-top: 0.35rem; }
     .photo { display: grid; grid-template-columns: 180px 1fr; gap: 1.5rem; align-items: center; margin-bottom: 1.75rem; }
     .photo img { width: 180px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: var(--r-md); border: 1px solid var(--line-2); }
-    .sql { max-height: 260px; overflow: auto; padding: 1rem; border-radius: var(--r-sm); background: #050608; border: 1px solid var(--line); font-family: var(--f-mono); font-size: 0.72rem; color: var(--text-2); white-space: pre; margin: 1rem 0; }
-    .h-sm { font-family: var(--f-display); font-weight: 400; font-size: 1.6rem; margin-bottom: 1rem; }
+    .sql { max-height: 260px; overflow: auto; padding: 1rem; border-radius: var(--r-sm); background: var(--bg-2); border: 1px solid var(--line); font-family: var(--f-mono); font-size: 0.72rem; color: var(--text-2); white-space: pre; margin: 1rem 0; }
+    .h-sm { font-family: var(--f-display); font-weight: 600; letter-spacing: -0.035em; font-size: 1.6rem; margin-bottom: 1rem; }
     #prevCard .e-card { pointer-events: none; }
-    #bBody { min-height: 320px; font-family: var(--f-display); font-size: 1.15rem; line-height: 1.6; }
+    #bBody { min-height: 320px; font-family: var(--f-read); font-size: 1.12rem; line-height: 1.6; }
     @media (max-width: 1000px) {
       .studio { grid-template-columns: 1fr; }
       .studio-nav { position: static; flex-direction: row; overflow-x: auto; }
@@ -100,7 +101,7 @@
         <div style="display:flex; align-items:center; gap:0.9rem;">
           <span class="mark__seal" data-brand-seal aria-hidden="true">IH</span>
           <div>
-            <div style="font-family:var(--f-display); font-size:1.2rem; line-height:1;">The Studio</div>
+            <div style="font-family:var(--f-display); font-weight:600; letter-spacing:-0.03em; font-size:1.15rem; line-height:1;">The Studio</div>
             <div class="sync" id="syncBadge" role="status">Local browser mode</div>
           </div>
         </div>

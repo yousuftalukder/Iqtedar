@@ -6,22 +6,27 @@
   <title>Md. Iktadarul Hoque: Commercial Operations, Supply Chain &amp; Journal</title>
   <meta name="description" content="Md. Iktadarul Hoque is a commercial and supply chain professional in Chattogram, working on LC and RTGS settlements, Mushak VAT compliance and trade documentation, and writing about work, people and ideas." />
   <meta name="author" content="Md. Iktadarul Hoque" />
-  <meta name="theme-color" content="#08090c" />
+  <meta name="theme-color" content="#f3f0e9" />
   <meta property="og:type" content="profile" />
   <meta property="og:title" content="Md. Iktadarul Hoque: Commercial Operations &amp; Supply Chain" />
   <meta property="og:description" content="Every shipment starts as a promise. I make sure it's kept." />
   <meta property="og:image" content="assets/iktadarul-portrait.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%2308090c'/%3E%3Ccircle cx='32' cy='32' r='29' fill='none' stroke='%23d4af6a' stroke-width='1.5'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='24' fill='%23ecd29c' text-anchor='middle'%3EIH%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%230d1321'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%23ff5a1f'/%3E%3Ctext x='32' y='40' font-family='Arial,sans-serif' font-weight='700' font-size='22' fill='%23f3f0e9' text-anchor='middle'%3EIH%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400..800;1,400..600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="assets/iktadarul-portrait.jpg" />
   <link rel="stylesheet" href="assets/css/site.css" />
-  <script>document.documentElement.classList.add("js");</script>
+  <script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("iktadarul_theme");if(t==="dark"||t==="light")d.dataset.theme=t;if(sessionStorage.getItem("iktadarul_intro"))d.classList.add("intro-seen")}catch(e){}})(document.documentElement);</script>
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__meta"><span>Md. Iktadarul Hoque</span><span>Chattogram · GMT+6</span></div>
+    <p class="loader__num"><span id="loaderNum">0</span><em>%</em></p>
+    <span class="loader__bar" id="loaderBar"></span>
+  </div>
 
   <header class="hdr" id="hdr">
     <div class="wrap hdr__in">
@@ -48,6 +53,7 @@
   <main id="main">
     <!-- ============ HERO ============ -->
     <section class="hero" id="top">
+      <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
       <div class="wrap">
         <div class="hero__grid">
           <div>
@@ -63,8 +69,8 @@
               I'm Iktadarul Hoque, a commercial and supply chain professional in Chattogram. I run the paperwork that trade depends on: Proforma Invoices, LC and RTGS settlements, Mushak 6.3 and 6.10 VAT compliance, and the Tally ledger that ties it all together.
             </p>
             <div class="hero__ctas reveal" style="--d:4">
-              <a class="btn btn--brass" href="journal.html" data-magnetic>Read the Journal <span class="arr">→</span></a>
-              <a class="btn btn--ghost" href="journey.html" data-magnetic>Walk the Journey</a>
+              <a class="btn btn--accent" href="journal.html" data-magnetic>Read the Journal <span class="arr">→</span></a>
+              <a class="btn btn--ghost" href="journey.html" data-magnetic>Walk the Journey <span class="arr">→</span></a>
             </div>
             <div class="hero__facts reveal" style="--d:5">
               <div class="fact"><span>Based in</span><strong id="factCity">Chattogram, Bangladesh</strong></div>
@@ -73,7 +79,7 @@
             </div>
           </div>
 
-          <figure class="portrait reveal" style="--d:2" id="portrait">
+          <figure class="portrait reveal" style="--d:2" id="portrait" data-cursor="Hello!">
             <div class="seal" aria-hidden="true">
               <svg viewBox="0 0 100 100">
                 <defs><path id="sealPath" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" /></defs>
@@ -82,21 +88,26 @@
               <span class="seal__core" data-brand-seal>IH</span>
             </div>
             <div class="portrait__frame" id="portraitFrame">
-              <span class="portrait__corner portrait__corner--tl"></span>
-              <span class="portrait__corner portrait__corner--tr"></span>
-              <span class="portrait__corner portrait__corner--bl"></span>
-              <span class="portrait__corner portrait__corner--br"></span>
+              <div class="pass__top" aria-hidden="true"><span>Trade pass</span><b>● Cleared</b></div>
               <div class="portrait__img">
                 <img src="assets/iktadarul-portrait.jpg" id="heroImg" alt="Portrait of Md. Iktadarul Hoque" width="640" height="640" fetchpriority="high"
-                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 500%22%3E%3Crect width=%22400%22 height=%22500%22 fill=%22%23181c25%22/%3E%3Ctext x=%22200%22 y=%22270%22 font-family=%22Georgia,serif%22 font-size=%2296%22 fill=%22%23d4af6a%22 text-anchor=%22middle%22%3EIH%3C/text%3E%3C/svg%3E';" />
+                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 400%22%3E%3Crect width=%22400%22 height=%22400%22 fill=%22%23ebe6db%22/%3E%3Ctext x=%22200%22 y=%22235%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 font-size=%2296%22 fill=%22%230d1321%22 text-anchor=%22middle%22%3EIH%3C/text%3E%3C/svg%3E';" />
                 <div class="portrait__glare"></div>
               </div>
               <figcaption class="portrait__caption">
-                <div>
-                  <strong data-brand-name>Md. Iktadarul Hoque</strong>
-                  <span id="portraitRole">Management Trainee Officer, Commercial</span>
-                </div>
+                <strong data-brand-name>Md. Iktadarul Hoque</strong>
+                <span id="portraitRole">Management Trainee Officer, Commercial</span>
               </figcaption>
+              <div class="pass__fields" aria-hidden="true">
+                <div>Port<b>CTG</b></div>
+                <div>Desk<b>Commercial</b></div>
+                <div>Since<b id="passSince">2024</b></div>
+              </div>
+              <div class="pass__perf" aria-hidden="true"></div>
+              <div class="pass__stub" aria-hidden="true">
+                <svg class="barcode" id="barcode" viewBox="0 0 180 34" preserveAspectRatio="none"></svg>
+                <span class="pass__no">IH · BD · CTG<br /><span data-year>2026</span></span>
+              </div>
             </div>
           </figure>
         </div>
@@ -109,20 +120,60 @@
       <div class="marquee__track" id="marquee"></div>
     </div>
 
-    <!-- ============ STATS + ABOUT ============ -->
+    <!-- ============ DEPARTURES BOARD ============ -->
     <section class="section" id="work">
       <div class="wrap">
-        <div class="stats reveal" id="stats"></div>
-
-        <div class="about-grid" style="margin-top: clamp(5rem, 10vw, 8rem);" id="principles">
-          <div class="sticky">
-            <span class="kicker reveal">What I stand for</span>
-            <h2 class="h2 reveal" style="--d:1; margin-top: 1.5rem;" id="aboutTitle">Trade is a chain of promises. <em>Each one needs a record.</em></h2>
-            <div id="aboutBody" style="margin-top: 1.75rem;"></div>
-            <p class="signature reveal" style="--d:3"><span data-brand-short>Iktadarul</span><small>Commercial · Supply Chain · Writer</small></p>
+        <div class="section-head">
+          <div>
+            <span class="kicker reveal">The record so far</span>
+            <h2 class="h2 reveal" style="--d:1">Proof, <em>in plain numbers.</em></h2>
           </div>
-          <div class="principles" id="principleList"></div>
+          <p class="idx reveal" style="--d:2">(01) Departures</p>
         </div>
+        <div class="board reveal" id="board" role="table" aria-label="Career at a glance">
+          <div class="board__head" role="presentation"><span>Chattogram · Outbound</span><strong>Live</strong></div>
+          <div class="board__cols" role="row"><span role="columnheader">Code</span><span role="columnheader">Cargo</span><span role="columnheader">Count</span><span role="columnheader">Status</span></div>
+          <div id="stats"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT BENTO ============ -->
+    <section class="section" id="about" style="padding-top: 0;">
+      <div class="wrap bento">
+        <div class="card bento__intro reveal">
+          <span class="kicker">What I stand for</span>
+          <h2 class="h2" id="aboutTitle">Trade is a chain of promises. <em>Each one needs a record.</em></h2>
+          <div id="aboutBody"></div>
+        </div>
+        <div class="card bento__now reveal" style="--d:1">
+          <span class="idx"><span class="live-dot" aria-hidden="true"></span>Right now</span>
+          <h3 id="nowRole">Management Trainee Officer, Commercial</h3>
+          <p id="nowCompany">Baly Trade Link, Step Group · Chattogram</p>
+        </div>
+        <div class="card bento__city reveal" style="--d:2">
+          <span class="idx">Chattogram</span>
+          <div><p class="clock" data-clock>--:--</p><p class="faint" style="font-size:.85rem">GMT+6</p></div>
+        </div>
+        <div class="card bento__sig reveal" style="--d:3">
+          <span class="idx">Signed</span>
+          <p class="signature"><span data-brand-short>Iktadarul</span><small>Commercial · Supply Chain · Writer</small></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRADEMARKS (pinned reel) ============ -->
+    <section class="tm" id="principles" aria-label="Trademarks">
+      <div class="tm__sticky">
+        <div class="wrap tm__head">
+          <div>
+            <span class="kicker">Trademarks</span>
+            <h2 class="h2" style="margin-top:1.25rem">How I work, <em>in four lines.</em></h2>
+          </div>
+          <p class="tm__count" aria-hidden="true"><b id="tmNow">01</b> / <span id="tmAll">04</span></p>
+        </div>
+        <div class="tm__track" id="principleList"></div>
+        <div class="wrap"><div class="tm__bar" aria-hidden="true"><i id="tmBar"></i></div></div>
       </div>
     </section>
 
@@ -236,7 +287,7 @@
           </div>
           <div class="form-foot">
             <p class="form-note" id="msgNote" role="status">Goes straight to Iktadarul. Your details are never published.</p>
-            <button type="submit" class="btn btn--brass" id="msgSubmit" data-magnetic>Send message <span class="arr">→</span></button>
+            <button type="submit" class="btn btn--accent" id="msgSubmit" data-magnetic>Send message <span class="arr">→</span></button>
           </div>
         </form>
       </div>
@@ -247,7 +298,7 @@
     <div class="wrap">
       <div class="ftr__top">
         <p class="ftr__big">Building a career <em>worth documenting.</em></p>
-        <a class="btn btn--brass" href="index.html#contact" data-magnetic>Start a conversation <span class="arr">→</span></a>
+        <a class="btn btn--accent" href="index.html#contact" data-magnetic>Start a conversation <span class="arr">→</span></a>
       </div>
       <div class="ftr__grid">
         <div class="ftr__col">

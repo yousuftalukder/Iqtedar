@@ -72,12 +72,15 @@ window.SiteUI = (function () {
   }
 
   /* ---------- Content helpers ---------- */
-  const FALLBACK_COLORS = ["#d4af6a", "#6fb3ad", "#7ea6f0", "#a48df0", "#e0928a", "#e58fb6", "#8cc49a", "#c9b48a"];
+  const FALLBACK_COLORS = ["#ff5a1f", "#0f766e", "#2747d6", "#7c3aed", "#b45309", "#db2777", "#15803d", "#475569", "#0891b2", "#9333ea"];
+
+  // Colours saved by the earlier dark design, mapped to the current palette.
+  const LEGACY_COLORS = { "#d4af6a": "#ff5a1f", "#6fb3ad": "#0f766e", "#7ea6f0": "#2747d6", "#a48df0": "#7c3aed", "#e0928a": "#b45309", "#e58fb6": "#db2777", "#8cc49a": "#15803d", "#c9b48a": "#475569" };
 
   function catMeta(name, data) {
     const list = (data && data.categories) || [];
     const found = list.find((c) => c.name.toLowerCase() === String(name || "").toLowerCase());
-    if (found) return { ...found, slug: slugify(found.name) };
+    if (found) return { ...found, color: LEGACY_COLORS[String(found.color).toLowerCase()] || found.color, slug: slugify(found.name) };
     let h = 0;
     for (const ch of String(name)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
     return { name: name || "Uncategorised", slug: slugify(name), color: FALLBACK_COLORS[h % FALLBACK_COLORS.length], blurb: "" };
@@ -119,7 +122,7 @@ window.SiteUI = (function () {
     const cover = safeUrl(post.coverImage);
     const glyph = (meta.name.match(/[A-Za-z]/) || ["·"])[0];
     return `
-      <a class="card spot e-card ${o.feature ? "e-card--feature" : ""} reveal" style="--c:${esc(meta.color)}; --d:${o.delay || 0}" href="journal.html?post=${encodeURIComponent(post.id)}">
+      <a class="card spot e-card ${o.feature ? "e-card--feature" : ""} reveal" data-cursor="Read" style="--c:${esc(meta.color)}; --d:${o.delay || 0}" href="journal.html?post=${encodeURIComponent(post.id)}">
         <div class="e-card__art" aria-hidden="true">
           ${cover ? `<img src="${esc(cover)}" alt="" loading="lazy" />` : `<span class="e-card__glyph">${esc(glyph)}</span>`}
         </div>
@@ -314,9 +317,31 @@ window.SiteUI = (function () {
   function initHeader() {
     const hdr = document.getElementById("hdr");
     if (hdr) {
-      const onScroll = () => hdr.classList.toggle("is-scrolled", window.scrollY > 12);
-      onScroll();
-      window.addEventListener("scroll", onScroll, { passive: true });
+      const bar = document.createElement("span");
+      bar.className = "hdr__progress";
+      bar.setAttribute("aria-hidden", "true");
+      hdr.appendChild(bar);
+      let lastY = window.scrollY;
+      let ticking = false;
+      const update = () => {
+        ticking = false;
+        const y = window.scrollY;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        hdr.classList.toggle("is-scrolled", y > 12);
+        bar.style.setProperty("--sp", max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
+        // Tuck the header away while reading downwards; bring it back on any scroll up.
+        const menuOpen = document.getElementById("navMenu") && document.getElementById("navMenu").classList.contains("is-open");
+        if (!menuOpen) hdr.classList.toggle("is-hidden", y > 480 && y > lastY + 4);
+        if (Math.abs(y - lastY) > 4) lastY = y;
+      };
+      update();
+      window.addEventListener("scroll", () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      }, { passive: true });
+      hdr.addEventListener("focusin", () => hdr.classList.remove("is-hidden"));
     }
     const page = document.body.dataset.page;
     document.querySelectorAll("[data-nav]").forEach((a) => {
@@ -508,10 +533,99 @@ window.SiteUI = (function () {
     return { open, close };
   }
 
+  /* ---------- Theme (light / dark) ---------- */
+  const THEME_KEY = "iktadarul_theme";
+  const ICON_SUN = '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  const ICON_MOON = '<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>';
+
+  function currentTheme() {
+    return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+  }
+
+  function setTheme(next, origin) {
+    const apply = () => {
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.content = next === "dark" ? "#090d16" : "#f3f0e9";
+      document.querySelectorAll(".theme-btn").forEach((b) => {
+        b.setAttribute("aria-pressed", String(next === "dark"));
+        b.setAttribute("aria-label", next === "dark" ? "Switch to light theme" : "Switch to dark theme");
+      });
+      document.dispatchEvent(new CustomEvent("themechange", { detail: next }));
+    };
+    if (!document.startViewTransition || reduceMotion || !origin) return apply();
+    // Circular wipe from the button that was pressed.
+    const x = origin.clientX || window.innerWidth - 40;
+    const y = origin.clientY || 40;
+    const r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    document.documentElement.classList.add("theme-swap");
+    const t = document.startViewTransition(apply);
+    t.ready.then(() => {
+      document.documentElement.animate(
+        { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + r + "px at " + x + "px " + y + "px)"] },
+        { duration: 650, easing: "cubic-bezier(0.65, 0, 0.35, 1)", pseudoElement: "::view-transition-new(root)" }
+      );
+    });
+    t.finished.finally(() => document.documentElement.classList.remove("theme-swap"));
+  }
+
+  function initTheme() {
+    const actions = document.querySelector(".hdr__actions");
+    if (!actions || actions.querySelector(".theme-btn")) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "theme-btn";
+    btn.innerHTML = ICON_SUN + ICON_MOON;
+    const menu = actions.querySelector(".menu-btn");
+    actions.insertBefore(btn, menu || null);
+    btn.addEventListener("click", (e) => setTheme(currentTheme() === "dark" ? "light" : "dark", e));
+    setTheme(currentTheme());
+  }
+
+  /* ---------- Custom cursor ---------- */
+  function initCursor() {
+    if (!finePointer || reduceMotion) return;
+    const c = document.createElement("div");
+    c.className = "cursor";
+    c.setAttribute("aria-hidden", "true");
+    c.innerHTML = "<span></span>";
+    document.body.appendChild(c);
+    document.documentElement.classList.add("has-cursor");
+    const label = c.firstChild;
+    let x = -100, y = -100, cx = x, cy = y, raf = 0;
+    const loop = () => {
+      cx += (x - cx) * 0.22;
+      cy += (y - cy) * 0.22;
+      c.style.transform = "translate3d(" + cx + "px," + cy + "px,0)" + (c.classList.contains("is-down") ? " scale(.8)" : "");
+      raf = Math.abs(x - cx) + Math.abs(y - cy) > 0.1 ? requestAnimationFrame(loop) : 0;
+    };
+    document.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      x = e.clientX;
+      y = e.clientY;
+      c.classList.add("is-on");
+      if (!raf) raf = requestAnimationFrame(loop);
+      const t = e.target;
+      const lab = t.closest && t.closest("[data-cursor]");
+      const link = t.closest && t.closest("a, button, [role=tab], label, summary, select");
+      const text = t.closest && t.closest("input[type=text], input[type=search], input[type=email], input[type=password], textarea, [contenteditable]");
+      c.classList.toggle("is-label", !!lab);
+      if (lab) label.textContent = lab.dataset.cursor;
+      c.classList.toggle("is-link", !lab && !!link);
+      c.classList.toggle("is-text", !lab && !link && !!text);
+    }, { passive: true });
+    document.addEventListener("pointerdown", () => c.classList.add("is-down"));
+    document.addEventListener("pointerup", () => c.classList.remove("is-down"));
+    document.documentElement.addEventListener("pointerleave", () => c.classList.remove("is-on"));
+  }
+
   /* ---------- Boot ---------- */
   function initChrome() {
     const data = window.PortfolioStore ? window.PortfolioStore.getLocalData() : window.DEFAULT_PORTFOLIO_DATA;
     initHeader();
+    initTheme();
+    initCursor();
     applyBranding(data.profile);
     initClock(data.profile);
     initSpotlight();
@@ -537,6 +651,7 @@ window.SiteUI = (function () {
     splitText,
     applyBranding,
     initChrome,
+    setTheme,
     reduceMotion,
     finePointer
   };
