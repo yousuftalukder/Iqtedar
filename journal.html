@@ -3,6 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Essays by Md. Iktadarul Hoque on supply chain, commercial trade, VAT compliance, career and creative discipline." />
+  <meta name="author" content="Md. Iktadarul Hoque" />
+  <meta name="theme-color" content="#f8f6f1" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The Journal — Essays by Md. Iktadarul Hoque" />
+  <meta property="og:description" content="Essays by Md. Iktadarul Hoque on supply chain, commercial trade, VAT compliance, career and creative discipline." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23161513'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' font-weight='700' fill='%23f8f6f1' text-anchor='middle'%3EIH%3C/text%3E%3C/svg%3E" />
   <title>The Journal — Essays by Md. Iktadarul Hoque</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -55,6 +63,11 @@
       color: #ffffff;
     }
     .rail-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      color: inherit;
       background: var(--paper-elevated);
       border: 1px solid var(--hairline);
       border-radius: var(--radius-md);
@@ -75,6 +88,34 @@
       font-size: 1.12rem;
       line-height: 1.25;
       margin: 0.35rem 0;
+    }
+    .rail-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--terracotta);
+    }
+    .rail-date {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+    .applause-btn.is-done {
+      background: var(--terracotta);
+      color: #ffffff;
+    }
+    .reader-title:focus {
+      outline: none;
+    }
+    .up-next-box {
+      width: 100%;
+      border: none;
+      text-align: left;
+      font: inherit;
+    }
+    .up-next-box:hover .btn-primary {
+      background: var(--terracotta-hover);
     }
     .reader-sheet {
       background: var(--paper-elevated);
@@ -190,168 +231,203 @@
   </style>
 </head>
 <body>
-  <div class="reading-progress" id="readingProgress"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="container nav-bar">
       <a href="index.html" class="brand-lockup">
-        <div class="brand-seal">IH</div>
+        <div class="brand-seal" data-brand-seal aria-hidden="true">IH</div>
         <div class="brand-meta">
-          <span class="brand-title">Md. Iktadarul Hoque</span>
+          <span class="brand-title" data-brand-name>Md. Iktadarul Hoque</span>
           <span class="brand-sub">The Editorial Journal</span>
         </div>
       </a>
 
-      <nav class="nav-menu" id="navMenu">
+      <nav class="nav-menu" id="navMenu" aria-label="Main">
         <a href="index.html">Front Page</a>
-        <a href="journal.html" class="active">The Journal</a>
+        <a href="journal.html" class="active" aria-current="page">The Journal</a>
         <a href="journey.html">Journey &amp; Trade Craft</a>
         <a href="index.html#connect">Connect</a>
       </nav>
 
       <div class="nav-cta-wrap">
-        <a href="admin.html" class="btn btn-paper" style="padding: 0.5rem 0.95rem; font-size: 0.8rem;">✎ Write Essay</a>
+        <a href="index.html#connect" class="btn btn-primary" style="padding: 0.55rem 1.05rem; font-size: 0.82rem;">Say Hello →</a>
         <button class="hamburger-btn" id="menuToggle" aria-label="Menu">☰</button>
       </div>
     </div>
   </header>
 
-  <main class="container journal-shell">
+  <main class="container journal-shell" id="main">
     <!-- Left Curated Essay Index -->
     <aside class="index-rail">
       <div>
         <span class="eyebrow">Reading Room</span>
-        <h1 style="font-family: var(--font-serif); font-size: 1.9rem; line-height: 1.15; margin-bottom: 0.85rem;">Curated Essays</h1>
-        <div class="cat-pills" id="catPills">
-          <button class="cat-pill active" data-cat="ALL">All</button>
-          <button class="cat-pill" data-cat="Supply Chain & Trade">Supply Chain</button>
-          <button class="cat-pill" data-cat="Career & Leadership">Career</button>
-          <button class="cat-pill" data-cat="Creative & Personal">Creative</button>
-        </div>
+        <h2 style="font-family: var(--font-serif); font-size: 1.9rem; line-height: 1.15; margin-bottom: 0.85rem;">Curated Essays</h2>
+        <div class="cat-pills" id="catPills" role="group" aria-label="Filter essays by category"></div>
       </div>
 
-      <div id="railList" style="display: flex; flex-direction: column; gap: 0.75rem;"></div>
+      <nav id="railList" aria-label="Essays" style="display: flex; flex-direction: column; gap: 0.75rem;"></nav>
     </aside>
 
     <!-- Right Distraction-Free Article Sheet -->
     <article class="reader-sheet" id="readerSheet">
-      <img src="" id="artCoverImg" alt="" class="reader-hero-img" style="display:none;" />
+      <img id="artCoverImg" alt="" class="reader-hero-img" style="display:none;" />
       <span class="topic-tag" id="artCat">Supply Chain &amp; Trade</span>
-      <h2 class="reader-title" id="artTitle">Loading Essay...</h2>
+      <h1 class="reader-title" id="artTitle" tabindex="-1">Loading essay…</h1>
       <div class="reader-byline">
-        <span>By <strong>Md. Iktadarul Hoque</strong></span>
+        <span>By <strong id="bylineName">Md. Iktadarul Hoque</strong></span>
         <span>•</span>
         <span id="artDate">Date</span>
         <span>•</span>
         <span id="artReadTime">4 min read</span>
       </div>
 
-      <div class="reader-prose" id="artBody"></div>
+      <div class="reader-prose" id="artBody" aria-live="polite"></div>
 
       <div class="reader-actions-bar">
         <button type="button" class="applause-btn" id="applauseBtn">
-          ♥ Applaud Essay (<span id="likeCount">0</span>)
+          <span aria-hidden="true">♥</span> <span id="applauseLabel">Applaud Essay</span> (<span id="likeCount">0</span>)
         </button>
         <button type="button" class="btn btn-paper" id="shareEssayBtn" style="padding: 0.55rem 1rem; font-size: 0.82rem;">
-          Copy Essay Link ↗
+          Share Essay ↗
         </button>
       </div>
 
-      <div class="up-next-box" id="upNextBox">
+      <button type="button" class="up-next-box" id="upNextBox">
         <div>
           <span style="font-family: var(--font-mono); font-size: 0.68rem; color: #f3a68f; text-transform: uppercase;">Up Next to Read</span>
           <h4 id="upNextTitle" style="font-family: var(--font-serif); font-size: 1.25rem; margin-top: 0.2rem;">Next Article</h4>
         </div>
         <span class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.82rem;">Read Next →</span>
-      </div>
+      </button>
     </article>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-row">
-      <div><strong>Md. Iktadarul Hoque</strong> • The Editorial Journal.</div>
+      <div><strong id="footerOwner">Md. Iktadarul Hoque</strong> • The Editorial Journal.</div>
       <div class="footer-links">
         <a href="index.html">Front Page</a>
         <a href="journey.html">Journey &amp; Trade Craft</a>
-        <a href="admin.html" style="font-family: var(--font-mono); font-size: 0.74rem;">⚙ Studio Admin</a>
+        <a href="admin.html" rel="nofollow" style="font-family: var(--font-mono); font-size: 0.74rem;">⚙ Studio Admin</a>
         <span class="edgelead-credit">©edgelead.online</span>
       </div>
     </div>
   </footer>
 
-  <div class="toast-banner" id="toast"></div>
+  <div class="toast-banner" id="toast" role="status" aria-live="polite"></div>
 
   <script src="config.js"></script>
   <script src="data.js"></script>
   <script>
     (function () {
+      const { esc, safeUrl, toast, initNav, copyText, applyBranding } = window.SiteUI;
+      const Store = window.PortfolioStore;
+      const $ = (id) => document.getElementById(id);
       let state = null;
+      let applause = {};
       let activeCat = "ALL";
       let currentPost = null;
 
-      function esc(s) {
-        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-      }
-      function toast(msg) {
-        const el = document.getElementById("toast");
-        el.textContent = msg;
-        el.classList.add("show");
-        setTimeout(() => el.classList.remove("show"), 3000);
+      initNav();
+
+      // Reading progress bar (throttled to animation frames)
+      let ticking = false;
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(() => {
+            const docH = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+            $("readingProgress").style.width = pct + "%";
+            ticking = false;
+          });
+        },
+        { passive: true }
+      );
+
+      const published = () => (state.blogs || []).filter((b) => b.status !== "draft");
+      const shortCat = (c) => String(c).split(/\s*&\s*/)[0];
+      const likeCount = (post) => (Number(post.likes) || 0) + (Number(applause[post.id]) || 0);
+
+      function renderPills() {
+        const cats = [...new Set(published().map((p) => p.category).filter(Boolean))];
+        $("catPills").innerHTML = ["ALL", ...cats]
+          .map(
+            (c) =>
+              `<button type="button" class="cat-pill ${c === activeCat ? "active" : ""}" data-cat="${esc(c)}" aria-pressed="${c === activeCat}">${
+                c === "ALL" ? "All" : esc(shortCat(c))
+              }</button>`
+          )
+          .join("");
       }
 
-      document.getElementById("menuToggle").addEventListener("click", () => {
-        document.getElementById("navMenu").classList.toggle("open");
-      });
-
-      window.addEventListener("scroll", () => {
-        const docH = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
-        document.getElementById("readingProgress").style.width = pct + "%";
+      $("catPills").addEventListener("click", (e) => {
+        const btn = e.target.closest(".cat-pill");
+        if (!btn) return;
+        activeCat = btn.getAttribute("data-cat");
+        renderPills();
+        renderRail();
       });
 
       function renderRail() {
-        const posts = (state.blogs || []).filter((b) => b.status !== "draft");
-        const filtered = posts.filter((b) => activeCat === "ALL" || b.category === activeCat);
-        const rail = document.getElementById("railList");
-        rail.innerHTML = filtered
-          .map(
-            (p) => `
-            <div class="rail-item ${currentPost && currentPost.id === p.id ? "active" : ""}" data-id="${esc(p.id)}">
-              <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.66rem; color:var(--terracotta);">
+        const filtered = published().filter((b) => activeCat === "ALL" || b.category === activeCat);
+        $("railList").innerHTML = filtered.length
+          ? filtered
+              .map(
+                (p) => `
+            <button type="button" class="rail-item ${currentPost && currentPost.id === p.id ? "active" : ""}" data-id="${esc(p.id)}" ${
+                  currentPost && currentPost.id === p.id ? 'aria-current="true"' : ""
+                }>
+              <span class="rail-meta">
                 <span>${esc(p.category)}</span>
                 <span>${esc(p.readTime || "4 min")}</span>
-              </div>
+              </span>
               <h4>${esc(p.title)}</h4>
-              <span style="font-size:0.76rem; color:var(--ink-muted);">${esc(p.date)}</span>
-            </div>
-          `
-          )
-          .join("");
+              <span class="rail-date">${esc(p.date)}</span>
+            </button>`
+              )
+              .join("")
+          : `<p style="color: var(--ink-muted); font-size: 0.9rem;">No essays in this category yet.</p>`;
+      }
 
-        rail.querySelectorAll(".rail-item").forEach((item) => {
-          item.addEventListener("click", () => {
-            const found = posts.find((x) => x.id === item.getAttribute("data-id"));
-            if (found) selectArticle(found, true);
-          });
-        });
+      $("railList").addEventListener("click", (e) => {
+        const item = e.target.closest(".rail-item");
+        if (!item) return;
+        const found = published().find((x) => x.id === item.getAttribute("data-id"));
+        if (found) selectArticle(found, true);
+      });
+
+      function updateApplauseButton() {
+        if (!currentPost) return;
+        $("likeCount").textContent = likeCount(currentPost);
+        const done = Store.hasApplauded(currentPost.id);
+        $("applauseBtn").classList.toggle("is-done", done);
+        $("applauseBtn").setAttribute("aria-pressed", String(done));
+        $("applauseLabel").textContent = done ? "Applauded" : "Applaud Essay";
       }
 
       function selectArticle(post, scrollTop) {
         currentPost = post;
-        const coverEl = document.getElementById("artCoverImg");
-        if (post.coverImage) {
-          coverEl.src = post.coverImage;
+        const coverEl = $("artCoverImg");
+        const cover = safeUrl(post.coverImage);
+        if (cover) {
+          coverEl.src = cover;
           coverEl.style.display = "block";
         } else {
+          coverEl.removeAttribute("src");
           coverEl.style.display = "none";
         }
-        document.getElementById("artCat").textContent = post.category;
-        document.getElementById("artTitle").textContent = post.title;
-        document.getElementById("artDate").textContent = post.date;
-        document.getElementById("artReadTime").textContent = post.readTime || "4 min read";
-        document.getElementById("likeCount").textContent = post.likes || 24;
+        $("artCat").textContent = post.category;
+        $("artTitle").textContent = post.title;
+        $("artDate").textContent = post.date;
+        $("artReadTime").textContent = post.readTime || "4 min read";
+        updateApplauseButton();
 
-        const paras = Array.isArray(post.content) ? post.content : String(post.content || "").split(/\n\n+/);
+        const paras = Array.isArray(post.content) ? post.content : String(post.content || "").split(/\n\s*\n+/);
         let html = "";
         paras.forEach((p, idx) => {
           html += `<p>${esc(p)}</p>`;
@@ -359,50 +435,84 @@
             html += `<blockquote class="pull-quote">“${esc(post.pullQuote)}”</blockquote>`;
           }
         });
-        document.getElementById("artBody").innerHTML = html;
+        $("artBody").innerHTML = html;
 
-        const published = (state.blogs || []).filter((b) => b.status !== "draft");
-        const curIdx = published.findIndex((b) => b.id === post.id);
-        const nextPost = published[(curIdx + 1) % published.length];
+        const list = published();
+        const curIdx = list.findIndex((b) => b.id === post.id);
+        const nextPost = list.length > 1 ? list[(curIdx + 1) % list.length] : null;
+        $("upNextBox").style.display = nextPost ? "" : "none";
         if (nextPost) {
-          document.getElementById("upNextTitle").textContent = nextPost.title;
-          document.getElementById("upNextBox").onclick = () => selectArticle(nextPost, true);
+          $("upNextTitle").textContent = nextPost.title;
+          $("upNextBox").onclick = () => selectArticle(nextPost, true);
         }
 
+        // Shareable, back-button-friendly URLs and a proper tab title
+        const url = new URL(window.location.href);
+        url.searchParams.set("post", post.id);
+        history.replaceState(null, "", url);
+        document.title = `${post.title} — ${state.profile.fullName}`;
+
         renderRail();
-        if (scrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
+        if (scrollTop) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          $("artTitle").focus({ preventScroll: true });
+        }
       }
 
-      document.querySelectorAll("#catPills .cat-pill").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll("#catPills .cat-pill").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          activeCat = btn.getAttribute("data-cat");
-          renderRail();
-        });
-      });
-
-      document.getElementById("applauseBtn").addEventListener("click", async () => {
+      $("applauseBtn").addEventListener("click", async () => {
         if (!currentPost) return;
-        currentPost.likes = (currentPost.likes || 24) + 1;
-        document.getElementById("likeCount").textContent = currentPost.likes;
-        await window.PortfolioStore.save(state);
-        toast("Appreciation recorded!");
+        if (Store.hasApplauded(currentPost.id)) {
+          toast("You've already applauded this essay — thank you!");
+          return;
+        }
+        const post = currentPost;
+        const res = await Store.applaud(post.id);
+        if (res.ok) {
+          applause[post.id] = res.count;
+          if (currentPost === post) updateApplauseButton();
+          toast("Thank you for the applause!");
+        } else {
+          toast("Couldn't record that right now. Please try again later.");
+        }
       });
 
-      document.getElementById("shareEssayBtn").addEventListener("click", () => {
+      $("shareEssayBtn").addEventListener("click", async () => {
+        if (!currentPost) return;
         const shareUrl = window.location.origin + window.location.pathname + "?post=" + encodeURIComponent(currentPost.id);
-        navigator.clipboard.writeText(shareUrl);
-        toast("Direct article link copied!");
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: currentPost.title, text: currentPost.excerpt, url: shareUrl });
+            return;
+          } catch (e) {
+            if (e && e.name === "AbortError") return;
+          }
+        }
+        toast((await copyText(shareUrl)) ? "Link copied to clipboard!" : shareUrl, 5000);
       });
 
-      window.PortfolioStore.load().then(({ data }) => {
+      function boot(data) {
         state = data;
-        const published = (state.blogs || []).filter((b) => b.status !== "draft");
-        const params = new URLSearchParams(window.location.search);
-        const targetId = params.get("post");
-        const initial = published.find((p) => p.id === targetId) || published[0];
-        if (initial) selectArticle(initial, false);
+        applyBranding(state.profile);
+        $("bylineName").textContent = state.profile.fullName;
+        $("footerOwner").textContent = state.profile.fullName;
+        renderPills();
+        const list = published();
+        const targetId = new URLSearchParams(window.location.search).get("post") || (currentPost && currentPost.id);
+        const initial = list.find((p) => p.id === targetId) || list[0];
+        if (initial) {
+          selectArticle(initial, false);
+        } else {
+          $("artTitle").textContent = "New essays are on the way.";
+          $("artBody").innerHTML = "";
+          $("upNextBox").style.display = "none";
+          renderRail();
+        }
+      }
+
+      boot(Store.getLocalData());
+      Promise.all([Store.load(), Store.fetchApplause()]).then(([{ data }, counts]) => {
+        applause = counts || {};
+        boot(data);
       });
     })();
   </script>

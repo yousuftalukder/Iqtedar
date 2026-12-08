@@ -3,6 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="The journey of Md. Iktadarul Hoque — from Brahmanbaria to Dhaka and Chattogram: commercial trade, VAT workflow, fintech, banking and education." />
+  <meta name="author" content="Md. Iktadarul Hoque" />
+  <meta name="theme-color" content="#f8f6f1" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Journey, Trade Craft &amp; Academics — Md. Iktadarul Hoque" />
+  <meta property="og:description" content="The journey of Md. Iktadarul Hoque — from Brahmanbaria to Dhaka and Chattogram: commercial trade, VAT workflow, fintech, banking and education." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23161513'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' font-weight='700' fill='%23f8f6f1' text-anchor='middle'%3EIH%3C/text%3E%3C/svg%3E" />
   <title>Journey, Trade Craft &amp; Academics — Md. Iktadarul Hoque</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -64,20 +72,21 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container nav-bar">
       <a href="index.html" class="brand-lockup">
-        <div class="brand-seal">IH</div>
+        <div class="brand-seal" data-brand-seal aria-hidden="true">IH</div>
         <div class="brand-meta">
-          <span class="brand-title">Md. Iktadarul Hoque</span>
+          <span class="brand-title" data-brand-name>Md. Iktadarul Hoque</span>
           <span class="brand-sub">Origins • Trade Craft • Credentials</span>
         </div>
       </a>
 
-      <nav class="nav-menu" id="navMenu">
+      <nav class="nav-menu" id="navMenu" aria-label="Main">
         <a href="index.html">Front Page</a>
         <a href="journal.html">The Journal</a>
-        <a href="journey.html" class="active">Journey &amp; Trade Craft</a>
+        <a href="journey.html" class="active" aria-current="page">Journey &amp; Trade Craft</a>
         <a href="index.html#connect">Connect</a>
       </nav>
 
@@ -88,7 +97,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <!-- Chapter I: Three-City Route Map -->
     <section class="page-section">
       <div class="container">
@@ -119,7 +128,7 @@
               <strong style="font-family: var(--font-serif); font-size: 1.35rem; display: block;">Baly Trade Link • Step Group Commercial Desk</strong>
               <span style="font-size: 0.84rem; color: var(--ink-secondary);">Click any stage below or press Simulate to see how Proforma Invoices, LC/RTGS payments, and Mushak 6.3 / 6.10 VAT records unfold.</span>
             </div>
-            <span id="simStatusLabel" style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--terracotta); font-weight: 600;">● Interactive Mode Ready</span>
+            <span id="simStatusLabel" role="status" style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--terracotta); font-weight: 600;">● Interactive Mode Ready</span>
           </div>
 
           <!-- Animated Ink Flow Line -->
@@ -173,11 +182,11 @@
 
   <footer class="site-footer">
     <div class="container footer-row">
-      <div><strong>Md. Iktadarul Hoque</strong> • Journey, Trade Craft &amp; Academics.</div>
+      <div><strong id="footerOwner">Md. Iktadarul Hoque</strong> • Journey, Trade Craft &amp; Academics.</div>
       <div class="footer-links">
         <a href="index.html">Front Page</a>
         <a href="journal.html">The Journal</a>
-        <a href="admin.html" style="font-family: var(--font-mono); font-size: 0.74rem;">⚙ Studio Admin</a>
+        <a href="admin.html" rel="nofollow" style="font-family: var(--font-mono); font-size: 0.74rem;">⚙ Studio Admin</a>
         <span class="edgelead-credit">©edgelead.online</span>
       </div>
     </div>
@@ -187,13 +196,8 @@
   <script src="data.js"></script>
   <script>
     (function () {
-      function esc(s) {
-        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-      }
-
-      document.getElementById("menuToggle").addEventListener("click", () => {
-        document.getElementById("navMenu").classList.toggle("open");
-      });
+      const { esc, safeUrl, initNav, applyBranding } = window.SiteUI;
+      initNav();
 
       const stepIcons = [
         `<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>`,
@@ -207,7 +211,8 @@
 
       function activateVatStep(idx, steps) {
         activeStepIdx = idx;
-        const packetX = [120, 380, 640, 890][idx] || 120;
+        const count = Math.max(1, steps.length);
+        const packetX = Math.round(40 + ((idx + 0.5) / count) * 920);
         const packet = document.getElementById("flowPacket");
         if (packet) {
           packet.style.transition = "cx 0.55s cubic-bezier(0.22, 1, 0.36, 1)";
@@ -216,16 +221,21 @@
 
         document.querySelectorAll(".pipeline-node").forEach((n, i) => {
           n.classList.toggle("active", i === idx);
+          n.setAttribute("aria-pressed", String(i === idx));
         });
         document.querySelectorAll(".paper-dossier").forEach((d, i) => {
           d.classList.toggle("is-open", i === idx);
+          d.querySelector(".dossier-trigger").setAttribute("aria-expanded", String(i === idx));
         });
         if (steps[idx]) {
           document.getElementById("simStatusLabel").textContent = "● Active: " + steps[idx].shortTitle;
         }
       }
 
-      window.PortfolioStore.load().then(({ data }) => {
+      function render(data) {
+        applyBranding(data.profile);
+        document.getElementById("footerOwner").textContent = data.profile.fullName;
+        clearInterval(simTimer);
         // 1. Origins
         document.getElementById("originAtlas").innerHTML = (data.origins || [])
           .map(
@@ -246,7 +256,7 @@
         document.getElementById("pipelineTrack").innerHTML = steps
           .map(
             (st, idx) => `
-            <button type="button" class="pipeline-node ${idx === 0 ? "active" : ""}" data-step="${idx}">
+            <button type="button" class="pipeline-node ${idx === 0 ? "active" : ""}" data-step="${idx}" aria-pressed="${idx === 0}">
               <div class="node-icon-box">${stepIcons[idx % stepIcons.length]}</div>
               <span class="pipeline-step-num">${esc(st.stepLabel)}</span>
               <h4>${esc(st.shortTitle)}</h4>
@@ -260,12 +270,12 @@
           .map(
             (st, idx) => `
             <div class="paper-dossier ${idx === 0 ? "is-open" : ""}" data-dossier="${idx}">
-              <button type="button" class="dossier-trigger" data-toggle="${idx}">
+              <button type="button" class="dossier-trigger" data-toggle="${idx}" aria-expanded="${idx === 0}">
                 <div class="dossier-title-group">
                   <span class="dossier-badge">${esc(st.badge)}</span>
                   <h4>${esc(st.shortTitle)} — Operational Protocol</h4>
                 </div>
-                <span class="dossier-chevron">⌄</span>
+                <span class="dossier-chevron" aria-hidden="true">⌄</span>
               </button>
               <div class="dossier-drawer">
                 <div class="dossier-inner">
@@ -295,13 +305,14 @@
             const alreadyOpen = parent.classList.contains("is-open");
             if (alreadyOpen) {
               parent.classList.remove("is-open");
+              trg.setAttribute("aria-expanded", "false");
             } else {
               activateVatStep(idx, steps);
             }
           });
         });
 
-        document.getElementById("simulateFlowBtn").addEventListener("click", () => {
+        document.getElementById("simulateFlowBtn").onclick = () => {
           clearInterval(simTimer);
           let step = 0;
           activateVatStep(0, steps);
@@ -314,7 +325,7 @@
             }
             activateVatStep(step, steps);
           }, 1750);
-        });
+        };
 
         // 3. Corporate Experience
         document.getElementById("careerList").innerHTML = (data.experiences || [])
@@ -366,14 +377,19 @@
               <h4 style="font-family:var(--font-serif); font-size:1.25rem; margin-bottom:0.45rem;">${esc(ld.title)}</h4>
               <p style="font-size:0.88rem; color:var(--ink-secondary);">${esc(ld.description)}</p>
               ${
-                ld.verifyUrl
-                  ? `<a href="${esc(ld.verifyUrl)}" target="_blank" rel="noopener noreferrer" class="read-cta" style="display:inline-block; margin-top:0.65rem; font-size:0.8rem;">Verify Credential ↗</a>`
+                safeUrl(ld.verifyUrl)
+                  ? `<a href="${esc(safeUrl(ld.verifyUrl))}" target="_blank" rel="noopener noreferrer" class="read-cta" style="display:inline-block; margin-top:0.65rem; font-size:0.8rem;">Verify Credential ↗</a>`
                   : ""
               }
             </div>
           `
           )
           .join("");
+      }
+
+      render(window.PortfolioStore.getLocalData());
+      window.PortfolioStore.load().then(({ data, source }) => {
+        if (source === "cloud") render(data);
       });
     })();
   </script>
